@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ieee-icesi-web",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": "./dist",
+    // Sirve src/pages/404.astro cuando una ruta no existe,
+    // en vez del 404 generico de Cloudflare.
+    "not_found_handling": "404-page"
+  }
+}
