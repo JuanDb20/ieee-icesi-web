@@ -13,14 +13,33 @@ import Footer from "../components/Footer.astro";
 interface Props {
   title: string;
   description?: string;
+  /**
+   * Color de marca de la página (opcional).
+   * Lo usan las páginas de capítulo: /chapters/wie se pinta de morado,
+   * /chapters/pes de verde, etc. Si no se pasa, todo queda en azul IEEE.
+   *   light → color para modo claro   (debe contrastar sobre blanco)
+   *   dark  → color para modo oscuro  (más luminoso)
+   *   second→ segundo color, solo para degradados
+   */
+  accent?: { light: string; dark: string; second: string };
 }
 
 // Valor por defecto para description si la página no la pasa.
-const { title, description = "Rama estudiantil IEEE de la Universidad ICESI." } = Astro.props;
+const {
+  title,
+  description = "Rama estudiantil IEEE de la Universidad ICESI.",
+  accent,
+} = Astro.props;
+
+// Se escriben como variables CSS en el <html>. global.css las lee y
+// resuelve --brand-accent según el tema activo (claro u oscuro).
+const accentVars = accent
+  ? `--acc-light:${accent.light};--acc-dark:${accent.dark};--acc-2:${accent.second};`
+  : undefined;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" style={accentVars}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

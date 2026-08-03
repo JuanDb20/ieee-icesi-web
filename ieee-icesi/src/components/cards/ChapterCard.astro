@@ -1,0 +1,227 @@
+---
+/**
+ * TARJETA DE CAPÍTULO — IEEE ICESI
+ * Se usa en la rejilla de /chapters. Cada tarjeta lleva el color de su
+ * capítulo (no el azul de la página) para que la parrilla se lea como
+ * seis marcas distintas, y muestra actividades reales, no solo el logo.
+ * Guardar como: src/components/cards/ChapterCard.astro
+ *
+ * Todo el contenido sale de src/data/chapters.ts — este archivo no se edita
+ * para cambiar textos ni colores.
+ *
+ * By: Majumashe - WebMaster 2026
+ */
+
+import type { Chapter } from "../../data/chapters";
+import ChapterArt from "../chapters/ChapterArt.astro";
+
+interface Props {
+  chapter: Chapter;
+}
+
+const { chapter } = Astro.props;
+
+// El color propio de la tarjeta: se inyecta como variable local para que
+// la ilustración, el borde y el hover lo compartan sin repetirlo.
+const cardVars = `--c:${chapter.accent}; --c-dark:${chapter.accentDark}; --c2:${chapter.accent2};`;
+
+// Texto para el buscador de la página (nombre, nombre completo y áreas).
+const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.focus]
+  .join(" ")
+  .toLowerCase();
+---
+
+<a
+  href={`/chapters/${chapter.slug}`}
+  class="ch-card"
+  style={cardVars}
+  data-chapter
+  data-slug={chapter.slug}
+  data-search={searchText}
+  aria-label={`Ver el capítulo ${chapter.name} — ${chapter.fullName}`}
+>
+  <!-- Ilustración: la escena técnica del capítulo -->
+  <div class="ch-art">
+    <ChapterArt art={chapter.art} animated />
+    <span class="ch-logo">
+      <img src={chapter.logo.src} alt="" loading="lazy" decoding="async" />
+    </span>
+  </div>
+
+  <div class="ch-body">
+    <h3 class="ch-name">{chapter.name}</h3>
+    <p class="ch-full">{chapter.fullName}</p>
+    <p class="ch-tagline">{chapter.tagline}</p>
+
+    <!-- Qué se hace aquí: las tres actividades del capítulo -->
+    <ul class="ch-acts">
+      {
+        chapter.activities.slice(0, 3).map((a) => (
+          <li>
+            <span class="ch-dot" />
+            {a.title}
+          </li>
+        ))
+      }
+    </ul>
+
+    <span class="ch-cta">
+      Conocer el capítulo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </div>
+</a>
+
+<style>
+  /* En modo oscuro cada tarjeta usa su variante luminosa */
+  .ch-card {
+    --card-color: var(--c);
+  }
+  :global([data-theme="dark"]) .ch-card {
+    --card-color: var(--c-dark);
+  }
+
+  .ch-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--hero-text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .ch-card:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--card-color) 50%, transparent);
+    box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.5);
+  }
+  .ch-card:focus-visible {
+    outline: 2px solid var(--card-color);
+    outline-offset: 3px;
+  }
+
+  /* ===== Ilustración ===== */
+  .ch-art {
+    position: relative;
+    /* El color del capítulo pinta el SVG (dibuja con currentColor) */
+    color: var(--card-color);
+    background:
+      radial-gradient(
+        120% 90% at 80% 10%,
+        color-mix(in srgb, var(--c2) 22%, transparent),
+        transparent 65%
+      ),
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--card-color) 16%, transparent),
+        color-mix(in srgb, var(--card-color) 5%, transparent)
+      );
+    border-bottom: 1px solid color-mix(in srgb, var(--card-color) 22%, transparent);
+    overflow: hidden;
+  }
+  .ch-art :global(svg.chapter-art) {
+    transition: transform 0.45s ease;
+  }
+  .ch-card:hover .ch-art :global(svg.chapter-art) {
+    transform: scale(1.06);
+  }
+
+  /* Logo oficial sobre pastilla blanca (los SVG de marca son oscuros) */
+  .ch-logo {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+  .ch-logo img {
+    height: 20px;
+    width: auto;
+  }
+
+  /* ===== Cuerpo ===== */
+  .ch-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 20px 22px;
+  }
+  .ch-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--hero-text);
+    line-height: 1.2;
+  }
+  .ch-full {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--card-color);
+    margin-top: 3px;
+  }
+  .ch-tagline {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--hero-text-muted);
+    margin-top: 12px;
+  }
+
+  /* flex:1 empuja el CTA al fondo: todas las tarjetas lo alinean igual */
+  .ch-acts {
+    margin-top: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .ch-acts li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--hero-text);
+  }
+  .ch-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--card-color);
+  }
+
+  .ch-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--card-color);
+  }
+  .ch-cta svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.25s ease;
+  }
+  .ch-card:hover .ch-cta svg {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ch-card,
+    .ch-card:hover,
+    .ch-card:hover .ch-art :global(svg.chapter-art),
+    .ch-card:hover .ch-cta svg {
+      transform: none;
+    }
+  }
+</style>

@@ -14,6 +14,16 @@ import Button from "./ui/Button.astro";
 import AnnouncementBar from "./AnnouncementBar.astro";
 
 const currentPath = Astro.url.pathname;
+
+/**
+ * ¿Este link corresponde a la página actual?
+ * "/" solo marca en la home exacta; los demás también marcan en sus
+ * subpáginas, para que /chapters/wie resalte "Capítulos & Grupos".
+ */
+function isActiveLink(href: string) {
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
 ---
 
 <!-- Header principal (sticky) -->
@@ -118,7 +128,7 @@ const currentPath = Astro.url.pathname;
         >
           {
             navLinks.map((link) => {
-              const isActive = currentPath === link.href;
+              const isActive = isActiveLink(link.href);
               return (
                 <li>
                   <a
@@ -140,8 +150,8 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
 
-    <!-- Línea decorativa con gradiente de marca -->
-    <div class="h-[3px] bg-gradient-to-r from-ieee-blue via-icesi-blue to-teal"></div>
+    <!-- Línea decorativa con el gradiente de la marca activa -->
+    <div class="nav-accent-line h-[3px]"></div>
   </nav>
 </header>
 
@@ -153,6 +163,18 @@ const currentPath = Astro.url.pathname;
   #main-header.is-scrolled {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
   }
+  /* Gradiente inferior: toma el color del capítulo si la página lo define,
+     y el azul/teal de IEEE en el resto del sitio. */
+  .nav-accent-line {
+    background: linear-gradient(
+      to right,
+      var(--brand-accent),
+      var(--brand-accent-2),
+      var(--brand-accent)
+    );
+    transition: background 0.3s ease;
+  }
+
   /* El nav lee variables semánticas: cambian solas según [data-theme] */
   .nav-themed {
     background-color: var(--nav-bg);

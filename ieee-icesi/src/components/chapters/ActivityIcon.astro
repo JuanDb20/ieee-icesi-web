@@ -1,0 +1,92 @@
+---
+/**
+ * ICONOS DE ACTIVIDAD — IEEE ICESI
+ * Set fijo de iconos de línea para el bloque "Qué hacemos" de cada capítulo.
+ * El icono de cada actividad se elige en src/data/chapters.ts (campo `icon`).
+ * Guardar como: src/components/chapters/ActivityIcon.astro
+ * By: Majumashe - WebMaster 2026
+ */
+
+interface Props {
+  name: "wrench" | "mic" | "users" | "trophy" | "book" | "rocket";
+  class?: string;
+}
+
+const { name, class: extraClass = "" } = Astro.props;
+---
+
+<svg
+  class:list={["activity-icon", extraClass]}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {/* Llave inglesa: talleres y laboratorios */}
+  {name === "wrench" && <path d="M14.7 6.3a4 4 0 0 0 5 5l-8.6 8.6a2.1 2.1 0 0 1-3-3l8.6-8.6a4 4 0 0 0-5-5l3 3-2 4-4 2-3-3" />}
+
+  {/* Micrófono: charlas y ponencias */}
+  {
+    name === "mic" && (
+      <>
+        <rect x="9" y="2" width="6" height="11" rx="3" />
+        <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8" />
+      </>
+    )
+  }
+
+  {/* Personas: mentoría y trabajo en equipo */}
+  {
+    name === "users" && (
+      <>
+        <circle cx="9" cy="8" r="3.2" />
+        <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+        <path d="M16 5.5a3.2 3.2 0 0 1 0 6.2M17.5 14.5a6.5 6.5 0 0 1 4 5.5" />
+      </>
+    )
+  }
+
+  {/* Trofeo: competencias y hackathones */}
+  {
+    name === "trophy" && (
+      <>
+        <path d="M7 3h10v6a5 5 0 0 1-10 0V3Z" />
+        <path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3" />
+        <path d="M12 14v4M8.5 21h7M9.5 18h5" />
+      </>
+    )
+  }
+
+  {/* Libro: grupos de estudio y club de papers */}
+  {
+    name === "book" && (
+      <>
+        <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v16H5.5A1.5 1.5 0 0 0 4 20.5Z" />
+        <path d="M4 17.5A1.5 1.5 0 0 1 5.5 16H19" />
+        <path d="M8 7h7M8 10.5h5" stroke-width="1.3" />
+      </>
+    )
+  }
+
+  {/* Cohete: proyectos y salidas de campo */}
+  {
+    name === "rocket" && (
+      <>
+        <path d="M12 2c3 2.5 4.5 6 4.5 10l-1.6 4h-5.8L7.5 12C7.5 8 9 4.5 12 2Z" />
+        <circle cx="12" cy="10" r="2" />
+        <path d="M9.1 16 6 19l2.5.5M14.9 16 18 19l-2.5.5M10.5 20.5 12 22l1.5-1.5" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .activity-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+</style>
