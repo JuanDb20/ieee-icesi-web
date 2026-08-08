@@ -284,8 +284,8 @@ export const chapters: Chapter[] = [
     ],
   },
   {
-    slug: "ci",
-    name: "CI",
+    slug: "cis",
+    name: "CIS",
     fullName: "Computational Intelligence Society",
     logo: ci,
     accent: "#be123c",
@@ -294,7 +294,7 @@ export const chapters: Chapter[] = [
     art: "neural",
     tagline: "Enseñarle a una máquina a decidir. Y entender por qué decidió eso.",
     description:
-      "CI es el capítulo de inteligencia artificial y aprendizaje automático. Redes neuronales, visión por computador, algoritmos evolutivos, procesamiento de lenguaje. Nos interesa tanto construir modelos como preguntarnos qué están haciendo por dentro y a quién afectan cuando se equivocan.",
+      "CIS es el capítulo de inteligencia artificial y aprendizaje automático. Redes neuronales, visión por computador, algoritmos evolutivos, procesamiento de lenguaje. Nos interesa tanto construir modelos como preguntarnos qué están haciendo por dentro y a quién afectan cuando se equivocan.",
     focus: [
       "Machine learning",
       "Visión por computador",

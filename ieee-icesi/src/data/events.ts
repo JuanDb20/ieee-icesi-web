@@ -74,7 +74,7 @@ export const events: EventItem[] = [
     image: "/events/ia-generativa.jpg",
     type: "Conferencia",
     modality: "Presencial",
-    organizers: ["cs", "ci"],
+    organizers: ["cs", "cis"],
     speaker: {
       name: "Dra. Elena Ramírez",
       role: "Investigadora en ML",
