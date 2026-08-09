@@ -322,15 +322,21 @@ const modalities = [...new Set(events.map((e) => e.modality).filter(Boolean))] a
   }
 
   /* ===== Buscador + chips ===== */
+  /* En móvil NO es sticky: los chips se reparten en varias filas y, sumados
+     al header, se comían media pantalla. Ahí se desplaza con la página. */
   .ev-controls {
-    position: sticky;
-    /* La altura real del header (anuncios + navbar) la mide el JS y la
-       expone como --ev-sticky-top; 110px es solo un fallback razonable. */
-    top: var(--ev-sticky-top, 110px);
     z-index: 30;
     padding: 16px 0;
     backdrop-filter: blur(10px);
     background-color: var(--hero-bg);
+  }
+  @media (min-width: 768px) {
+    .ev-controls {
+      position: sticky;
+      /* La altura real del header (anuncios + navbar) la mide el JS y la
+         expone como --ev-sticky-top; 110px es solo un fallback razonable. */
+      top: var(--ev-sticky-top, 110px);
+    }
   }
   .ev-controls-row {
     display: flex;

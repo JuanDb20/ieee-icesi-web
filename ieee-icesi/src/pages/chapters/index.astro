@@ -209,13 +209,20 @@ const filters = [
   }
 
   /* ===== Buscador + chips (mismo diseño que /events y /community) ===== */
+  /* En móvil NO es sticky: los chips se reparten en dos filas y, sumados al
+     header, se comían media pantalla. Ahí la barra se desplaza con la página.
+     Desde tablet hacia arriba sí conviene fijarla: cabe en una sola fila. */
   .ch-controls {
-    position: sticky;
-    top: var(--ev-sticky-top, 110px);
     z-index: 30;
     padding: 16px 0;
     backdrop-filter: blur(10px);
     border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  @media (min-width: 768px) {
+    .ch-controls {
+      position: sticky;
+      top: var(--ev-sticky-top, 110px);
+    }
   }
   .ch-controls-row {
     display: flex;
