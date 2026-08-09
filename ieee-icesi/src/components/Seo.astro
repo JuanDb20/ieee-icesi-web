@@ -1,0 +1,154 @@
+---
+// ============================================
+// SEO — todas las meta tags del <head>
+// Se usa UNA sola vez, dentro de Layout.astro.
+// Ninguna página lo usa directamente: las páginas solo le pasan
+// title / description / image al Layout, y el Layout lo reenvía aquí.
+//
+// Qué genera:
+//   · <title> y <meta name="description">
+//   · <link rel="canonical">  (la URL "oficial" de esta página)
+//   · Open Graph  → cómo se ve el link en WhatsApp, Facebook, LinkedIn
+//   · Twitter Card → cómo se ve el link en X/Twitter
+//   · favicons + theme-color
+//   · JSON-LD de la organización (datos estructurados para Google)
+// ============================================
+import { SITE } from "../data/site";
+import { socialLinks } from "../data/social";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Ruta de la imagen para compartir. Relativa (/events/x.jpg) o absoluta. */
+  image?: string;
+  /** true → pide a Google que NO indexe esta página (ej. la 404). */
+  noindex?: boolean;
+  /** true → esta es la home; usa el título completo sin el patrón "%s |". */
+  isHome?: boolean;
+  /** Tipo Open Graph. "website" para páginas fijas, "article" para eventos. */
+  ogType?: "website" | "article";
+}
+
+const {
+  title,
+  description,
+  image,
+  noindex = false,
+  isHome = false,
+  ogType = "website",
+} = Astro.props;
+
+// ── Título ──────────────────────────────────────
+// La home usa su título completo tal cual. El resto pasa por el
+// patrón "%s | IEEE ICESI" para que la marca salga en cada pestaña
+// y en cada resultado de búsqueda.
+const pageTitle = isHome || !title ? SITE.defaultTitle : SITE.titleTemplate.replace("%s", title);
+
+const pageDescription = description ?? SITE.defaultDescription;
+
+// ── URL canónica ────────────────────────────────
+// Le dice a Google "esta es LA dirección de esta página". Evita que
+// /events, /events/ y https://www.ieeeicesi.com/events cuenten como
+// tres páginas distintas con contenido duplicado.
+//
+// ⚠️ Va CON barra final. Astro genera carpetas (/events/index.html) y el
+// hosting redirige /events → /events/ (307). El canonical nunca debe
+// apuntar a una URL que redirige, y así además coincide exactamente con
+// lo que escribe el sitemap.
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(path, SITE.url).href;
+
+// ── Imagen para compartir ───────────────────────
+// Open Graph exige URL ABSOLUTA (https://...), no rutas relativas.
+const usingDefaultImage = !image;
+const ogImage = new URL(image ?? SITE.defaultImage, SITE.url).href;
+
+// ── Datos estructurados (JSON-LD) ───────────────
+// Es un bloque de datos que Google lee para entender QUÉ es este sitio,
+// no solo qué dice. Alimenta el panel de la derecha en los resultados.
+// `sameAs` = perfiles oficiales; así Google confirma que esas cuentas
+// son de la misma organización. Filtramos los links sin definir ("#").
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: "Rama Estudiantil IEEE Universidad Icesi",
+  alternateName: SITE.name,
+  url: SITE.url,
+  logo: new URL("/favicon.svg", SITE.url).href,
+  description: SITE.defaultDescription,
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "Universidad Icesi",
+    url: "https://www.icesi.edu.co",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Cali",
+    addressRegion: "Valle del Cauca",
+    addressCountry: "CO",
+  },
+  // TODO: cuando confirmes el correo oficial de la rama, añade aquí:
+  //   email: "correo-real@icesi.edu.co",
+  // (el de Footer.astro está marcado como placeholder, por eso no lo pongo)
+  sameAs: socialLinks.filter((s) => s.href.startsWith("http")).map((s) => s.href),
+};
+---
+
+{/* ── Básicos ───────────────────────────────── */}
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+
+{/* ── Título y descripción ──────────────────── */}
+<title>{pageTitle}</title>
+<meta name="description" content={pageDescription} />
+
+{/* ── Canónica ──────────────────────────────── */}
+<link rel="canonical" href={canonicalURL} />
+
+{/* ── Indexación ────────────────────────────── */}
+{
+  noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+  )
+}
+
+{/* ── Open Graph (WhatsApp, Facebook, LinkedIn, Discord) ── */}
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDescription} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={ogImage} />
+{
+  /* width/height solo cuando usamos og-default.jpg, porque de esa
+     sabemos que mide 1200×630. Declarar medidas falsas para las fotos
+     de los eventos hace que WhatsApp/Facebook recorten mal la tarjeta. */
+  usingDefaultImage && (
+    <>
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )
+}
+<meta property="og:image:alt" content={pageTitle} />
+
+{/* ── Twitter / X ───────────────────────────── */}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={pageDescription} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={pageTitle} />
+
+{/* ── Iconos y color de marca ───────────────── */}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+<meta name="theme-color" content={SITE.themeColor} />
+
+{/* ── Datos estructurados de la organización ── */}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />

@@ -8,11 +8,24 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import Seo from "../components/Seo.astro";
 
 // Props tipadas: cada página define su propio título y descripción (SEO).
 interface Props {
   title: string;
   description?: string;
+  /**
+   * Imagen para compartir en redes (Open Graph), 1200×630 px.
+   * Ruta desde public/, ej. "/events/hackathon.jpg".
+   * Si no se pasa, se usa /og-default.jpg.
+   */
+  image?: string;
+  /** true → pide a los buscadores NO indexar la página (la 404 la usa). */
+  noindex?: boolean;
+  /** true → solo la home. Usa el título completo sin el sufijo "| IEEE ICESI". */
+  isHome?: boolean;
+  /** "article" en páginas de evento; "website" (por defecto) en el resto. */
+  ogType?: "website" | "article";
   /**
    * Color de marca de la página (opcional).
    * Lo usan las páginas de capítulo: /chapters/wie se pinta de morado,
@@ -24,32 +37,39 @@ interface Props {
   accent?: { light: string; dark: string; second: string };
 }
 
-// Valor por defecto para description si la página no la pasa.
-const {
-  title,
-  description = "Rama estudiantil IEEE de la Universidad ICESI.",
-  accent,
-} = Astro.props;
+// Si una página no pasa `description`, Seo.astro aplica la de src/data/site.ts.
+const { title, description, image, noindex, isHome, ogType, accent } = Astro.props;
 
 // Se escriben como variables CSS en el <html>. global.css las lee y
 // resuelve --brand-accent según el tema activo (claro u oscuro).
 const accentVars = accent
   ? `--acc-light:${accent.light};--acc-dark:${accent.dark};--acc-2:${accent.second};`
   : undefined;
+
+// NOTA: los comentarios explicativos van aquí arriba (en el frontmatter),
+// no dentro del HTML de abajo. Los del frontmatter desaparecen al compilar;
+// un <!-- comentario --> en el markup se envía tal cual al navegador.
+//
+// Todo el SEO vive en un solo componente: charset, viewport, title,
+// description, canonical, Open Graph, Twitter Card, favicons, theme-color
+// y datos estructurados. Para tocar una meta tag → src/components/Seo.astro.
+//
+// El <slot name="head" /> deja que una página inyecte cosas extra en el
+// <head>; lo usa /events/[slug] para su JSON-LD de tipo Event.
 ---
 
 <!doctype html>
 <html lang="es" style={accentVars}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- Favicon (ajusta la ruta a tu archivo real en public/) -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
-    <!-- SEO: title y description vienen por props, distintos en cada página -->
-    <title>{title} | IEEE ICESI</title>
-    <meta name="description" content={description} />
+    <Seo
+      title={title}
+      description={description}
+      image={image}
+      noindex={noindex}
+      isHome={isHome}
+      ogType={ogType}
+    />
+    <slot name="head" />
   </head>
 
   <body class="flex min-h-screen flex-col">

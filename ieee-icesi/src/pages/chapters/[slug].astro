@@ -52,9 +52,22 @@ function eventDate(date: string) {
     year: "numeric",
   });
 }
+
+// Description para buscadores. El `tagline` solo es una frase de gancho:
+// se lee bonito en la página pero no dice de qué trata el capítulo. Le
+// anteponemos el nombre y le sumamos el arranque de la descripción real,
+// recortado a ~160 caracteres (lo que Google muestra antes de cortar).
+const metaDescription = `${chapter.fullName} — IEEE ICESI. ${chapter.description}`
+  .slice(0, 157)
+  .replace(/\s+\S*$/, "")
+  .concat("…");
 ---
 
-<Layout title={chapter.fullName} description={chapter.tagline} accent={accent}>
+<Layout
+  title={`${chapter.name} — ${chapter.fullName}`}
+  description={metaDescription}
+  accent={accent}
+>
   <!-- ===== Hero del capítulo ===== -->
   <section class="cp-hero">
     <div class="cp-hero-art" aria-hidden="true">

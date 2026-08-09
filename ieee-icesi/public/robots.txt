@@ -1,0 +1,10 @@
+# robots.txt — IEEE ICESI
+# Le dice a los buscadores qué pueden rastrear y dónde está el mapa del sitio.
+# Los archivos de public/ se copian tal cual a la raíz del dominio,
+# así que esto queda publicado en https://ieeeicesi.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Mapa del sitio (lo genera @astrojs/sitemap en cada build)
+Sitemap: https://ieeeicesi.com/sitemap-index.xml

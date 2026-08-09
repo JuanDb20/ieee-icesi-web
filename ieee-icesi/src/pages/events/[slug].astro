@@ -11,6 +11,7 @@ import Button from "../../components/ui/Button.astro";
 import { events } from "../../data/events";
 import { chapters } from "../../data/chapters";
 import EventGallery from "../../components/EventGallery.astro";
+import { SITE } from "../../data/site";
 
 // getStaticPaths: le dice a Astro qué páginas generar (una por evento).
 export function getStaticPaths() {
@@ -38,9 +39,101 @@ const timeStr = new Date(event.date).toLocaleTimeString("es-CO", {
 const organizerChapters = (event.organizers || [])
   .map((slug) => chapters.find((c) => c.slug === slug))
   .filter(Boolean);
+
+// ─────────────────────────────────────────────────────────────
+// DATOS ESTRUCTURADOS DEL EVENTO (schema.org/Event)
+// Esto es lo que permite que Google muestre el evento con su
+// fecha y lugar en los resultados, y que aparezca en la búsqueda
+// de eventos. Sale TODO de events.ts, no hay nada escrito a mano.
+// ─────────────────────────────────────────────────────────────
+
+// Las fechas en events.ts son "2026-07-12T10:00", sin zona horaria.
+// schema.org espera ISO 8601 completo, así que le añadimos el huso
+// de Colombia (-05:00). Sin esto, Google asume UTC y muestra la hora
+// corrida 5 horas.
+const startDate = `${event.date}:00-05:00`;
+
+// Presencial/Híbrido/Virtual → el vocabulario que entiende schema.org.
+const attendanceMode =
+  event.modality === "Virtual"
+    ? "https://schema.org/OnlineEventAttendanceMode"
+    : event.modality === "Híbrido"
+      ? "https://schema.org/MixedEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode";
+
+const eventSchema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.title,
+  description: event.description,
+  startDate,
+  eventAttendanceMode: attendanceMode,
+  eventStatus: "https://schema.org/EventScheduled",
+  // Las imágenes deben ir con URL absoluta para que Google las use.
+  image: [new URL(event.image, SITE.url).href],
+  location:
+    event.modality === "Virtual"
+      ? { "@type": "VirtualLocation", name: event.location }
+      : {
+          "@type": "Place",
+          name: event.location,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Cali",
+            addressRegion: "Valle del Cauca",
+            addressCountry: "CO",
+          },
+        },
+  organizer:
+    organizerChapters.length > 0
+      ? organizerChapters.map((ch) => ({
+          "@type": "Organization",
+          name: `${ch!.fullName} — IEEE ICESI`,
+          // Con barra final: es la URL real, sin redirección de por medio.
+          url: new URL(`/chapters/${ch!.slug}/`, SITE.url).href,
+        }))
+      : {
+          "@type": "Organization",
+          name: "Rama Estudiantil IEEE Universidad Icesi",
+          url: SITE.url,
+        },
+  // El ponente, si el evento tiene uno.
+  ...(event.capacity ? { maximumAttendeeCapacity: event.capacity } : {}),
+  ...(event.speaker
+    ? {
+        performer: {
+          "@type": "Person",
+          name: event.speaker.name,
+          jobTitle: event.speaker.role,
+        },
+      }
+    : {}),
+  // Los eventos de la rama son gratuitos; si algún día se cobra,
+  // cambia `price` y añade `priceCurrency: "COP"`.
+  ...(event.registerUrl && !isPast
+    ? {
+        offers: {
+          "@type": "Offer",
+          url: event.registerUrl,
+          price: "0",
+          priceCurrency: "COP",
+          availability: "https://schema.org/InStock",
+        },
+      }
+    : {}),
+};
+
+// image={event.image} → al compartir el link del evento en WhatsApp o
+// LinkedIn se ve la foto del evento, no la imagen genérica del sitio.
+// ogType="article" → Open Graph distingue una página de contenido con
+// fecha (el evento) de una página fija del sitio ("website").
 ---
 
-<Layout title={event.title} description={event.description}>
+<Layout title={event.title} description={event.description} image={event.image} ogType="article">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(eventSchema)} />
+  </Fragment>
+
   <article class="event-detail">
     <!-- Imagen grande -->
     <div class="event-hero-img">
@@ -151,10 +244,9 @@ const organizerChapters = (event.organizers || [])
             <span>{event.rating.toFixed(1)} / 5 según asistentes</span>
           </div>
         )
-      } 
+      }
       <EventGallery slug={event.slug} title={event.title} />
     </div>
-   
   </article>
 </Layout>
 
