@@ -16,8 +16,9 @@ import EventPerks from "../../components/EventPerks.astro";
 const upcoming = getUpcomingEvents();
 const past = getPastEvents();
 
-// Evento destacado para el banner (Arduino)
-const featured = events.find((e) => e.slug === "taller-arduino");
+// Evento destacado para el banner. Se elige con `featured: true` en
+// events.ts, no con un slug escrito aquí: así se cambia sin tocar código.
+const featured = events.find((e) => e.featured);
 
 // Stats del header
 const statUpcoming = upcoming.length;

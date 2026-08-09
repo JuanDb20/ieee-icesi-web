@@ -36,6 +36,16 @@ const timeStr = new Date(event.date).toLocaleTimeString("es-CO", {
   minute: "2-digit",
 });
 
+// Eventos de varios días: se muestra el rango ("11 – 13 de septiembre de
+// 2026") en vez de solo el primer día, que haría creer que dura una jornada.
+const endDateStr = event.endDate
+  ? new Date(event.endDate).toLocaleDateString("es-CO", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
+  : null;
+
 const organizerChapters = (event.organizers || [])
   .map((slug) => chapters.find((c) => c.slug === slug))
   .filter(Boolean);
@@ -84,8 +94,17 @@ const eventSchema = {
             addressCountry: "CO",
           },
         },
-  organizer:
-    organizerChapters.length > 0
+  ...(event.endDate ? { endDate: `${event.endDate}:00-05:00` } : {}),
+  // Quién organiza. Para eventos externos (un congreso de IEEE Colombia, por
+  // ejemplo) hay que nombrar al organizador real: si cayera en el `else`,
+  // estaríamos declarándole a Google que lo organiza la rama.
+  organizer: event.organizerName
+    ? {
+        "@type": "Organization",
+        name: event.organizerName,
+        ...(event.externalUrl ? { url: event.externalUrl } : {}),
+      }
+    : organizerChapters.length > 0
       ? organizerChapters.map((ch) => ({
           "@type": "Organization",
           name: `${ch!.fullName} — IEEE ICESI`,
@@ -108,16 +127,16 @@ const eventSchema = {
         },
       }
     : {}),
-  // Los eventos de la rama son gratuitos; si algún día se cobra,
-  // cambia `price` y añade `priceCurrency: "COP"`.
+  // Los eventos propios de la rama son gratuitos, y así se declara.
+  // Los externos pueden cobrar inscripción (el RNR la cobra): ahí se omite
+  // el precio en vez de afirmar un "0" que sería falso ante Google.
   ...(event.registerUrl && !isPast
     ? {
         offers: {
           "@type": "Offer",
           url: event.registerUrl,
-          price: "0",
-          priceCurrency: "COP",
           availability: "https://schema.org/InStock",
+          ...(event.externalUrl ? {} : { price: "0", priceCurrency: "COP" }),
         },
       }
     : {}),
@@ -159,6 +178,7 @@ const eventSchema = {
         <div class="detail-meta-item">
           <strong>Fecha</strong>
           <span class="capitalize">{dateStr}</span>
+          {endDateStr && <span class="detail-meta-end">hasta el {endDateStr}</span>}
         </div>
         <div class="detail-meta-item">
           <strong>Hora</strong>
@@ -203,6 +223,31 @@ const eventSchema = {
               <div class="detail-speaker-name">{event.speaker.name}</div>
               <div class="detail-speaker-role">{event.speaker.role}</div>
             </div>
+          </div>
+        )
+      }
+
+      <!-- Organizador externo: deja claro que el evento no es de la rama -->
+      {
+        event.organizerName && (
+          <div class="detail-external">
+            <span class="detail-organizers-label">Organiza</span>
+            <p class="detail-external-name">{event.organizerName}</p>
+            <p class="detail-external-note">
+              Este evento no lo organiza la Rama Estudiantil IEEE ICESI. Lo compartimos porque está
+              abierto a nuestros miembros.
+              {event.registerDeadline && " Las inscripciones tienen fecha de cierre."}
+            </p>
+            {event.externalUrl && (
+              <a
+                href={event.externalUrl}
+                class="detail-external-link"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver el sitio oficial del evento ↗
+              </a>
+            )}
           </div>
         )
       }
@@ -345,6 +390,10 @@ const eventSchema = {
     font-size: 15px;
     color: var(--hero-text);
   }
+  .detail-meta-end {
+    font-size: 13px !important;
+    color: var(--hero-text-muted) !important;
+  }
 
   .detail-desc {
     font-size: 1.1rem;
@@ -393,6 +442,36 @@ const eventSchema = {
   .detail-speaker-role {
     font-size: 14px;
     color: var(--hero-text-muted);
+  }
+
+  /* Bloque de evento externo (congresos IEEE que no organiza la rama) */
+  .detail-external {
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--color-ieee-blue) 25%, transparent);
+    background: color-mix(in srgb, var(--color-ieee-blue) 5%, transparent);
+    margin-bottom: 2rem;
+  }
+  .detail-external-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--hero-text);
+    margin: 6px 0 8px;
+  }
+  .detail-external-note {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+    margin-bottom: 12px;
+  }
+  .detail-external-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ieee-blue);
+  }
+  .detail-external-link:hover {
+    text-decoration: underline;
   }
 
   .detail-organizers {
