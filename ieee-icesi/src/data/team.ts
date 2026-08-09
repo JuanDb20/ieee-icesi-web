@@ -17,8 +17,20 @@
  *        chapters: ["wie","cs"] → aparece en esos capítulos
  *        committees: ["eventos"]→ aparece en esos comités
  *      Puede tener varias a la vez, o ninguna (saldría solo en "Todos").
- *   4. Slugs de capítulos (de chapters.ts): pes, comsoc, wie, cs, ci, aes
- *   5. Slugs de comités: definidos en `committees` abajo.
+ *
+ *      El campo `role` es el cargo EN LA RAMA y solo se muestra en la
+ *      Junta directiva. Dentro de un capítulo o comité aparece "Miembro",
+ *      salvo que declares ahí un cargo propio:
+ *        chapters: [{ slug: "wie", role: "Coordinadora" }]
+ *      Así la presidenta de la rama no sale como "Presidenta" en un
+ *      comité que no preside.
+ *   4. Slugs de capítulos (de chapters.ts): pes, comsoc, wie, cs, cis, aes
+ *   5. Slugs de comités (los 4 de `committees`, abajo):
+ *        eventos, comunicaciones, logistica, proyectos
+ *
+ *   ⚠️ OJO: `chapters` y `committees` son listas distintas y NO se mezclan.
+ *      Un slug de capítulo puesto dentro de `committees` no da error:
+ *      simplemente se ignora y la persona no aparece en ese capítulo.
  * ─────────────────────────────────────────────────────────────
  *
  * By: Majumashe - WebMaster 2026
@@ -33,17 +45,54 @@ import secrePhoto from "../assets/images/members/secre.png";
 import treasPhoto from "../assets/images/members/treas.png";
 import webPhoto from "../assets/images/members/web.png";
 
+/**
+ * PERTENENCIA a un capítulo o comité.
+ *
+ * Dos formas de escribirla:
+ *   "wie"                              → es miembro, sin cargo especial
+ *   { slug: "wie", role: "Coordinadora" } → tiene un cargo DENTRO de WIE
+ *
+ * Existe porque el cargo depende del grupo: la presidenta de la rama
+ * puede ser solo miembro del Comité de Eventos, y mostrarla ahí como
+ * "Presidenta" haría creer que preside ese comité.
+ */
+export type Membership = string | { slug: string; role: string };
+
 export interface TeamMember {
   id: string; // identificador único e invisible (buscar/editar/borrar fácil)
   name: string;
-  role: string; // rol principal a mostrar
+  role: string; // cargo EN LA RAMA (el que se muestra en Junta directiva)
   photo?: ImageMetadata; // imagen importada de src/assets (opcional → avatar de iniciales)
   linkedin?: string;
 
   // ── Pertenencias (una persona puede tener varias) ──
   board?: boolean; // ¿junta directiva?
-  chapters?: string[]; // slugs de capítulos: ["wie", "cs"]
-  committees?: string[]; // slugs de comités: ["eventos"]
+  chapters?: Membership[]; // ["wie"] o [{ slug: "wie", role: "Coordinadora" }]
+  committees?: Membership[]; // ["eventos"] o [{ slug: "eventos", role: "Líder" }]
+}
+
+// ── Utilidades para leer las pertenencias ──
+// Las usa community.astro; se exportan aquí para que la forma del dato
+// y la manera de leerlo vivan en el mismo archivo.
+
+/** Slug de una pertenencia, venga como cadena o como objeto. */
+export function membershipSlug(m: Membership): string {
+  return typeof m === "string" ? m : m.slug;
+}
+
+/** ¿La persona pertenece a ese capítulo/comité? */
+export function belongsTo(list: Membership[] | undefined, slug: string): boolean {
+  return Boolean(list?.some((m) => membershipSlug(m) === slug));
+}
+
+/**
+ * Cargo de la persona DENTRO de ese capítulo/comité.
+ * Si no se declaró ninguno, "Miembro" (nunca el cargo de la rama:
+ * ese es justo el que confunde fuera de la junta).
+ */
+export function roleIn(list: Membership[] | undefined, slug: string): string {
+  const m = list?.find((x) => membershipSlug(x) === slug);
+  return m && typeof m !== "string" ? m.role : "Miembro";
 }
 
 /**
@@ -65,44 +114,53 @@ export const team: TeamMember[] = [
   // ── Junta directiva (algunos además en capítulos/comités) ──
   {
     id: "presidente-2026",
-    name: "Nombre Apellido",
+    name: "Juan Diego Balanta Molina",
     role: "Presidente",
     photo: presiPhoto,
-    linkedin: "https://www.linkedin.com/in/usuario/",
+    linkedin: "https://www.linkedin.com/in/juan-diego-balanta-molina-707a1925b/",
     board: true,
     committees: ["proyectos"],
   },
   {
     id: "vicepresidente-2026",
-    name: "Nombre Apellido",
+    name: "Laura Fernández Arango",
     role: "Vicepresidenta",
     photo: vicePhoto,
-    linkedin: "https://www.linkedin.com/in/usuario/",
+    linkedin: "https://www.linkedin.com/in/laura-fernandez-2354823a7/",
     board: true,
     chapters: ["wie"],
   },
   {
     id: "secretario-2026",
-    name: "Nombre Apellido",
+    name: "Alejandro Osejo Ochoa",
     role: "Secretario",
     photo: secrePhoto,
+    linkedin: "https://www.linkedin.com/in/aosejo/",
     board: true,
+    chapters: ["cs"],
   },
   {
     id: "tesorero-2026",
-    name: "Nombre Apellido",
+    name: "Alejandro Londoño",
     role: "Tesorero",
     photo: treasPhoto,
+    linkedin: "https://www.linkedin.com/in/alejandro-londo%C3%B1o-berm%C3%BAdez/",
     board: true,
+    chapters: ["cs"],
   },
   {
     id: "webmaster-2026",
-    name: "Nombre Apellido",
+    name: "Maria Juliana Marin Shek",
     role: "WebMaster",
     photo: webPhoto,
-    linkedin: "https://www.linkedin.com/in/usuario/",
+    linkedin: "https://www.linkedin.com/in/maria-juliana-marin-shek/",
     board: true,
-    committees: ["comunicaciones"],
+    chapters: [
+      { slug: "comsoc", role: "Vicepresidenta" },
+      { slug: "wie", role: "WebMaster" },
+      { slug: "cs", role: "WebMaster" },
+    ],
+    committees: [{ slug: "comunicaciones", role: "WebMaster" }],
   },
 
   // ── Coordinadores de capítulos ──
@@ -111,20 +169,20 @@ export const team: TeamMember[] = [
     name: "Nombre Apellido",
     role: "Coordinador PES",
     linkedin: "https://www.linkedin.com/in/usuario/",
-    chapters: ["pes"],
+    chapters: [{ slug: "pes", role: "Coordinador" }],
   },
   {
     id: "coord-wie-2026",
     name: "Nombre Apellido",
     role: "Coordinadora WIE",
-    chapters: ["wie"],
-    committees: ["comunicaciones"],
+    chapters: [{ slug: "wie", role: "Coordinadora" }],
+    committees: ["comunicaciones"], // aquí es solo miembro
   },
   {
     id: "coord-cs-2026",
     name: "Nombre Apellido",
     role: "Coordinador CS",
-    chapters: ["cs"],
+    chapters: [{ slug: "cs", role: "Coordinador" }],
   },
 
   // ── Miembros de comités ──

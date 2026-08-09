@@ -12,12 +12,17 @@ import Layout from "../layouts/Layout.astro";
 
 import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
-import { team, committees } from "../data/team";
+import { team, committees, belongsTo, roleIn, membershipSlug } from "../data/team";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
+// Cada persona se acompaña de `displayRole`: el cargo que se muestra EN ESA
+// sección. En la junta es su cargo en la rama; dentro de un capítulo o comité
+// es el que tenga declarado ahí, o "Miembro". Sin esto, la presidenta de la
+// rama aparecería como "Presidenta" en un comité que no preside.
+
 // Junta directiva
-const boardPeople = team.filter((p) => p.board);
+const boardPeople = team.filter((p) => p.board).map((p) => ({ ...p, displayRole: p.role }));
 
 // Capítulos: solo los que tienen al menos una persona
 const chapterSections = chapters
@@ -25,7 +30,9 @@ const chapterSections = chapters
     key: `chapter:${ch.slug}`,
     title: ch.name,
     subtitle: ch.fullName,
-    people: team.filter((p) => p.chapters?.includes(ch.slug)),
+    people: team
+      .filter((p) => belongsTo(p.chapters, ch.slug))
+      .map((p) => ({ ...p, displayRole: roleIn(p.chapters, ch.slug) })),
   }))
   .filter((s) => s.people.length > 0);
 
@@ -35,7 +42,9 @@ const committeeSections = committees
     key: `committee:${co.slug}`,
     title: co.name,
     subtitle: "",
-    people: team.filter((p) => p.committees?.includes(co.slug)),
+    people: team
+      .filter((p) => belongsTo(p.committees, co.slug))
+      .map((p) => ({ ...p, displayRole: roleIn(p.committees, co.slug) })),
   }))
   .filter((s) => s.people.length > 0);
 
@@ -149,7 +158,7 @@ function avatarGradient(id: string) {
                 <article
                   class="cm-card"
                   data-person
-                  data-search={`${person.name} ${person.role}`.toLowerCase()}
+                  data-search={`${person.name} ${person.role} ${person.displayRole}`.toLowerCase()}
                 >
                   <div class="cm-photo">
                     {person.photo ? (
@@ -172,8 +181,8 @@ function avatarGradient(id: string) {
 
                     {person.chapters && person.chapters.length > 0 && (
                       <span class="cm-badges">
-                        {person.chapters.map((slug) => {
-                          const logo = chapterLogo(slug);
+                        {person.chapters.map((m) => {
+                          const logo = chapterLogo(membershipSlug(m));
                           return logo ? (
                             <span class="cm-badge" title={logo.name}>
                               <img src={logo.src} alt={logo.name} />
@@ -197,7 +206,7 @@ function avatarGradient(id: string) {
                     )}
                   </div>
                   <h3 class="cm-name">{person.name}</h3>
-                  <p class="cm-role">{person.role}</p>
+                  <p class="cm-role">{person.displayRole}</p>
                 </article>
               ))}
             </div>
@@ -206,9 +215,7 @@ function avatarGradient(id: string) {
       ))
     }
 
-    <div id="cm-empty" class="cm-empty" hidden>
-      No hay personas que coincidan con tu búsqueda.
-    </div>
+    <div id="cm-empty" class="cm-empty" hidden>No hay personas que coincidan con tu búsqueda.</div>
   </div>
 </Layout>
 
@@ -220,14 +227,20 @@ function avatarGradient(id: string) {
   }
 
   /* ===== Buscador + chips (mismo diseño que /events) ===== */
+  /* En móvil NO es sticky: los chips se reparten en varias filas y, sumados
+     al header, se comían media pantalla. Ahí se desplaza con la página. */
   .cm-controls {
-    position: sticky;
-    /* Igual que en eventos: el JS mide el header real y lo expone en la var. */
-    top: var(--ev-sticky-top, 110px);
     z-index: 30;
     padding: 16px 0;
     backdrop-filter: blur(10px);
     background-color: var(--hero-bg);
+  }
+  @media (min-width: 768px) {
+    .cm-controls {
+      position: sticky;
+      /* El JS mide el header real y lo expone en la var. */
+      top: var(--ev-sticky-top, 110px);
+    }
   }
   .cm-controls-row {
     display: flex;

@@ -26,19 +26,21 @@ const {
 } = Astro.props;
 
 // Clases base compartidas por todas las variantes
+// El anillo de foco lo dibuja .btn-base:focus-visible abajo (usa el acento),
+// por eso aquí no van las utilidades ring-* de Tailwind.
 const baseClasses =
-  "btn-base inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium focus:outline-none focus-visible:ring-4";
+  "btn-base inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-medium focus:outline-none";
 
-// Estilos por variante
+// Estilos por variante.
+// Los colores salen de --brand-accent (ver global.css): en el sitio es el
+// azul IEEE, y en /chapters/wie es morado, en /chapters/pes verde, etc.
+// Así los botones cambian de marca sin tocar este archivo.
 const variantClasses = {
-  primary:
-    "border-2 border-ieee-blue bg-ieee-blue text-white hover:bg-icesi-blue focus-visible:ring-ieee-blue/50",
-  outline:
-    "border-2 border-ieee-blue bg-transparent text-ieee-blue hover:bg-ieee-blue hover:text-white focus-visible:ring-ieee-blue/50",
-  nav: "bg-ieee-blue text-white hover:bg-icesi-blue focus-visible:ring-white/50",
-  hero: "btn-hero border-2 border-ieee-blue bg-ieee-blue text-white focus-visible:ring-ieee-blue/50",
-  light:
-    "bg-white text-ieee-blue hover:bg-off-white focus-visible:ring-white/50",
+  primary: "btn-accent border-2",
+  outline: "btn-accent-outline border-2 bg-transparent",
+  nav: "btn-accent",
+  hero: "btn-hero btn-accent border-2",
+  light: "btn-accent-light bg-white",
 };
 
 const classes = [baseClasses, variantClasses[variant], extraClass];
@@ -60,20 +62,57 @@ const isLink = href !== undefined;
 }
 
 <style is:global>
+  /* === Colores: siempre derivados de --brand-accent === */
+  /* Relleno sólido (primary, nav, hero) */
+  .btn-accent {
+    background-color: var(--brand-accent);
+    border-color: var(--brand-accent);
+    color: #ffffff;
+  }
+  .btn-accent:hover {
+    /* Un paso más oscuro del mismo color, sin definir un segundo tono */
+    background-color: color-mix(in srgb, var(--brand-accent) 85%, black);
+    border-color: color-mix(in srgb, var(--brand-accent) 85%, black);
+  }
+
+  /* Contorno (outline): se rellena al pasar el mouse */
+  .btn-accent-outline {
+    border-color: var(--brand-accent);
+    color: var(--brand-accent);
+  }
+  .btn-accent-outline:hover {
+    background-color: var(--brand-accent);
+    color: #ffffff;
+  }
+
+  /* Sobre fondos oscuros/de color (light): botón blanco, texto del acento */
+  .btn-accent-light {
+    color: var(--brand-accent);
+  }
+  .btn-accent-light:hover {
+    background-color: var(--color-off-white);
+  }
+
+  .btn-base:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 50%, transparent);
+  }
+
   /* === Animación B: relieve (todas las variantes) === */
   .btn-base {
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 98, 155, 0.25);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-accent) 25%, transparent);
     transition:
       transform 0.2s ease,
       box-shadow 0.2s ease,
       background-color 0.2s ease,
+      border-color 0.2s ease,
       color 0.2s ease;
   }
 
   .btn-base:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0, 98, 155, 0.4);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--brand-accent) 40%, transparent);
   }
 
   .btn-base:active {

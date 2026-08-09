@@ -9,11 +9,35 @@ import PhotosCarousel from "../components/sections/PhotosCarousel.astro";
 import EventsSection from "../components/sections/EventsSection.astro";
 import CommunityMosaic from "../components/CommunityMosaic.astro";
 import MembershipMerch from "../components/sections/MembershipMerch.astro";
+import FeaturedEventBanner from "../components/FeaturedEventBanner.astro";
+import { events } from "../data/events";
+
+// isHome → el <title> es el completo ("IEEE ICESI — Rama Estudiantil de la
+// Universidad Icesi") en vez de "Inicio | IEEE ICESI", que no aporta nada
+// en los resultados de búsqueda.
+//
+// La description se mantiene por debajo de ~160 caracteres: es lo que
+// Google alcanza a mostrar antes de cortarla con "…".
+
+// Banner del evento destacado (mismo que sale en /events). Se elige con
+// `featured: true` en events.ts. Si nadie está marcado, no se pinta nada.
+const featured = events.find((e) => e.featured);
 ---
 
-<Layout title="Inicio">
+<Layout
+  isHome
+  title="Inicio"
+  description="Rama Estudiantil IEEE de la Universidad Icesi: capítulos técnicos, eventos, talleres y proyectos para estudiantes de ingeniería en Cali."
+>
   <Hero />
   <AboutUsVideo videoId="msCpKC7yhhU" />
+  {
+    featured && (
+      <section class="mx-auto max-w-screen-xl px-6 pt-12 lg:px-12">
+        <FeaturedEventBanner event={featured} />
+      </section>
+    )
+  }
   <EventsSection />
   <MembershipMerch />
   <Slider />

@@ -1,0 +1,690 @@
+---
+/**
+ * PÁGINA DE CAPÍTULO — /chapters/[slug]
+ * Una página por capítulo (pes, comsoc, wie, cs, ci, aes). Toda la página
+ * toma el COLOR de su capítulo: la navbar (link activo, botón "Únete ya",
+ * línea inferior), el hero, los chips y los botones se pintan del mismo tono.
+ * El "Inicio" y el CTA de la navbar se quedan; solo cambia la marca.
+ *
+ * Todo el contenido sale de src/data/chapters.ts — no se edita este archivo
+ * para cambiar textos, colores ni actividades.
+ * Guardar como: src/pages/chapters/[slug].astro
+ * By: Majumashe - WebMaster 2026
+ */
+
+import Layout from "../../layouts/Layout.astro";
+import ChapterArt from "../../components/chapters/ChapterArt.astro";
+import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
+import Button from "../../components/ui/Button.astro";
+import { chapters } from "../../data/chapters";
+import { events } from "../../data/events";
+
+// getStaticPaths: una página por capítulo.
+export function getStaticPaths() {
+  return chapters.map((chapter) => ({
+    params: { slug: chapter.slug },
+    props: { chapter },
+  }));
+}
+
+const { chapter } = Astro.props;
+
+// Color de marca que se pasa al Layout → tiñe navbar y toda la página.
+const accent = {
+  light: chapter.accent,
+  dark: chapter.accentDark,
+  second: chapter.accent2,
+};
+
+// Otros capítulos, para el navegador del final.
+const others = chapters.filter((c) => c.slug !== chapter.slug);
+
+// Eventos organizados por este capítulo (si los hay).
+const chapterEvents = events
+  .filter((e) => e.organizers?.includes(chapter.slug))
+  .sort((a, b) => +new Date(b.date) - +new Date(a.date))
+  .slice(0, 3);
+
+function eventDate(date: string) {
+  return new Date(date).toLocaleDateString("es-CO", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+// Description para buscadores. El `tagline` solo es una frase de gancho:
+// se lee bonito en la página pero no dice de qué trata el capítulo. Le
+// anteponemos el nombre y le sumamos el arranque de la descripción real,
+// recortado a ~160 caracteres (lo que Google muestra antes de cortar).
+const metaDescription = `${chapter.fullName} — IEEE ICESI. ${chapter.description}`
+  .slice(0, 157)
+  .replace(/\s+\S*$/, "")
+  .concat("…");
+---
+
+<Layout
+  title={`${chapter.name} — ${chapter.fullName}`}
+  description={metaDescription}
+  accent={accent}
+>
+  <!-- ===== Hero del capítulo ===== -->
+  <section class="cp-hero">
+    <div class="cp-hero-art" aria-hidden="true">
+      <ChapterArt art={chapter.art} animated />
+    </div>
+    <div class="cp-hero-inner mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <a href="/chapters" class="cp-back">← Todos los capítulos</a>
+
+      <div class="cp-hero-head">
+        <span class="cp-hero-logo">
+          <img src={chapter.logo.src} alt={`Logo ${chapter.name}`} />
+        </span>
+        <div>
+          <span class="cp-eyebrow">{chapter.name}</span>
+          <h1 class="cp-hero-title">{chapter.fullName}</h1>
+        </div>
+      </div>
+
+      <p class="cp-hero-tagline">{chapter.tagline}</p>
+      <p class="cp-hero-desc">{chapter.description}</p>
+
+      <div class="cp-hero-actions">
+        <Button href="/join-us" variant="primary">Unirme a {chapter.name}</Button>
+        <Button href="/events" variant="outline">Ver eventos</Button>
+      </div>
+
+      <!-- Números del capítulo -->
+      <div class="cp-stats">
+        {
+          chapter.stats.map((s) => (
+            <div class="cp-stat">
+              <span class="cp-stat-num">{s.value}</span>
+              <span class="cp-stat-label">{s.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Áreas de enfoque ===== -->
+  <section class="cp-section">
+    <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
+      <div class="cp-kicker">
+        <span>En qué nos enfocamos</span>
+      </div>
+      <div class="cp-focus">
+        {chapter.focus.map((f) => <span class="cp-focus-chip">{f}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Qué hacemos ===== -->
+  <section class="cp-section cp-section--alt">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="cp-kicker"><span>Qué hacemos</span></div>
+      <h2 class="cp-h2">Actividades donde puedes meterte desde ya</h2>
+      <div class="cp-acts">
+        {
+          chapter.activities.map((a) => (
+            <article class="cp-act">
+              <span class="cp-act-icon">
+                <ActivityIcon name={a.icon} />
+              </span>
+              <h3 class="cp-act-title">{a.title}</h3>
+              <p class="cp-act-text">{a.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Proyectos ===== -->
+  <section class="cp-section">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="cp-kicker"><span>En qué estamos trabajando</span></div>
+      <h2 class="cp-h2">Proyectos abiertos</h2>
+      <p class="cp-lead">
+        Proyectos reales del capítulo. Puedes sumarte a uno aunque estés empezando — se aprende
+        haciendo.
+      </p>
+      <div class="cp-projects">
+        {
+          chapter.projects.map((p) => (
+            <article class="cp-project">
+              <div class="cp-project-art" aria-hidden="true">
+                <ChapterArt art={chapter.art} />
+              </div>
+              <div class="cp-project-body">
+                <span class="cp-project-tag">{p.tag}</span>
+                <h3 class="cp-project-title">{p.title}</h3>
+                <p class="cp-project-text">{p.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Eventos del capítulo (solo si hay) ===== -->
+  {
+    chapterEvents.length > 0 && (
+      <section class="cp-section cp-section--alt">
+        <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+          <div class="cp-kicker">
+            <span>Eventos del capítulo</span>
+          </div>
+          <h2 class="cp-h2">Lo que hemos organizado</h2>
+          <div class="cp-events">
+            {chapterEvents.map((e) => (
+              <a href={`/events/${e.slug}`} class="cp-event">
+                <span class="cp-event-date">{eventDate(e.date)}</span>
+                <h3 class="cp-event-title">{e.title}</h3>
+                <p class="cp-event-text">{e.description}</p>
+                <span class="cp-event-cta">Ver evento →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ===== Llamado a unirse ===== -->
+  <section class="cp-cta">
+    <div class="cp-cta-art" aria-hidden="true">
+      <ChapterArt art={chapter.art} animated />
+    </div>
+    <div class="cp-cta-inner mx-auto max-w-screen-xl px-6 py-20 text-center lg:px-12">
+      <h2 class="cp-cta-title">¿Te suena {chapter.name}?</h2>
+      <p class="cp-cta-sub">
+        Escríbete a la rama y te conectamos con el equipo de {chapter.name}. No necesitas saber de
+        todo — necesitas querer aprender.
+      </p>
+      <div class="cp-cta-actions">
+        <Button href="/join-us" variant="light">Únete ya</Button>
+        <Button href="/contact" variant="outline">Hablar con la rama</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Otros capítulos ===== -->
+  <section class="cp-section">
+    <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
+      <div class="cp-kicker"><span>Explora otros capítulos</span></div>
+      <div class="cp-others">
+        {
+          others.map((c) => (
+            <a
+              href={`/chapters/${c.slug}`}
+              class="cp-other"
+              style={`--o:${c.accent}; --o-dark:${c.accentDark};`}
+            >
+              <span class="cp-other-logo">
+                <img src={c.logo.src} alt="" loading="lazy" />
+              </span>
+              <span class="cp-other-name">{c.name}</span>
+              <span class="cp-other-full">{c.fullName}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  section {
+    background-color: var(--hero-bg);
+    transition: background-color 0.3s ease;
+  }
+
+  /* ===== Hero ===== */
+  .cp-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-accent) 25%, transparent);
+    background:
+      radial-gradient(
+        90% 120% at 85% 0%,
+        color-mix(in srgb, var(--brand-accent-2) 14%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--brand-accent) 12%, transparent),
+        transparent 55%
+      ),
+      var(--hero-bg);
+  }
+  .cp-hero-art {
+    position: absolute;
+    top: 50%;
+    right: -8%;
+    transform: translateY(-50%);
+    width: min(46%, 520px);
+    color: var(--brand-accent);
+    opacity: 0.42;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+  }
+  .cp-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .cp-back {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .cp-back:hover {
+    text-decoration: underline;
+  }
+  .cp-hero-head {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .cp-hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.4);
+  }
+  .cp-hero-logo img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .cp-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .cp-hero-title {
+    font-size: clamp(28px, 4.5vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--hero-text);
+  }
+  .cp-hero-tagline {
+    margin-top: 22px;
+    max-width: 40ch;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--hero-text);
+  }
+  .cp-hero-desc {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .cp-hero-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .cp-stats {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .cp-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .cp-stat-num {
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--brand-accent);
+  }
+  .cp-stat-label {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+
+  /* ===== Secciones ===== */
+  .cp-section--alt {
+    background-color: color-mix(in srgb, var(--brand-accent) 4%, var(--hero-bg));
+  }
+  .cp-kicker {
+    margin-bottom: 14px;
+    border-left: 3px solid var(--brand-accent);
+    padding-left: 12px;
+  }
+  .cp-kicker span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .cp-h2 {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--hero-text);
+    max-width: 22ch;
+  }
+  .cp-lead {
+    margin-top: 12px;
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+
+  /* Chips de enfoque */
+  .cp-focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cp-focus-chip {
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--hero-text);
+    background: color-mix(in srgb, var(--brand-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-accent) 30%, transparent);
+  }
+
+  /* Actividades */
+  .cp-acts {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .cp-act {
+    padding: 26px;
+    border-radius: 16px;
+    background: var(--hero-bg);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .cp-act:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--brand-accent) 45%, transparent);
+    box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.5);
+  }
+  .cp-act-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  }
+  .cp-act-title {
+    margin-top: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--hero-text);
+  }
+  .cp-act-text {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+
+  /* Proyectos */
+  .cp-projects {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .cp-project {
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--hero-bg);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .cp-project:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--brand-accent) 45%, transparent);
+    box-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.5);
+  }
+  .cp-project-art {
+    color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-accent) 18%, transparent);
+    height: 140px;
+    overflow: hidden;
+  }
+  .cp-project-art :global(svg.chapter-art) {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .cp-project-body {
+    padding: 20px 22px 24px;
+  }
+  .cp-project-tag {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+  }
+  .cp-project-title {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--hero-text);
+  }
+  .cp-project-text {
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+
+  /* Eventos del capítulo */
+  .cp-events {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .cp-event {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    border-radius: 16px;
+    text-decoration: none;
+    background: var(--hero-bg);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+  .cp-event:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--brand-accent) 45%, transparent);
+  }
+  .cp-event-date {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--brand-accent);
+  }
+  .cp-event-title {
+    margin-top: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--hero-text);
+  }
+  .cp-event-text {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--hero-text-muted);
+    flex: 1;
+  }
+  .cp-event-cta {
+    margin-top: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+
+  /* ===== CTA final (fondo con el color del capítulo) ===== */
+  .cp-cta {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg,
+      var(--brand-accent),
+      color-mix(in srgb, var(--brand-accent) 65%, var(--brand-accent-2))
+    );
+  }
+  .cp-cta-art {
+    position: absolute;
+    inset: 0;
+    color: rgba(255, 255, 255, 0.55);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+  .cp-cta-art :global(svg.chapter-art) {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .cp-cta-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .cp-cta-title {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .cp-cta-sub {
+    margin: 14px auto 0;
+    max-width: 54ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .cp-cta-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  /* En la franja de color, el botón "outline" va en blanco para contrastar */
+  .cp-cta-actions :global(.btn-accent-outline) {
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+  }
+  .cp-cta-actions :global(.btn-accent-outline:hover) {
+    background-color: #ffffff;
+    color: var(--brand-accent);
+  }
+
+  /* ===== Otros capítulos ===== */
+  .cp-others {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+  }
+  .cp-other {
+    --oc: var(--o);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 22px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    background: color-mix(in srgb, var(--hero-text) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease;
+  }
+  :global([data-theme="dark"]) .cp-other {
+    --oc: var(--o-dark);
+  }
+  .cp-other:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--oc) 55%, transparent);
+  }
+  .cp-other-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+  .cp-other-logo img {
+    max-height: 24px;
+    width: auto;
+  }
+  .cp-other-name {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--oc);
+  }
+  .cp-other-full {
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--hero-text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cp-act:hover,
+    .cp-project:hover,
+    .cp-event:hover,
+    .cp-other:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -26,21 +26,23 @@ interface Props {
 }
 
 const { event } = Astro.props;
+
+// El countdown apunta al cierre de inscripciones si el evento lo declara:
+// para quien mira el banner, la fecha que urge es la de inscribirse, no la
+// del evento. Si no hay plazo, se cuenta hacia el evento como siempre.
+const target = event.registerDeadline ?? event.date;
+const label = event.registerDeadline ? "Cierran inscripciones en" : "Faltan";
 ---
 
 <a
   href={`/events/${event.slug}`}
   class="banner"
-  data-banner-date={event.date}
+  data-banner-date={target}
   aria-label={`Ver detalles de ${event.title}`}
 >
   <!-- Imagen del banner (móvil vs desktop) -->
   <picture>
-    {
-      event.bannerMobile && (
-        <source media="(max-width: 767px)" srcset={event.bannerMobile} />
-      )
-    }
+    {event.bannerMobile && <source media="(max-width: 767px)" srcset={event.bannerMobile} />}
     <img
       src={event.bannerDesktop || event.bannerMobile}
       alt={event.title}
@@ -51,6 +53,7 @@ const { event } = Astro.props;
 
   <!-- Countdown: esquina inferior derecha -->
   <div class="banner-countdown" data-countdown>
+    <span class="cd-label">{label}</span>
     <div class="cd-unit"><span data-days>0</span><small>días</small></div>
     <div class="cd-sep">:</div>
     <div class="cd-unit"><span data-hours>00</span><small>horas</small></div>
@@ -109,8 +112,21 @@ const { event } = Astro.props;
     gap: 10px;
     padding: 10px 18px;
     border-radius: 12px;
-    background: rgba(14, 17, 19, 0.55);
+    background: rgba(14, 17, 19, 0.68);
     backdrop-filter: blur(6px);
+  }
+  /* Dice a qué apunta la cuenta atrás: sin esto, un "8 días" sobre el arte
+     del evento se lee como "faltan 8 días para el evento", que sería falso
+     cuando lo que se acaba es el plazo de inscripción. */
+  .cd-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin-right: 4px;
+    max-width: 90px;
+    line-height: 1.2;
   }
   .cd-unit {
     display: flex;

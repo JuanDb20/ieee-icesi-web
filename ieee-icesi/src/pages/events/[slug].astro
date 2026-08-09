@@ -11,6 +11,7 @@ import Button from "../../components/ui/Button.astro";
 import { events } from "../../data/events";
 import { chapters } from "../../data/chapters";
 import EventGallery from "../../components/EventGallery.astro";
+import { SITE } from "../../data/site";
 
 // getStaticPaths: le dice a Astro qué páginas generar (una por evento).
 export function getStaticPaths() {
@@ -35,12 +36,123 @@ const timeStr = new Date(event.date).toLocaleTimeString("es-CO", {
   minute: "2-digit",
 });
 
+// Eventos de varios días: se muestra el rango ("11 – 13 de septiembre de
+// 2026") en vez de solo el primer día, que haría creer que dura una jornada.
+const endDateStr = event.endDate
+  ? new Date(event.endDate).toLocaleDateString("es-CO", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })
+  : null;
+
 const organizerChapters = (event.organizers || [])
   .map((slug) => chapters.find((c) => c.slug === slug))
   .filter(Boolean);
+
+// ─────────────────────────────────────────────────────────────
+// DATOS ESTRUCTURADOS DEL EVENTO (schema.org/Event)
+// Esto es lo que permite que Google muestre el evento con su
+// fecha y lugar en los resultados, y que aparezca en la búsqueda
+// de eventos. Sale TODO de events.ts, no hay nada escrito a mano.
+// ─────────────────────────────────────────────────────────────
+
+// Las fechas en events.ts son "2026-07-12T10:00", sin zona horaria.
+// schema.org espera ISO 8601 completo, así que le añadimos el huso
+// de Colombia (-05:00). Sin esto, Google asume UTC y muestra la hora
+// corrida 5 horas.
+const startDate = `${event.date}:00-05:00`;
+
+// Presencial/Híbrido/Virtual → el vocabulario que entiende schema.org.
+const attendanceMode =
+  event.modality === "Virtual"
+    ? "https://schema.org/OnlineEventAttendanceMode"
+    : event.modality === "Híbrido"
+      ? "https://schema.org/MixedEventAttendanceMode"
+      : "https://schema.org/OfflineEventAttendanceMode";
+
+const eventSchema = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: event.title,
+  description: event.description,
+  startDate,
+  eventAttendanceMode: attendanceMode,
+  eventStatus: "https://schema.org/EventScheduled",
+  // Las imágenes deben ir con URL absoluta para que Google las use.
+  image: [new URL(event.image, SITE.url).href],
+  location:
+    event.modality === "Virtual"
+      ? { "@type": "VirtualLocation", name: event.location }
+      : {
+          "@type": "Place",
+          name: event.location,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Cali",
+            addressRegion: "Valle del Cauca",
+            addressCountry: "CO",
+          },
+        },
+  ...(event.endDate ? { endDate: `${event.endDate}:00-05:00` } : {}),
+  // Quién organiza. Para eventos externos (un congreso de IEEE Colombia, por
+  // ejemplo) hay que nombrar al organizador real: si cayera en el `else`,
+  // estaríamos declarándole a Google que lo organiza la rama.
+  organizer: event.organizerName
+    ? {
+        "@type": "Organization",
+        name: event.organizerName,
+        ...(event.externalUrl ? { url: event.externalUrl } : {}),
+      }
+    : organizerChapters.length > 0
+      ? organizerChapters.map((ch) => ({
+          "@type": "Organization",
+          name: `${ch!.fullName} — IEEE ICESI`,
+          // Con barra final: es la URL real, sin redirección de por medio.
+          url: new URL(`/chapters/${ch!.slug}/`, SITE.url).href,
+        }))
+      : {
+          "@type": "Organization",
+          name: "Rama Estudiantil IEEE Universidad Icesi",
+          url: SITE.url,
+        },
+  // El ponente, si el evento tiene uno.
+  ...(event.capacity ? { maximumAttendeeCapacity: event.capacity } : {}),
+  ...(event.speaker
+    ? {
+        performer: {
+          "@type": "Person",
+          name: event.speaker.name,
+          jobTitle: event.speaker.role,
+        },
+      }
+    : {}),
+  // Los eventos propios de la rama son gratuitos, y así se declara.
+  // Los externos pueden cobrar inscripción (el RNR la cobra): ahí se omite
+  // el precio en vez de afirmar un "0" que sería falso ante Google.
+  ...(event.registerUrl && !isPast
+    ? {
+        offers: {
+          "@type": "Offer",
+          url: event.registerUrl,
+          availability: "https://schema.org/InStock",
+          ...(event.externalUrl ? {} : { price: "0", priceCurrency: "COP" }),
+        },
+      }
+    : {}),
+};
+
+// image={event.image} → al compartir el link del evento en WhatsApp o
+// LinkedIn se ve la foto del evento, no la imagen genérica del sitio.
+// ogType="article" → Open Graph distingue una página de contenido con
+// fecha (el evento) de una página fija del sitio ("website").
 ---
 
-<Layout title={event.title} description={event.description}>
+<Layout title={event.title} description={event.description} image={event.image} ogType="article">
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(eventSchema)} />
+  </Fragment>
+
   <article class="event-detail">
     <!-- Imagen grande -->
     <div class="event-hero-img">
@@ -66,6 +178,7 @@ const organizerChapters = (event.organizers || [])
         <div class="detail-meta-item">
           <strong>Fecha</strong>
           <span class="capitalize">{dateStr}</span>
+          {endDateStr && <span class="detail-meta-end">hasta el {endDateStr}</span>}
         </div>
         <div class="detail-meta-item">
           <strong>Hora</strong>
@@ -114,6 +227,31 @@ const organizerChapters = (event.organizers || [])
         )
       }
 
+      <!-- Organizador externo: deja claro que el evento no es de la rama -->
+      {
+        event.organizerName && (
+          <div class="detail-external">
+            <span class="detail-organizers-label">Organiza</span>
+            <p class="detail-external-name">{event.organizerName}</p>
+            <p class="detail-external-note">
+              Este evento no lo organiza la Rama Estudiantil IEEE ICESI. Lo compartimos porque está
+              abierto a nuestros miembros.
+              {event.registerDeadline && " Las inscripciones tienen fecha de cierre."}
+            </p>
+            {event.externalUrl && (
+              <a
+                href={event.externalUrl}
+                class="detail-external-link"
+                target="_blank"
+                rel="noopener"
+              >
+                Ver el sitio oficial del evento ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+
       <!-- Organizadores -->
       {
         organizerChapters.length > 0 && (
@@ -151,10 +289,9 @@ const organizerChapters = (event.organizers || [])
             <span>{event.rating.toFixed(1)} / 5 según asistentes</span>
           </div>
         )
-      } 
+      }
       <EventGallery slug={event.slug} title={event.title} />
     </div>
-   
   </article>
 </Layout>
 
@@ -253,6 +390,10 @@ const organizerChapters = (event.organizers || [])
     font-size: 15px;
     color: var(--hero-text);
   }
+  .detail-meta-end {
+    font-size: 13px !important;
+    color: var(--hero-text-muted) !important;
+  }
 
   .detail-desc {
     font-size: 1.1rem;
@@ -301,6 +442,36 @@ const organizerChapters = (event.organizers || [])
   .detail-speaker-role {
     font-size: 14px;
     color: var(--hero-text-muted);
+  }
+
+  /* Bloque de evento externo (congresos IEEE que no organiza la rama) */
+  .detail-external {
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--color-ieee-blue) 25%, transparent);
+    background: color-mix(in srgb, var(--color-ieee-blue) 5%, transparent);
+    margin-bottom: 2rem;
+  }
+  .detail-external-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--hero-text);
+    margin: 6px 0 8px;
+  }
+  .detail-external-note {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+    margin-bottom: 12px;
+  }
+  .detail-external-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ieee-blue);
+  }
+  .detail-external-link:hover {
+    text-decoration: underline;
   }
 
   .detail-organizers {

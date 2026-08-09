@@ -24,16 +24,36 @@
   --font-formata: "Formata", system-ui, sans-serif;
 }
 
+/* ============================================
+   COLOR DE ACENTO — marca activa de la página
+   ============================================
+   Por defecto es el azul IEEE. Las páginas de capítulo
+   (/chapters/wie, /chapters/pes, …) pasan `accent` al Layout,
+   que escribe --acc-light / --acc-dark / --acc-2 en el <html>.
+   Todo lo que se tiñe (navbar, botones, chips, heros) lee
+   --brand-accent, así que el cambio de marca es automático.
+
+   Ojo: --acc-* se define en el <html> por estilo inline, y
+   --brand-accent se resuelve aquí según el tema activo. Por eso
+   un mismo capítulo puede tener un morado para claro y otro
+   más luminoso para oscuro sin JavaScript de por medio.
+   ============================================ */
+
 /* === MODO CLARO (por defecto) === */
 :root {
   --hero-bg: #f7f9fc; /* off-white */
   --hero-text: #212121; /* title-black */
   --hero-text-muted: #737a87; /* slate-blue */
+
+  /* Acento: cae al azul IEEE si la página no define capítulo */
+  --brand-accent: var(--acc-light, #00629b);
+  --brand-accent-2: var(--acc-2, #01a499);
+
   --nav-bg: #ffffff;
   --nav-text: #5f5e5a; /* links inactivos */
-  --nav-text-active: #00629b; /* link activo + logo */
+  --nav-text-active: var(--brand-accent); /* link activo + logo */
   --nav-border: #e5e7eb;
-  --nav-cta-bg: #00629b;
+  --nav-cta-bg: var(--brand-accent);
   --nav-cta-text: #ffffff;
   --nav-toggle-icon: #737a87;
 }
@@ -44,11 +64,16 @@
   --hero-bg: #0e1113; /* gunmetal */
   --hero-text: #f7f9fc; /* off-white */
   --hero-text-muted: #c4ccd6; /* cool-grey */
+
+  /* Versión luminosa del acento (contraste sobre fondo oscuro) */
+  --brand-accent: var(--acc-dark, #4da3db);
+  --brand-accent-2: var(--acc-2, #35c2b8);
+
   --nav-bg: #0e1113; /* gunmetal */
   --nav-text: #c4ccd6; /* cool-grey */
-  --nav-text-active: #4da3db; /* azul brillante para contraste */
+  --nav-text-active: var(--brand-accent); /* azul brillante para contraste */
   --nav-border: #212121; /* title-black */
-  --nav-cta-bg: #1e7fc4;
+  --nav-cta-bg: var(--brand-accent);
   --nav-cta-text: #ffffff;
   --nav-toggle-icon: #c4ccd6;
 }

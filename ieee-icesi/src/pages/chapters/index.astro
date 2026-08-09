@@ -1,0 +1,419 @@
+---
+/**
+ * PÁGINA CAPÍTULOS — /chapters
+ * Índice de las seis sociedades técnicas. No es un muro de logos: cada
+ * tarjeta muestra el color, la escena y las actividades del capítulo, y
+ * enlaza a su página propia (/chapters/[slug]). Buscador + filtro por área,
+ * mismo patrón que /community y /events.
+ * Guardar como: src/pages/chapters/index.astro
+ * By: Majumashe - WebMaster 2026
+ */
+
+import Layout from "../../layouts/Layout.astro";
+import ChapterCard from "../../components/cards/ChapterCard.astro";
+import ChapterArt from "../../components/chapters/ChapterArt.astro";
+import { chapters } from "../../data/chapters";
+
+// Chips de filtro: uno por capítulo, mostrando su color propio.
+const filters = [
+  { key: "all", label: "Todos", color: "" },
+  ...chapters.map((c) => ({ key: c.slug, label: c.name, color: c.accent })),
+];
+---
+
+<Layout
+  title="Capítulos & Grupos"
+  description="Las seis sociedades técnicas de la Rama IEEE ICESI: energía, telecomunicaciones, computación, inteligencia computacional, aeroespacial y WIE."
+>
+  <!-- ===== Hero ===== -->
+  <section class="ch-hero">
+    <div class="ch-hero-art" aria-hidden="true">
+      <ChapterArt art="network" animated />
+    </div>
+    <div class="ch-hero-inner mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="mb-4 border-l-[3px] border-ieee-blue pl-3">
+        <span class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase">
+          Capítulos & Grupos
+        </span>
+      </div>
+      <h1 class="ch-hero-title">Encuentra tu lugar en la ingeniería</h1>
+      <p class="ch-hero-sub">
+        Seis sociedades técnicas, seis formas de meterle mano a lo que te apasiona. No es solo
+        teoría: construimos cohetes, entrenamos modelos, levantamos antenas y escribimos código que
+        de verdad se usa. Elige por dónde empezar.
+      </p>
+
+      <div class="ch-hero-stats">
+        <div class="ch-stat">
+          <span class="ch-stat-num">6</span>
+          <span class="ch-stat-label">Capítulos técnicos</span>
+        </div>
+        <div class="ch-stat">
+          <span class="ch-stat-num">+120</span>
+          <span class="ch-stat-label">Miembros activos</span>
+        </div>
+        <div class="ch-stat">
+          <span class="ch-stat-num">+40</span>
+          <span class="ch-stat-label">Actividades al año</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Buscador + filtros (sticky) ===== -->
+  <section class="ch-controls">
+    <div class="mx-auto max-w-screen-xl px-6 lg:px-12">
+      <div class="ch-controls-row">
+        <div class="ch-search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="ch-search"
+            placeholder="Buscar por interés: robots, redes, IA…"
+            aria-label="Buscar capítulos"
+          />
+        </div>
+        <div class="ch-chips" id="ch-chips">
+          {
+            filters.map((f, i) => (
+              <button
+                class:list={["ch-chip", { "is-active": i === 0 }]}
+                data-filter={f.key}
+                style={f.color ? `--chip:${f.color};` : undefined}
+              >
+                {f.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Rejilla de capítulos ===== -->
+  <section class="ch-grid-section">
+    <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
+      <div class="ch-grid" id="ch-grid">
+        {chapters.map((chapter) => <ChapterCard chapter={chapter} />)}
+      </div>
+
+      <div id="ch-empty" class="ch-empty" hidden>
+        No encontramos un capítulo que coincida. Prueba con otra palabra.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cierre: llamado a unirse ===== -->
+  <section class="ch-join">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 text-center lg:px-12">
+      <h2 class="ch-join-title">¿Todavía no sabes cuál es el tuyo?</h2>
+      <p class="ch-join-sub">
+        No pasa nada. Puedes venir a una actividad de cualquier capítulo antes de decidir — la
+        mayoría de la gente llega así.
+      </p>
+      <div class="ch-join-actions">
+        <a href="/join-us" class="ch-join-btn ch-join-btn--solid">Únete a la rama</a>
+        <a href="/events" class="ch-join-btn ch-join-btn--ghost">Ver próximos eventos</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ch-hero,
+  .ch-controls,
+  .ch-grid-section,
+  .ch-join {
+    background-color: var(--hero-bg);
+    transition: background-color 0.3s ease;
+  }
+
+  /* ===== Hero ===== */
+  .ch-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  .ch-hero-art {
+    position: absolute;
+    top: 50%;
+    right: -6%;
+    transform: translateY(-50%);
+    width: min(48%, 560px);
+    color: var(--color-ieee-blue);
+    opacity: 0.5;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%);
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+  :global([data-theme="dark"]) .ch-hero-art {
+    color: #4da3db;
+    opacity: 0.28;
+  }
+  .ch-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .ch-hero-title {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--hero-text);
+    max-width: 16ch;
+  }
+  .ch-hero-sub {
+    margin-top: 18px;
+    max-width: 56ch;
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .ch-hero-stats {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .ch-stat {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 22px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    background: color-mix(in srgb, var(--hero-text) 4%, transparent);
+  }
+  .ch-stat-num {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--color-ieee-blue);
+    line-height: 1;
+  }
+  :global([data-theme="dark"]) .ch-stat-num {
+    color: #4da3db;
+  }
+  .ch-stat-label {
+    margin-top: 5px;
+    font-size: 12.5px;
+    color: var(--hero-text-muted);
+  }
+
+  /* ===== Buscador + chips (mismo diseño que /events y /community) ===== */
+  /* En móvil NO es sticky: los chips se reparten en dos filas y, sumados al
+     header, se comían media pantalla. Ahí la barra se desplaza con la página.
+     Desde tablet hacia arriba sí conviene fijarla: cabe en una sola fila. */
+  .ch-controls {
+    z-index: 30;
+    padding: 16px 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  @media (min-width: 768px) {
+    .ch-controls {
+      position: sticky;
+      top: var(--ev-sticky-top, 110px);
+    }
+  }
+  .ch-controls-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 4px 0;
+  }
+  .ch-search {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 400px;
+  }
+  .ch-search svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--hero-text-muted);
+  }
+  .ch-search input {
+    width: 100%;
+    padding: 11px 14px 11px 40px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 15%, transparent);
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    outline: none;
+  }
+  .ch-search input:focus {
+    border-color: var(--color-ieee-blue);
+  }
+  .ch-chips {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .ch-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 15%, transparent);
+    background: transparent;
+    color: var(--hero-text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  /* Cada chip resalta con el color de SU capítulo */
+  .ch-chip:hover {
+    border-color: var(--chip, var(--color-ieee-blue));
+    color: var(--hero-text);
+  }
+  .ch-chip.is-active {
+    background: var(--chip, var(--color-ieee-blue));
+    border-color: var(--chip, var(--color-ieee-blue));
+    color: white;
+  }
+
+  /* ===== Rejilla ===== */
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 26px;
+  }
+
+  .ch-empty {
+    max-width: 1280px;
+    margin: 30px auto 0;
+    padding: 40px;
+    text-align: center;
+    color: var(--hero-text-muted);
+    font-size: 14px;
+    border: 1px dashed color-mix(in srgb, var(--hero-text) 20%, transparent);
+    border-radius: 14px;
+  }
+
+  /* ===== Cierre / llamado a unirse ===== */
+  .ch-join {
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  .ch-join-title {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    color: var(--hero-text);
+  }
+  .ch-join-sub {
+    margin: 12px auto 0;
+    max-width: 52ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .ch-join-actions {
+    margin-top: 26px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .ch-join-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .ch-join-btn--solid {
+    background: var(--color-ieee-blue);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 98, 155, 0.25);
+  }
+  .ch-join-btn--solid:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 98, 155, 0.4);
+  }
+  .ch-join-btn--ghost {
+    border: 1px solid color-mix(in srgb, var(--hero-text) 25%, transparent);
+    color: var(--hero-text);
+  }
+  .ch-join-btn--ghost:hover {
+    border-color: var(--color-ieee-blue);
+    color: var(--color-ieee-blue);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ch-join-btn:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // ===== Buscador + filtro por capítulo =====
+  const search = document.getElementById("ch-search") as HTMLInputElement | null;
+  const chipsBox = document.getElementById("ch-chips");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-chapter]")];
+  const empty = document.getElementById("ch-empty");
+
+  let activeFilter = "all";
+  let query = "";
+
+  const applyFilters = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const matchesChip = activeFilter === "all" || card.dataset.slug === activeFilter;
+      const text = card.dataset.search || "";
+      const show = matchesChip && (query === "" || text.includes(query));
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (empty) empty.hidden = visible > 0;
+  };
+
+  search?.addEventListener("input", () => {
+    query = search.value.trim().toLowerCase();
+    applyFilters();
+  });
+
+  chipsBox?.addEventListener("click", (e) => {
+    const chip = (e.target as HTMLElement).closest<HTMLElement>(".ch-chip");
+    if (!chip) return;
+    chipsBox.querySelectorAll(".ch-chip").forEach((c) => c.classList.remove("is-active"));
+    chip.classList.add("is-active");
+    activeFilter = chip.dataset.filter || "all";
+    applyFilters();
+  });
+
+  // ===== Offset sticky del buscador = altura real del header =====
+  // (idéntico a /events y /community — la var la comparten las tres páginas)
+  const mainHeader = document.getElementById("main-header");
+  const updateStickyTop = () => {
+    if (!mainHeader) return;
+    const h = Math.round(mainHeader.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--ev-sticky-top", `${h}px`);
+  };
+  updateStickyTop();
+  window.addEventListener("resize", updateStickyTop, { passive: true });
+  if (mainHeader && "ResizeObserver" in window) {
+    new ResizeObserver(updateStickyTop).observe(mainHeader);
+  }
+</script>

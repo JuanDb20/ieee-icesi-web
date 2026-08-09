@@ -12,9 +12,16 @@
 
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/ui/Button.astro";
+
+// noindex → una 404 no debe aparecer en Google, pero sí seguir sus enlaces
+// ("follow") para que el rastreador llegue al resto del sitio desde aquí.
 ---
 
-<Layout title="Página no encontrada" description="La página que buscas no existe.">
+<Layout
+  noindex
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de dirección. Vuelve al inicio de la Rama Estudiantil IEEE ICESI."
+>
   <section class="notfound">
     <div class="notfound-inner">
       <img
@@ -24,8 +31,8 @@ import Button from "../components/ui/Button.astro";
       />
       <h1 class="notfound-title">¡Uy! Andy no encuentra esta página</h1>
       <p class="notfound-text">
-        Puede que el enlace esté roto o que la página se haya movido. Pero
-        tranquilo, Andy te lleva de vuelta a casa.
+        Puede que el enlace esté roto o que la página se haya movido. Pero tranquilo, Andy te lleva
+        de vuelta a casa.
       </p>
       <div class="notfound-cta">
         <Button href="/" variant="hero">Volver al inicio</Button>
