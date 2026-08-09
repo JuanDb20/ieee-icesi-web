@@ -175,13 +175,15 @@ function isActiveLink(href: string) {
     transition: background 0.3s ease;
   }
 
-  /* El nav lee variables semánticas: cambian solas según [data-theme] */
+  /* El nav lee variables semánticas: cambian solas según [data-theme]
+     Sin border-bottom a propósito: el borde del <nav> se pinta POR DEBAJO
+     de .nav-accent-line (que va dentro del nav), así que se veía una doble
+     línea —el gradiente de color y, pegada abajo, una raya gris en tema
+     claro o casi negra en oscuro—. La línea de acento de 3px ya separa
+     la barra del contenido. */
   .nav-themed {
     background-color: var(--nav-bg);
-    border-bottom: 1px solid var(--nav-border);
-    transition:
-      background-color 0.3s ease,
-      border-color 0.3s ease;
+    transition: background-color 0.3s ease;
   }
 
   /* Links de navegación con borde inferior animado */
