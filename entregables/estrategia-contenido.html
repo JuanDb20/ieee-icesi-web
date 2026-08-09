@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Estrategia de contenido y vigencia — ieeeicesi.com</title>
+    <style>
+      @page {
+        size: A4;
+        margin: 14mm 15mm 12mm 15mm;
+      }
+      * { box-sizing: border-box; }
+      body {
+        font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.5;
+        color: #212121;
+        margin: 0;
+      }
+      code, .mono {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 8.8pt;
+        color: #00629b;
+        background: #eef4f9;
+        padding: 0.5pt 3pt;
+        border-radius: 3px;
+      }
+
+      /* ── Encabezado ── */
+      .head {
+        border-bottom: 2.5pt solid #00629b;
+        padding-bottom: 7pt;
+        margin-bottom: 14pt;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .head h1 {
+        font-size: 17pt;
+        margin: 0 0 2pt;
+        letter-spacing: -0.2pt;
+      }
+      .head .sub { font-size: 9pt; color: #5a6472; }
+      .head .right { text-align: right; }
+      .head .dom { font-size: 11pt; font-weight: 700; color: #00629b; }
+      .head .meta { font-size: 8.2pt; color: #5a6472; }
+
+      h2 {
+        font-size: 10.6pt;
+        color: #00629b;
+        margin: 15pt 0 6pt;
+        padding-bottom: 3pt;
+        border-bottom: 0.8pt solid #c4ccd6;
+        page-break-after: avoid;
+      }
+      h2 .n {
+        display: inline-block;
+        background: #00629b;
+        color: #fff;
+        width: 14pt; height: 14pt;
+        line-height: 14pt;
+        text-align: center;
+        border-radius: 3px;
+        font-size: 8.4pt;
+        margin-right: 6pt;
+      }
+      p { margin: 0 0 6pt; }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 4pt 0 8pt;
+        page-break-inside: avoid;
+      }
+      th {
+        background: #00629b;
+        color: #fff;
+        font-size: 8.4pt;
+        text-align: left;
+        padding: 5pt 7pt;
+        font-weight: 600;
+        letter-spacing: 0.2pt;
+      }
+      td {
+        padding: 5pt 7pt;
+        border-bottom: 0.6pt solid #dde4ec;
+        vertical-align: top;
+        font-size: 9pt;
+      }
+      tr:nth-child(even) td { background: #f7f9fc; }
+      td.freq { font-weight: 600; color: #00629b; white-space: nowrap; }
+
+      ul { margin: 3pt 0 7pt; padding-left: 14pt; }
+      li { margin-bottom: 3.5pt; }
+
+      .roles { display: flex; gap: 9pt; margin: 5pt 0 8pt; }
+      .role {
+        flex: 1;
+        border: 0.8pt solid #c4ccd6;
+        border-top: 2.2pt solid #00629b;
+        border-radius: 4px;
+        padding: 7pt 9pt;
+        background: #fbfcfe;
+      }
+      .role h3 { margin: 0 0 3pt; font-size: 9.4pt; color: #00629b; }
+      .role p { margin: 0; font-size: 8.6pt; color: #414a56; line-height: 1.45; }
+
+      .auto {
+        background: #f2f9f8;
+        border-left: 2.5pt solid #01847b;
+        padding: 8pt 11pt;
+        border-radius: 0 4px 4px 0;
+        page-break-inside: avoid;
+      }
+      .auto ul { margin: 0; padding-left: 13pt; }
+      .auto li { font-size: 8.9pt; margin-bottom: 4pt; }
+      .auto strong { color: #01847b; }
+
+      .note {
+        font-size: 8.4pt;
+        color: #5a6472;
+        font-style: italic;
+        margin-top: 3pt;
+      }
+      .foot {
+        margin-top: 14pt;
+        padding-top: 7pt;
+        border-top: 0.8pt solid #c4ccd6;
+        font-size: 8pt;
+        color: #7b8593;
+        display: flex;
+        justify-content: space-between;
+      }
+      /* Corte de página deliberado: 1–4 en la primera hoja, 5–6 en la segunda.
+         Sin esto el salto cae a mitad de una lista. `margin-top: 0` evita que
+         la nueva página empiece con un hueco. */
+      .pagebreak {
+        page-break-before: always;
+        break-before: page;
+        margin-top: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="head">
+      <div>
+        <h1>Estrategia de contenido y vigencia</h1>
+        <div class="sub">Rama Estudiantil IEEE · Universidad Icesi</div>
+      </div>
+      <div class="right">
+        <div class="dom">ieeeicesi.com</div>
+        <div class="meta">18 páginas · 6 capítulos · 5 eventos</div>
+      </div>
+    </div>
+
+    <h2><span class="n">1</span>Frecuencia de actualización</h2>
+    <p>
+      El sitio opera con un <strong>ciclo de revisión mensual</strong> a cargo del comité de
+      comunicaciones, complementado con publicaciones puntuales cuando la agenda lo exige. Cada tipo
+      de contenido tiene su propio ritmo, definido por la naturaleza del dato y no por una fecha
+      arbitraria:
+    </p>
+
+    <table>
+      <tr>
+        <th style="width: 27%">Contenido</th>
+        <th style="width: 21%">Frecuencia</th>
+        <th>Qué se actualiza y por qué ese ritmo</th>
+      </tr>
+      <tr>
+        <td>Eventos</td>
+        <td class="freq">Mensual + por evento</td>
+        <td>
+          Cada actividad se publica antes de realizarse (fecha, lugar, cupos, inscripción) y se
+          completa después con fotos, asistencia y calificación. Es el contenido que más se mueve.
+        </td>
+      </tr>
+      <tr>
+        <td>Equipo y junta directiva</td>
+        <td class="freq">Anual</td>
+        <td>
+          Tras la elección de cada periodo. Como puede haber reelección, la actualización es
+          diferencial: se ajustan solo los cargos que cambian de titular.
+        </td>
+      </tr>
+      <tr>
+        <td>Capítulos y grupos</td>
+        <td class="freq">Semestral</td>
+        <td>
+          Proyectos, actividades y cifras de cada sociedad técnica, alineados con el calendario
+          académico y con el relevo de sus líderes.
+        </td>
+      </tr>
+      <tr>
+        <td>Páginas base<br /><span class="mono">Inicio · Únete · Contacto</span></td>
+        <td class="freq">Semestral</td>
+        <td>
+          Textos institucionales, beneficios de membresía y canales de contacto. Cambian poco por
+          diseño: son la parte estable del sitio.
+        </td>
+      </tr>
+    </table>
+
+    <h2><span class="n">2</span>Responsables</h2>
+    <div class="roles">
+      <div class="role">
+        <h3>WebMaster</h3>
+        <p>
+          Mantiene el código, publica los cambios y realiza las modificaciones estructurales. Es
+          quien despliega y quien responde por el funcionamiento técnico del sitio.
+        </p>
+      </div>
+      <div class="role">
+        <h3>Comité de comunicaciones</h3>
+        <p>
+          Aporta y revisa el contenido: convocatorias, resúmenes de eventos, fotografías y textos de
+          los capítulos. Lidera la revisión mensual.
+        </p>
+      </div>
+    </div>
+
+    <h2><span class="n">3</span>Qué hace sostenible el mantenimiento</h2>
+    <p>
+      La vigencia del sitio no depende de la disciplina de una persona, sino de una decisión de
+      arquitectura: <strong>el contenido está separado del código</strong>. Todo lo que cambia con el
+      tiempo vive en archivos de datos independientes, con documentación escrita dentro de cada uno.
+    </p>
+    <ul>
+      <li>
+        Publicar un evento consiste en añadir un objeto a <code>events.ts</code> con sus campos
+        (fecha, lugar, descripción, imagen). <strong>No se modifica ninguna plantilla</strong>: la
+        página del evento, su tarjeta en el listado y su entrada en el calendario se generan solas.
+      </li>
+      <li>
+        Todo el contenido de un capítulo — textos, color de marca, proyectos, cifras e ilustración —
+        sale de <code>chapters.ts</code>. Añadir una sociedad técnica nueva no requiere crear
+        páginas: se genera su ficha completa a partir de los datos.
+      </li>
+      <li>
+        En <code>team.ts</code> cada persona se registra una sola vez y se marca con etiquetas de
+        pertenencia (junta, capítulos, comités). Alguien que participa en tres frentes no se duplica:
+        aparece en los tres automáticamente.
+      </li>
+      <li>
+        Los enlaces del menú y las redes sociales están en <code>navigation.ts</code> y
+        <code>social.ts</code>, de modo que un cambio se refleja en las 18 páginas a la vez.
+      </li>
+    </ul>
+
+    <h2 class="pagebreak"><span class="n">4</span>Contenido que se mantiene vigente sin intervención</h2>
+    <p>
+      Parte de la estrategia consiste en <strong>reducir el trabajo manual recurrente</strong>. Estos
+      comportamientos ya están implementados y funcionan sin que nadie los ejecute:
+    </p>
+    <div class="auto">
+      <ul>
+        <li>
+          <strong>Los eventos se reclasifican solos.</strong> El sitio no tiene una lista de
+          «próximos» y otra de «pasados» que haya que mover a mano: compara la fecha de cada evento
+          con el día actual. Cuando la fecha se cumple, el evento pasa a la sección de realizados y
+          su página muestra la etiqueta correspondiente.
+        </li>
+        <li>
+          <strong>Los anuncios caducan por fecha.</strong> La barra superior de avisos se oculta sola
+          al llegar su fecha límite, sin dejar convocatorias vencidas a la vista.
+        </li>
+        <li>
+          <strong>El calendario se sitúa en el mes en curso</strong> cada vez que alguien lo abre, y
+          el año del pie de página se calcula en el momento: nunca queda desactualizado.
+        </li>
+        <li>
+          <strong>El SEO se deriva del contenido.</strong> Al publicar un evento se generan
+          automáticamente su título y descripción para buscadores, su tarjeta para compartir en redes
+          y sus datos estructurados de schema.org. El mapa XML del sitio se reconstruye completo en
+          cada publicación.
+        </li>
+      </ul>
+    </div>
+
+    <h2><span class="n">5</span>Continuidad ante el relevo de equipo</h2>
+    <p>
+      El riesgo real de un sitio universitario no es quedar desactualizado un mes: es que el equipo
+      cambie y nadie sepa cómo mantenerlo. La rama renueva su junta cada año —con posibilidad de
+      reelección, de modo que el conocimiento rara vez se pierde de golpe— y el sitio está construido
+      para que el traspaso sea posible incluso en el peor escenario:
+    </p>
+    <ul>
+      <li>
+        <strong>Documentación dentro del propio archivo.</strong> Cada archivo de datos abre con
+        instrucciones en español —«cómo agregar un evento», «cómo agregar una persona»— que explican
+        qué campos son obligatorios, cuáles opcionales y qué efecto tiene cada uno. Quien llegue
+        nuevo no necesita un manual aparte: lo encuentra donde va a trabajar.
+      </li>
+      <li>
+        <strong>Estructura declarada.</strong> Los tipos de TypeScript describen la forma exacta de
+        cada dato, y el editor señala el error mientras se escribe si falta un campo obligatorio o si
+        un capítulo se referencia con un nombre que no existe.
+      </li>
+      <li>
+        <strong>Historial completo en Git.</strong> Cada cambio queda registrado con su autor y su
+        motivo, y cualquier modificación puede revertirse.
+      </li>
+      <li>
+        <strong>Mapa del sitio documentado</strong> (adjunto en esta postulación) como referencia de
+        la arquitectura de información para quien reciba el proyecto.
+      </li>
+    </ul>
+
+    <h2><span class="n">6</span>Verificación de vigencia</h2>
+    <p>
+      La revisión mensual del comité se apoya en dos comprobaciones objetivas: el mapa XML del sitio
+      se publica para los buscadores en cada actualización, lo que permite seguir desde Google Search
+      Console qué páginas están indexadas y detectar contenido huérfano; y el sitio se reconstruye por
+      completo en cada publicación, de modo que un dato mal formado se manifiesta en ese momento y no
+      semanas después ante un visitante.
+    </p>
+
+    <div class="foot">
+      <span>Rama Estudiantil IEEE · Universidad Icesi</span>
+      <span>ieeeicesi.com</span>
+    </div>
+  </body>
+</html>
