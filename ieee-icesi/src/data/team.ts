@@ -205,4 +205,192 @@ export const team: TeamMember[] = [
     committees: ["proyectos"],
     chapters: ["cs"],
   },
+
+  // ── Miembros de la rama ──────────────────────────────────────
+  // Tomados del reporte de membresías de IEEE (agosto de 2026).
+  // SOLO el nombre: el reporte trae correos, direcciones y teléfonos que
+  // no deben salir en una web pública.
+  // Aún falta asignarles capítulo: cuando se sepa, se añade
+  //   chapters: ["cs"]   o   chapters: [{ slug: "cs", role: "..." }]
+  // y dejan de aparecer en "Miembros de la rama" para salir en su capítulo.
+  {
+    id: "jennifer-castro",
+    name: "Jennifer Castro",
+    role: "Miembro",
+  },
+  {
+    id: "david-esteban-dulce",
+    name: "David Esteban Dulce",
+    role: "Miembro",
+  },
+  {
+    id: "nicolas-javier-salazar-echeverry",
+    name: "Nicolás Javier Salazar Echeverry",
+    role: "Miembro",
+  },
+  {
+    id: "isabella-hernandez",
+    name: "Isabella Hernández",
+    role: "Miembro",
+  },
+  {
+    id: "felipe-rojas-prado",
+    name: "Felipe Rojas Prado",
+    role: "Miembro",
+  },
+  {
+    id: "sara-lucia-diaz-puerta",
+    name: "Sara Lucía Díaz Puerta",
+    role: "Miembro",
+  },
+  {
+    id: "oscar-stiven-munoz-ramirez",
+    name: "Oscar Stiven Muñoz Ramírez",
+    role: "Miembro",
+  },
+  {
+    id: "manuela-marin-millan",
+    name: "Manuela Marín Millán",
+    role: "Miembro",
+  },
+  {
+    id: "jose-david-rodriguez-pinilla",
+    name: "José David Rodríguez Pinilla",
+    role: "Miembro",
+  },
+  {
+    id: "samuel-barona",
+    name: "Samuel Barona",
+    role: "Miembro",
+  },
+  {
+    id: "isabella-londono",
+    name: "Isabella Londoño",
+    role: "Miembro",
+  },
+  {
+    id: "sara-sofia-bedoya",
+    name: "Sara Sofía Bedoya",
+    role: "Miembro",
+  },
+  {
+    id: "maria-camila-munoz",
+    name: "María Camila Muñoz",
+    role: "Miembro",
+  },
+  {
+    id: "nicolas-diaz-higuera",
+    name: "Nicolás Díaz Higuera",
+    role: "Miembro",
+  },
+  {
+    id: "juan-david-maldonado",
+    name: "Juan David Maldonado",
+    role: "Miembro",
+  },
+  {
+    id: "luis-zambrano",
+    name: "Luis Zambrano",
+    role: "Miembro",
+  },
+  {
+    id: "john-maurice-hortua",
+    name: "John Maurice Hortúa",
+    role: "Miembro",
+  },
+  {
+    id: "juan-correa",
+    name: "Juan Correa",
+    role: "Miembro",
+  },
+  {
+    id: "sara-castrillon-roldan",
+    name: "Sara Castrillón Roldán",
+    role: "Miembro",
+  },
+  {
+    id: "gabriela-mosquera-morales",
+    name: "Gabriela Mosquera Morales",
+    role: "Miembro",
+  },
+  {
+    id: "faiber-stiven-piedrahita",
+    name: "Faiber Stiven Piedrahíta",
+    role: "Miembro",
+  },
+  {
+    id: "maria-del-mar-villada",
+    name: "María del Mar Villada",
+    role: "Miembro",
+  },
+  {
+    id: "alejandro-rendon-garzon",
+    name: "Alejandro Rendón Garzón",
+    role: "Miembro",
+  },
+  {
+    id: "esteban-gaviria-zambrano",
+    name: "Esteban Gaviria Zambrano",
+    role: "Miembro",
+  },
+  {
+    id: "alejandro-perez-garcia",
+    name: "Alejandro Pérez García",
+    role: "Miembro",
+  },
+  {
+    id: "ana-sofia-henao",
+    name: "Ana Sofía Henao",
+    role: "Miembro",
+  },
+  {
+    id: "juan-manuel-casanova",
+    name: "Juan Manuel Casanova",
+    role: "Miembro",
+  },
+  {
+    id: "fredy-alejandro-cifuentes-perez",
+    name: "Fredy Alejandro Cifuentes Pérez",
+    role: "Miembro",
+  },
+  {
+    id: "andres-felipe-rivas-ospina",
+    name: "Andrés Felipe Rivas Ospina",
+    role: "Miembro",
+  },
+  {
+    id: "miguel-perez",
+    name: "Miguel Pérez",
+    role: "Miembro",
+  },
+  {
+    id: "catalina-aguirre-arroyo",
+    name: "Catalina Aguirre Arroyo",
+    role: "Miembro",
+  },
+  {
+    id: "carol-andrea-mosquera",
+    name: "Carol Andrea Mosquera",
+    role: "Miembro",
+  },
+  {
+    id: "isabella-cuervo-vargas",
+    name: "Isabella Cuervo Vargas",
+    role: "Miembro",
+  },
+  {
+    id: "luis-felipe-cadena-cortes",
+    name: "Luis Felipe Cadena Cortés",
+    role: "Miembro",
+  },
+  {
+    id: "melissa-dayana-mora-ballesteros",
+    name: "Melissa Dayana Mora Ballesteros",
+    role: "Miembro",
+  },
+  {
+    id: "diana-isabella-ramirez-caracas",
+    name: "Diana Isabella Ramírez Caracas",
+    role: "Miembro",
+  },
 ];

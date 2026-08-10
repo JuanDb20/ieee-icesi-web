@@ -48,7 +48,15 @@ const committeeSections = committees
   }))
   .filter((s) => s.people.length > 0);
 
-// Todas las secciones en orden: Junta → capítulos → comités
+// Miembros que aún no están asignados a la junta, un capítulo ni un comité.
+// Sin esta sección no aparecerían en ninguna parte: las demás se construyen
+// filtrando por pertenencia, así que quien no tiene ninguna quedaba invisible.
+const generalMembers = team
+  .filter((p) => !p.board && !p.chapters?.length && !p.committees?.length)
+  .map((p) => ({ ...p, displayRole: p.role }))
+  .sort((a, b) => a.name.localeCompare(b.name, "es"));
+
+// Todas las secciones en orden: Junta → capítulos → comités → resto
 const sections = [
   {
     key: "board",
@@ -58,6 +66,16 @@ const sections = [
   },
   ...chapterSections,
   ...committeeSections,
+  ...(generalMembers.length > 0
+    ? [
+        {
+          key: "members",
+          title: "Miembros de la rama",
+          subtitle: "Estudiantes con membresía IEEE activa",
+          people: generalMembers,
+        },
+      ]
+    : []),
 ];
 
 // Chips de filtro (uno por sección + "Todos")
