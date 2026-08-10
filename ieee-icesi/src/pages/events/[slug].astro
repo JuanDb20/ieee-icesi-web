@@ -118,13 +118,13 @@ const eventSchema = {
         },
   // El ponente, si el evento tiene uno.
   ...(event.capacity ? { maximumAttendeeCapacity: event.capacity } : {}),
-  ...(event.speaker
+  ...(event.speakers?.length
     ? {
-        performer: {
+        performer: event.speakers.map((sp) => ({
           "@type": "Person",
-          name: event.speaker.name,
-          jobTitle: event.speaker.role,
-        },
+          name: sp.name,
+          jobTitle: sp.role,
+        })),
       }
     : {}),
   // Los eventos propios de la rama son gratuitos, y así se declara.
@@ -203,26 +203,33 @@ const eventSchema = {
 
       <EventActions event={event} />
 
-      <!-- Ponente -->
+      <!-- Ponentes: uno o varios, con el título de su charla si lo hay -->
       {
-        event.speaker && (
-          <div class="detail-speaker">
-            {event.speaker.photo ? (
-              <img src={event.speaker.photo} alt={event.speaker.name} />
-            ) : (
-              <span class="detail-speaker-initials">
-                {event.speaker.name
-                  .split(" ")
-                  .map((w) => w[0])
-                  .slice(0, 2)
-                  .join("")}
-              </span>
-            )}
-            <div>
-              <div class="detail-speaker-label">Ponente</div>
-              <div class="detail-speaker-name">{event.speaker.name}</div>
-              <div class="detail-speaker-role">{event.speaker.role}</div>
+        event.speakers && event.speakers.length > 0 && (
+          <div class="detail-speakers">
+            <div class="detail-speaker-label">
+              {event.speakers.length > 1 ? `Ponentes (${event.speakers.length})` : "Ponente"}
             </div>
+            {event.speakers.map((sp) => (
+              <div class="detail-speaker">
+                {sp.photo ? (
+                  <img src={sp.photo} alt={sp.name} />
+                ) : (
+                  <span class="detail-speaker-initials">
+                    {sp.name
+                      .split(" ")
+                      .map((w) => w[0])
+                      .slice(0, 2)
+                      .join("")}
+                  </span>
+                )}
+                <div>
+                  <div class="detail-speaker-name">{sp.name}</div>
+                  <div class="detail-speaker-role">{sp.role}</div>
+                  {sp.topic && <div class="detail-speaker-topic">«{sp.topic}»</div>}
+                </div>
+              </div>
+            ))}
           </div>
         )
       }
@@ -402,14 +409,29 @@ const eventSchema = {
     margin-bottom: 2rem;
   }
 
+  /* Bloque de ponentes: la etiqueta va una sola vez arriba y debajo se
+     apilan las fichas, para que un evento con siete no repita el rótulo. */
+  .detail-speakers {
+    margin-bottom: 2rem;
+  }
+  .detail-speakers .detail-speaker-label {
+    margin-bottom: 10px;
+  }
   .detail-speaker {
     display: flex;
     align-items: center;
     gap: 16px;
-    padding: 20px;
+    padding: 16px 20px;
     border-radius: 14px;
     background: color-mix(in srgb, var(--hero-text) 4%, transparent);
-    margin-bottom: 2rem;
+    margin-bottom: 10px;
+  }
+  .detail-speaker-topic {
+    margin-top: 4px;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.45;
+    color: var(--hero-text-muted);
   }
   .detail-speaker img,
   .detail-speaker-initials {

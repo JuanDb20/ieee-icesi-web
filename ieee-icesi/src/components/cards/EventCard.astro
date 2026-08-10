@@ -104,14 +104,30 @@ const d = splitDate(event.date);
 
         <div class="event-meta">
           <span class="event-metaitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="12" r="9" />
               <polyline points="12 7 12 12 15 14" />
             </svg>
             {d.time}
           </span>
           <span class="event-metaitem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
@@ -119,18 +135,33 @@ const d = splitDate(event.date);
           </span>
         </div>
 
-        {event.speaker ? (
+        {/* En la tarjeta solo cabe un ponente: se muestra el primero y, si el
+            evento tuvo más, se indica cuántos. La lista completa está en la
+            página del evento. */}
+        {event.speakers && event.speakers.length > 0 ? (
           <div class="event-speaker">
-            {event.speaker.photo ? (
-              <img src={event.speaker.photo} alt={event.speaker.name} class="speaker-photo" />
+            {event.speakers[0].photo ? (
+              <img
+                src={event.speakers[0].photo}
+                alt={event.speakers[0].name}
+                class="speaker-photo"
+              />
             ) : (
               <span class="speaker-initials">
-                {event.speaker.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                {event.speakers[0].name
+                  .split(" ")
+                  .map((w) => w[0])
+                  .slice(0, 2)
+                  .join("")}
               </span>
             )}
             <div>
-              <div class="speaker-name">{event.speaker.name}</div>
-              <div class="speaker-role">{event.speaker.role}</div>
+              <div class="speaker-name">{event.speakers[0].name}</div>
+              <div class="speaker-role">
+                {event.speakers.length > 1
+                  ? `y ${event.speakers.length - 1} ponentes más`
+                  : event.speakers[0].role}
+              </div>
             </div>
           </div>
         ) : (
@@ -138,9 +169,7 @@ const d = splitDate(event.date);
         )}
 
         <div class="event-footer">
-          {event.capacity && (
-            <div class="event-capacity">{event.capacity} cupos disponibles</div>
-          )}
+          {event.capacity && <div class="event-capacity">{event.capacity} cupos disponibles</div>}
           {event.registerUrl && (
             <a href={event.registerUrl} class="event-register" target="_blank" rel="noopener">
               Inscribirme
@@ -161,7 +190,10 @@ const d = splitDate(event.date);
     border-radius: 18px;
     background-color: color-mix(in srgb, var(--hero-text) 4%, transparent);
     border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      border-color 0.3s ease;
   }
   .event-card:hover {
     transform: translateY(-6px);
@@ -344,7 +376,9 @@ const d = splitDate(event.date);
     text-align: center;
     font-size: 14px;
     font-weight: 600;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
   }
   .event-register:hover {
     background: var(--color-icesi-blue);
@@ -358,7 +392,9 @@ const d = splitDate(event.date);
     border-radius: 14px;
     background-color: color-mix(in srgb, var(--hero-text) 4%, transparent);
     border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
   .past-card:hover {
     transform: translateY(-4px);

@@ -143,7 +143,7 @@ const modalities = [...new Set(events.map((e) => e.modality).filter(Boolean))] a
                 data-event
                 data-type={event.type || ""}
                 data-modality={event.modality || ""}
-                data-search={`${event.title} ${event.location} ${event.speaker?.name || ""}`.toLowerCase()}
+                data-search={`${event.title} ${event.location} ${(event.speakers || []).map((sp) => sp.name).join(" ")}`.toLowerCase()}
               >
                 <EventCard event={event} />
               </div>
@@ -185,7 +185,7 @@ const modalities = [...new Set(events.map((e) => e.modality).filter(Boolean))] a
                 data-event
                 data-type={event.type || ""}
                 data-modality={event.modality || ""}
-                data-search={`${event.title} ${event.location} ${event.speaker?.name || ""}`.toLowerCase()}
+                data-search={`${event.title} ${event.location} ${(event.speakers || []).map((sp) => sp.name).join(" ")}`.toLowerCase()}
               >
                 <EventCard event={event} isPast />
               </div>

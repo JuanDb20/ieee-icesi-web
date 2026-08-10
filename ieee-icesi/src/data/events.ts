@@ -25,7 +25,8 @@
 //     - modality:    "Presencial" | "Virtual" | "Híbrido"
 //     - organizers:  lista de slugs de capítulos (deben existir en
 //                    chapters.ts). Ej: ["wie", "cs"] → muestra sus logos.
-//     - speaker:     { name, role, photo? } — ponente, si aplica
+//     - speakers:    lista de ponentes. Cada uno { name, role, topic?, photo? }
+//                    Siempre es lista, aunque solo haya una persona.
 //     - capacity:    número de cupos totales (ej. 120 → "120 cupos")
 //     - registerUrl: enlace de inscripción
 //     - rating:      calificación 1-5 para eventos YA pasados (ej. 4.7).
@@ -35,7 +36,8 @@
 
 export interface EventSpeaker {
   name: string;
-  role: string;
+  role: string; // cargo o perfil profesional
+  topic?: string; // título de su charla, si la tuvo
   photo?: string; // ruta en public/, ej. "/events/speakers/elena.jpg"
 }
 
@@ -50,7 +52,11 @@ export interface EventItem {
   type?: string;
   modality?: "Presencial" | "Virtual" | "Híbrido";
   organizers?: string[]; // slugs de chapters.ts
-  speaker?: EventSpeaker;
+  /**
+   * Ponentes del evento. Es una LISTA aunque haya uno solo: eventos como
+   * Ellas Transforman tuvieron siete, y con un campo único no cabían.
+   */
+  speakers?: EventSpeaker[];
   capacity?: number;
   registerUrl?: string;
   rating?: number; // 1-5, para eventos pasados (manual, sale de encuestas)
@@ -131,8 +137,7 @@ export const events: EventItem[] = [
   {
     slug: "women-research-development",
     title: "Women in Research & Development",
-    date: "2026-06-03T07:34",
-    endDate: "2026-06-04T01:30",
+    date: "2026-06-03T08:00",
     location: "Cali, Valle del Cauca",
     description:
       "Muestra de las contribuciones de mujeres en investigación, ingeniería y áreas STEAM: proyectos con perspectiva de género, investigación de punta y visibilidad del liderazgo femenino en ciencia y tecnología.",
@@ -144,7 +149,7 @@ export const events: EventItem[] = [
   {
     slug: "legalhack",
     title: "LegalHack",
-    date: "2026-05-31T08:52",
+    date: "2026-05-31T09:00",
     location: "Calle 18 #122-135, ICESI",
     description:
       "Evento que une el área legal con las tecnologías emergentes: ciberseguridad, el papel de la mujer en el derecho y las normas que deben cumplir los ingenieros.",
@@ -156,7 +161,7 @@ export const events: EventItem[] = [
   {
     slug: "proyecto-jace",
     title: "Proyecto JACE — IA y acceso a la justicia",
-    date: "2026-05-11T15:17",
+    date: "2026-05-11T15:00",
     location: "Calle 18 No. 122-135, ICESI",
     description:
       "Arranque del proyecto JACE junto al semillero de Derecho y Transformación Digital de Icesi. Un sistema que permitirá describir un caso en lenguaje natural y recibir orientación inicial sobre posibles acciones legales.",
@@ -193,8 +198,8 @@ export const events: EventItem[] = [
   {
     slug: "ocp-mujeres-ingenieria",
     title: "OCP — Orden, compromiso y pasión",
-    date: "2026-03-26T18:33",
-    endDate: "2026-03-27T18:33",
+    date: "2026-03-26T08:00",
+    endDate: "2026-03-27T18:00",
     location: "Santiago de Cali, Valle del Cauca",
     description:
       "Espacio para resaltar el papel de la mujer en la ingeniería. El primer día, integración entre capítulos y comunidades académicas; el segundo, orientación vocacional para estudiantes de 10.º y 11.º.",
@@ -206,7 +211,7 @@ export const events: EventItem[] = [
   {
     slug: "ia-generativa",
     title: "Inteligencia Artificial Generativa",
-    date: "2026-03-10T11:45",
+    date: "2026-03-10T11:00",
     location: "Calle 18 #122-135, ICESI",
     description:
       "Charla sobre el pasado, presente y futuro de la inteligencia artificial, y cómo esta tecnología está transformando la industria.",
@@ -214,6 +219,13 @@ export const events: EventItem[] = [
     type: "Charla",
     modality: "Presencial",
     organizers: ["cs"],
+    speakers: [
+      {
+        name: "Jose Armando",
+        role: "Ponente invitado",
+        topic: "Pasado, presente y futuro de la IA",
+      },
+    ],
   },
   {
     slug: "ellas-transforman",
@@ -221,11 +233,48 @@ export const events: EventItem[] = [
     date: "2026-03-04T09:00",
     location: "Calle 18 #122-135, ICESI",
     description:
-      "Evento de la Facultad Barberi en el marco del Día Internacional de la Mujer: cinco charlas de mujeres líderes en STEM, espacios de discusión y actividades de comunidad para reconocer su papel en la ciencia y la ingeniería.",
+      "Evento de la Facultad Barberi en el marco del Día Internacional de la Mujer: charlas de mujeres líderes en STEM, espacios de discusión y actividades de comunidad para reconocer su papel en la ciencia y la ingeniería.",
     image: "/events/ellas-transforman.jpg",
     type: "Conferencia",
     modality: "Presencial",
     organizers: ["wie"],
+    speakers: [
+      {
+        name: "Olivia González",
+        role: "Manager en TuCash",
+        topic: "From Data to Impact: Technology as a Driver of Industry Transformation",
+      },
+      {
+        name: "Rocío Segovia",
+        role: "Jefa del Departamento de Computación y Sistemas Inteligentes",
+        topic: "Trajectory, Leadership, and Transformation in Systems Engineering",
+      },
+      {
+        name: "María Isabel Rivas",
+        role: "Directora del programa de Biología",
+        topic: "The Evolution of a Life Dedicated to Biology",
+      },
+      {
+        name: "Carolina Mora",
+        role: "Directora del programa de Química Farmacéutica",
+        topic: "Knowledge as a Fundamental Principle of Success",
+      },
+      {
+        name: "Sandra Castro",
+        role: "MSc en Ciencias Químicas, con énfasis en electroquímica",
+        topic: "Redefining Potential: The Legacy and Future of Women in Electrochemistry",
+      },
+      {
+        name: "Angélica Burbano",
+        role: "Jefa del Departamento de Industria Sostenible",
+        topic: "Engineers Who Open Paths: Advancing by Creating Opportunities",
+      },
+      {
+        name: "Juliana Castro",
+        role: "Directora del Nodo de Bioeconomía, Biotecnología y Sostenibilidad",
+        topic: "Transforming Ideas into Processes that Change the World",
+      },
+    ],
   },
   {
     slug: "testlab-2026",
@@ -238,11 +287,38 @@ export const events: EventItem[] = [
     type: "Conferencia",
     modality: "Presencial",
     organizers: ["wie", "cs", "comsoc"],
+    speakers: [
+      {
+        name: "Gustavo Valencia",
+        role: "Director comercial, 24 años creando soluciones a la medida",
+        topic: "Calidad inteligente: cuando innovar rápido deja de ser un riesgo",
+      },
+      {
+        name: "Sandra Gómez",
+        role: "PhD en Inteligencia Artificial y profesora en la UPM",
+        topic: "IA aplicada que sí funciona: un caso real desde la academia",
+      },
+      {
+        name: "David Lopera",
+        role: "Ingeniero de sistemas y arquitecto de innovación",
+        topic: "Agentes IA",
+      },
+      {
+        name: "Rodrigo Flores",
+        role: "Experto en calidad de software (ISTQB, TMMi)",
+        topic: "Calidad bajo estándares: cuando la improvisación deja de ser una opción",
+      },
+      {
+        name: "John Carvajal",
+        role: "Chief Data Officer, 30 años en análisis de datos",
+        topic: "Datos primero, calidad después: el secreto de un QA impecable",
+      },
+    ],
   },
   {
     slug: "certificaton-testlab-2026",
     title: "Certificatón TestLab 2026",
-    date: "2026-02-25T21:30",
+    date: "2026-02-25T09:00",
     endDate: "2026-02-28T18:00",
     location: "Calle 18 #122-135, ICESI",
     description:
@@ -263,10 +339,14 @@ export const events: EventItem[] = [
     type: "Reunión",
     modality: "Presencial",
     organizers: ["cs"],
-    speaker: {
-      name: "Marcela Sabogal",
-      role: "Presidenta de Computer Society Colombia",
-    },
+    speakers: [
+      {
+        name: "Marcela Sabogal",
+        role: "Presidenta de Computer Society Colombia",
+        topic: "Cómo manejar tu capítulo estudiantil Computer Society en la universidad",
+        photo: "/events/speakers/marcela-sabogal.png",
+      },
+    ],
   },
   {
     slug: "charla-azure-datos",
@@ -279,10 +359,14 @@ export const events: EventItem[] = [
     type: "Charla",
     modality: "Presencial",
     organizers: ["cs", "comsoc"],
-    speaker: {
-      name: "Marcela Sabogal",
-      role: "Presidenta de Computer Society Colombia",
-    },
+    speakers: [
+      {
+        name: "Marcela Sabogal",
+        role: "Presidenta de Computer Society Colombia",
+        topic: "Ingeniería de datos con Azure",
+        photo: "/events/speakers/marcela-sabogal.png",
+      },
+    ],
   },
 
   // ── Eventos de 2025 ──
