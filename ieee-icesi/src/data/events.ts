@@ -38,7 +38,7 @@ export interface EventSpeaker {
   name: string;
   role: string; // cargo o perfil profesional
   topic?: string; // título de su charla, si la tuvo
-  photo?: string; // ruta en public/, ej. "/events/speakers/elena.jpg"
+  photo?: string; // ruta en public/, ej. "/events/speakers/marcela-sabogal.png"
 }
 
 export interface EventItem {
