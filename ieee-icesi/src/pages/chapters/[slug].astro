@@ -41,10 +41,22 @@ const accent = {
 const others = chapters.filter((c) => c.slug !== chapter.slug);
 
 // Eventos organizados por este capítulo (si los hay).
-const chapterEvents = events
+const allChapterEvents = events
   .filter((e) => e.organizers?.includes(chapter.slug))
-  .sort((a, b) => +new Date(b.date) - +new Date(a.date))
-  .slice(0, 3);
+  .sort((a, b) => +new Date(b.date) - +new Date(a.date));
+const chapterEvents = allChapterEvents.slice(0, 3);
+
+// Cifras del hero. Las de `chapter.stats` se escriben a mano en chapters.ts
+// (miembros, proyectos); la de eventos se CUENTA aquí desde events.ts, para
+// que no pueda quedar desfasada. Si el capítulo aún no tiene eventos
+// cargados, no se muestra: un "0 eventos" en grande no informa, resta.
+const heroStats = [
+  ...chapter.stats.slice(0, 1),
+  ...(allChapterEvents.length > 0
+    ? [{ value: String(allChapterEvents.length), label: "Eventos realizados" }]
+    : []),
+  ...chapter.stats.slice(1),
+];
 
 function eventDate(date: string) {
   return new Date(date).toLocaleDateString("es-CO", {
@@ -94,7 +106,7 @@ const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${ch
       <!-- Números del capítulo -->
       <div class="cp-stats">
         {
-          chapter.stats.map((s) => (
+          heroStats.map((s) => (
             <div class="cp-stat">
               <span class="cp-stat-num">{s.value}</span>
               <span class="cp-stat-label">{s.label}</span>

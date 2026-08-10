@@ -23,7 +23,10 @@
 //   activities → "Qué hacemos": lo que un estudiante haría si se une.
 //   projects   → proyectos concretos, lo que engancha de verdad.
 //   focus      → áreas técnicas, se muestran como chips.
-//   stats      → números del hero. Ajústalos a la realidad de la rama.
+//   stats      → números del hero. DEBEN ser verificables: los de miembros
+//                salen del reporte de membresías de IEEE. El número de
+//                eventos NO se escribe aquí: lo calcula la página contando
+//                los de events.ts, y si es cero no se muestra.
 //
 //   ⚠️ El contenido de abajo es una PRIMERA VERSIÓN redactada como
 //   punto de partida. Revísalo con cada capítulo y ajústalo.
@@ -134,8 +137,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "18", label: "Miembros activos" },
-      { value: "6", label: "Actividades al año" },
+      { value: "10", label: "Miembros" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -151,7 +153,14 @@ export const chapters: Chapter[] = [
     tagline: "Todo lo que viaja por el aire y nadie ve: eso es lo que estudiamos.",
     description:
       "ComSoc es el capítulo de las telecomunicaciones. Antenas, fibra óptica, redes 5G, protocolos, satélites. Trabajamos con lo que conecta al mundo: cómo se codifica una señal, cómo viaja miles de kilómetros y cómo llega intacta al otro lado. Si alguna vez te preguntaste cómo funciona realmente el WiFi, empieza por aquí.",
-    focus: ["Redes 5G", "Antenas y RF", "Fibra óptica", "IoT", "Protocolos de red", "Radio definida por software"],
+    focus: [
+      "Redes 5G",
+      "Antenas y RF",
+      "Fibra óptica",
+      "IoT",
+      "Protocolos de red",
+      "Radio definida por software",
+    ],
     activities: [
       {
         icon: "wrench",
@@ -182,8 +191,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "15", label: "Miembros activos" },
-      { value: "5", label: "Actividades al año" },
+      { value: "10", label: "Miembros" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -230,8 +238,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "24", label: "Miembros activos" },
-      { value: "8", label: "Actividades al año" },
+      { value: "11", label: "Miembros" },
       { value: "12", label: "Mentorías activas" },
     ],
   },
@@ -247,7 +254,13 @@ export const chapters: Chapter[] = [
     tagline: "Del `hola mundo` al sistema que aguanta mil usuarios.",
     description:
       "Computer Society es donde se junta la gente que programa. Desarrollo de software, arquitectura, ciberseguridad, sistemas distribuidos. Hacemos hackathones, grupos de estudio y proyectos que de verdad se despliegan. Si quieres aprender lo que no alcanza a caber en el plan de estudios, aquí pasa.",
-    focus: ["Desarrollo de software", "Ciberseguridad", "Cloud & DevOps", "Bases de datos", "Open source"],
+    focus: [
+      "Desarrollo de software",
+      "Ciberseguridad",
+      "Cloud & DevOps",
+      "Bases de datos",
+      "Open source",
+    ],
     activities: [
       {
         icon: "trophy",
@@ -278,8 +291,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "31", label: "Miembros activos" },
-      { value: "10", label: "Actividades al año" },
+      { value: "11", label: "Miembros" },
       { value: "3", label: "Proyectos abiertos" },
     ],
   },
@@ -332,8 +344,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "20", label: "Miembros activos" },
-      { value: "7", label: "Actividades al año" },
+      { value: "9", label: "Miembros" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -349,7 +360,13 @@ export const chapters: Chapter[] = [
     tagline: "Cohetes, drones y satélites. Sí, se puede desde Cali.",
     description:
       "AESS es aeroespacial y sistemas electrónicos. Cohetería experimental, drones, navegación, radar, sistemas embebidos que tienen que funcionar sí o sí. Es el capítulo donde lo que construyes despega, literalmente, y donde un error de cálculo se ve a simple vista.",
-    focus: ["Cohetería experimental", "Drones y UAV", "Sistemas embebidos", "Navegación y GPS", "Telemetría"],
+    focus: [
+      "Cohetería experimental",
+      "Drones y UAV",
+      "Sistemas embebidos",
+      "Navegación y GPS",
+      "Telemetría",
+    ],
     activities: [
       {
         icon: "rocket",
@@ -380,8 +397,7 @@ export const chapters: Chapter[] = [
       },
     ],
     stats: [
-      { value: "16", label: "Miembros activos" },
-      { value: "5", label: "Actividades al año" },
+      { value: "2", label: "Miembros" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
