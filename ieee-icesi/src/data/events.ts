@@ -116,6 +116,154 @@ export const events: EventItem[] = [
     bannerDesktop: "/banners/rnr2026-desktop.jpg",
     bannerMobile: "/banners/rnr2026-movil.jpg",
   },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar exacto. Verificado solo que es
+    // el viernes 14 de agosto de 2026. Es un evento de la rama entera, no de
+    // un capítulo, por eso no lleva `organizers`.
+    slug: "integracion-ieee",
+    title: "Integración IEEE",
+    date: "2026-08-14T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Espacio para fortalecer la relación entre los miembros nuevos y los antiguos de la rama.",
+    image: "/events/integracion-ieee.jpg",
+    type: "Encuentro",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar exacto. Lo único verificado es
+    // la fecha (28 de agosto de 2026, viernes) y que lo organiza Computer
+    // Society. Ajusta `date` y `location` cuando tengas los datos.
+    slug: "charla-techx",
+    title: "Charla TechX + Computer Society",
+    date: "2026-08-28T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Evento académico con invitado especial y fortalecimiento técnico, de la mano de Computer Society.",
+    image: "/events/charla-techx.jpg",
+    type: "Charla",
+    modality: "Presencial",
+    organizers: ["cs"],
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar. Verificado que es el jueves
+    // 10 de septiembre de 2026, víspera del RNR (que arranca el 11 a las
+    // 08:00 en Rionegro): de ahí que sea la preparación del viaje.
+    slug: "integracion-pre-rnr",
+    title: "Integración Pre-RNR",
+    date: "2026-09-10T16:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "La víspera del viaje a Rionegro. Un espacio de convivencia para que quienes representarán a la rama en la Reunión Nacional de Ramas se conozcan antes de salir, se cierre la logística del desplazamiento y el grupo llegue al encuentro como equipo y no como un conjunto de desconocidos.",
+    image: "/events/integracion-pre-rnr.jpg",
+    type: "Encuentro",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora exacta y salón. Verificado que es el
+    // martes 22 de septiembre de 2026. "Interno" = dirigido a los miembros
+    // de la rama, no abierto al público.
+    slug: "taller-habilidades-blandas",
+    title: "Taller interno de habilidades blandas",
+    date: "2026-09-22T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Taller para los miembros de la rama enfocado en las habilidades que no se aprenden en clase pero deciden una carrera: comunicación, liderazgo y oratoria. Pensado para quienes presentan proyectos, coordinan equipos o hablan en público en nombre de la rama.",
+    image: "/events/taller-habilidades-blandas.jpg",
+    type: "Taller",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora, lugar y cómo se participa (valor de
+    // inscripción, si se juega por equipos o individual, cuántos cupos).
+    // Verificado que es el viernes 25 de septiembre de 2026.
+    slug: "torneo-fifa",
+    title: "Torneo FIFA",
+    date: "2026-09-25T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Torneo de FIFA cuya recaudación va directo a financiar las actividades de la rama: talleres, materiales y la participación en encuentros nacionales. Una tarde de consola, tabla de posiciones y rivalidad sana entre estudiantes de ingeniería, donde competir es también aportar.",
+    image: "/events/torneo-fifa.jpg",
+    type: "Torneo",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar. Verificado que es el martes
+    // 6 de octubre de 2026. Lo que conmemora sale del sitio oficial
+    // (ieeeday.org): la reunión de 1884 que dio origen al AIEE.
+    slug: "ieee-day-2026",
+    title: "IEEE Day 2026",
+    date: "2026-10-06T10:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "La celebración mundial del aniversario de IEEE, que conmemora la primera vez que ingenieros de distintos países se reunieron a compartir sus ideas técnicas, en 1884. Cada octubre las ramas de todo el planeta lo celebran a la vez, y esta es la celebración principal del año para la rama.",
+    image: "/events/ieee-day2026.jpg",
+    type: "Celebración",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar. Verificado que es el viernes
+    // 16 de octubre de 2026.
+    slug: "taller-linkedin",
+    title: "Taller «Construye tu LinkedIn»",
+    date: "2026-10-16T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Taller práctico para que los miembros de la rama construyan un perfil profesional que resista una búsqueda real: qué contar en el titular y el resumen, cómo describir proyectos y voluntariados de IEEE para que digan algo a un reclutador, y qué hace que un perfil aparezca en las búsquedas. Se sale con el perfil trabajado, no con apuntes.",
+    image: "/events/taller-linkedin.jpg",
+    type: "Taller",
+    modality: "Presencial",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora, lugar y en qué consiste la premiación
+    // (categorías, premios). Verificado que es el viernes 30 de octubre.
+    slug: "concurso-disfraces-halloween",
+    title: "Concurso de disfraces IEEE Halloween",
+    date: "2026-10-30T15:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Actividad de integración con premiación: la rama celebra Halloween con un concurso de disfraces abierto a sus miembros. Una excusa para que quienes se conocen solo de los talleres compartan en otro plano, y de paso ver cuánto ingenio se puede aplicar a algo que no es un proyecto.",
+    image: "/events/concurso-disfraces-halloween.jpg",
+    type: "Celebración",
+    modality: "Presencial",
+  },
+  {
+    // Hackathon de la Interledger Foundation con la Universidad Icesi. NO es
+    // un evento de la rama: se anuncia porque es una competencia abierta a
+    // estudiantes, con premios y entrada gratuita.
+    //
+    // ⚠️ PENDIENTE: el enlace de postulación (el póster lo trae en un QR que
+    // no se puede leer) y confirmar las fechas — a 9 de agosto de 2026 el
+    // sitio de Interledger no lista todavía la edición de Cali.
+    slug: "student-hack-cali",
+    title: "Student Hack Cali — Open Payments Hackathon",
+    date: "2026-09-14T08:00",
+    endDate: "2026-09-15T18:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "Veinticuatro horas para construir un prototipo de pago funcional sobre tecnología abierta. Equipos de hasta 4 personas, mentores acompañando, 5.000 USD en premios y entrada gratuita: solo hay que llevar el portátil y una idea propia de hacia dónde va el futuro de los pagos.",
+    image: "/events/student-hack-cali.jpg",
+    type: "Hackathon",
+    modality: "Presencial",
+    organizerName: "Interledger Foundation · Universidad Icesi",
+    externalUrl: "https://interledger.org/hackathons",
+    registerDeadline: "2026-08-31T23:59",
+  },
+  {
+    // ⚠️ PENDIENTE DE CONFIRMAR: la fecha exacta. El material anuncia la
+    // "Fase 5 — Transición y cierre" del 2 al 13 de noviembre, con la
+    // convocatoria del 2 al 6 y las elecciones el 11 y 12; la Noche IEEE
+    // cierra la fase, así que se asume el viernes 13. Falta la hora y el lugar.
+    slug: "noche-ieee-2026",
+    title: "Noche IEEE 2026",
+    date: "2026-11-13T18:00",
+    location: "Universidad Icesi, Cali",
+    description:
+      "La clausura del semestre: premiación a los mejores miembros y a los eventos del año, entrega de certificados, fotografías oficiales y presentación de la Junta Directiva 2027 elegida días antes. El cierre de un periodo y el relevo hacia el siguiente, en una sola noche.",
+    image: "/events/noche-ieee-2026.jpg",
+    type: "Celebración",
+    modality: "Presencial",
+  },
   // ─────────────────────────────────────────────────────────────
   // EVENTOS REALIZADOS EN 2026
   // Datos tomados del registro de IEEE (vTools). Los "hosts" de allí usan
