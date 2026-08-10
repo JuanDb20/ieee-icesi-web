@@ -9,7 +9,7 @@
 // ⚠️ Los capítulos y eventos de abajo están copiados a mano de
 //    src/data/chapters.ts y src/data/events.ts. Si añades o quitas uno,
 //    actualiza también las listas `events` y `chapters` de este archivo
-//    y el contador "18 páginas" del encabezado.
+//    y los contadores del encabezado (páginas, capítulos, eventos).
 // ============================================
 import fs from "node:fs";
 import path from "node:path";
@@ -63,7 +63,7 @@ push(`<rect x="0" y="0" width="${W}" height="10" fill="${C.ieee}"/>`);
 push(text(60, 68, "Mapa del sitio", { size: 38, weight: 700, anchor: "start" }));
 push(text(60, 98, "Rama Estudiantil IEEE · Universidad Icesi", { size: 17, fill: C.muted, anchor: "start" }));
 push(text(W - 60, 62, "ieeeicesi.com", { size: 22, weight: 700, fill: C.ieee, anchor: "end" }));
-push(text(W - 60, 92, "18 páginas · 6 capítulos · 5 eventos", { size: 14, fill: C.muted, anchor: "end" }));
+push(text(W - 60, 92, "39 páginas · 6 capítulos · 26 eventos", { size: 14, fill: C.muted, anchor: "end" }));
 
 // ═══ NAVBAR PERSISTENTE ═══
 const navY = 130;
@@ -76,7 +76,7 @@ for (const it of ["Inicio", "Comunidad", "Eventos", "Capítulos & Grupos", "Cont
 }
 push(`<rect x="${W - 250}" y="${navY + 15}" width="132" height="32" rx="16" fill="${C.ieee}"/>`);
 push(text(W - 184, navY + 36, "Únete ya", { size: 14, weight: 600, fill: "#FFFFFF" }));
-push(text(60, navY + 84, "NAVEGACIÓN GLOBAL — barra fija en las 18 páginas: 5 destinos principales + llamado a la acción permanente", {
+push(text(60, navY + 84, "NAVEGACIÓN GLOBAL — barra fija en las 39 páginas: 5 destinos principales + llamado a la acción permanente", {
   size: 13, weight: 600, fill: C.muted, anchor: "start", ls: 0.4,
 }));
 
@@ -119,13 +119,9 @@ for (const n of lvl1) {
 }
 
 // ═══ NIVEL 2 ═══
-const events = [
-  ["/events/ia-generativa", "IA Generativa en la Ingeniería"],
-  ["/events/mujeres-ingenieria", "Panel: Mujeres que Transforman…"],
-  ["/events/taller-arduino", "Taller de Arduino desde cero"],
-  ["/events/rnr-bucaramanga", "Reunión Nacional de Ramas 2025"],
-  ["/events/ieee-day-2025", "IEEE Day 2025"],
-];
+// Los eventos ya no caben uno a uno (son 26), así que esa rama muestra la
+// RUTA y el volumen en vez del inventario: un mapa del sitio describe la
+// estructura, no la lista de contenidos, que además cambia cada semana.
 const chapters = [
   ["/chapters/pes", "PES — Power & Energy Society"],
   ["/chapters/comsoc", "ComSoc — Communications Society"],
@@ -157,15 +153,33 @@ function stack(items, cx, side) {
   return y - bgap;
 }
 
-const evBot = stack(events, cen[1], -1);
+// ── Rama de eventos: una caja de ruta + el desglose por estado ──
+const evH = 96;
+const evSpine = cen[1] - (half + 26);
+push(poly([[cen[1], l1Y + l1H], [cen[1], rail2], [evSpine, rail2], [evSpine, l2Y + evH / 2]]));
+push(poly([[evSpine, l2Y + evH / 2], [cen[1] - half, l2Y + evH / 2]]));
+push(box(cen[1], l2Y, cw, evH, { fill: C.soft, stroke: C.ieee, sw: 1.6, r: 9 }));
+push(text(cen[1], l2Y + 30, "/events/[slug]", { size: 15, weight: 700, fill: C.ieee, mono: true }));
+push(text(cen[1], l2Y + 54, "26 páginas · una por evento", { size: 12.5, fill: C.muted }));
+push(text(cen[1], l2Y + 76, "11 próximos  ·  15 realizados", { size: 12.5, weight: 700, fill: C.ieee }));
+
+// Ejemplos concretos, para que la ruta no quede abstracta
+const ejemplos = ["rnr-2026", "student-hack-cali", "ieee-day-2026", "testlab-2026", "ellas-transforman"];
+let ey = l2Y + evH + 26;
+push(text(cen[1], ey, "por ejemplo:", { size: 11.5, weight: 600, fill: C.muted }));
+ejemplos.forEach((e, i) => {
+  push(text(cen[1], ey + 22 + i * 20, "/events/" + e, { size: 12, fill: C.ieee, mono: true }));
+});
+const evBot = ey + 22 + (ejemplos.length - 1) * 20;
+
 const chBot = stack(chapters, cen[2], +1);
 
-push(text(cen[1], evBot + 26, "5 páginas generadas desde events.ts", { size: 12.5, weight: 700, fill: C.teal }));
+push(text(cen[1], evBot + 30, "generadas desde events.ts", { size: 12.5, weight: 700, fill: C.teal }));
 push(text(cen[2], chBot + 26, "6 páginas generadas desde chapters.ts", { size: 12.5, weight: 700, fill: C.teal }));
 
 // ═══ ENLACE CRUZADO (canal central libre) ═══
 const xA = cen[1] + half, xB = cen[2] - half;
-const yA = l2Y + bh / 2;
+const yA = l2Y + evH / 2;
 const yB = l2Y + 4 * (bh + bgap) + bh / 2;
 const mx = (xA + xB) / 2;
 push(`<path d="M ${xA} ${yA} C ${mx + 26} ${yA + 40}, ${mx - 26} ${yB - 40}, ${xB} ${yB}" fill="none" stroke="${C.teal}" stroke-width="2" stroke-dasharray="6 5"/>`);
