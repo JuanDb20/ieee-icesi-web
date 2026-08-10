@@ -120,6 +120,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/juan-diego-balanta-molina-707a1925b/",
     board: true,
     committees: ["proyectos"],
+    chapters: ["cs", "comsoc", "pes", "wie"],
   },
   {
     id: "vicepresidente-2026",
@@ -164,47 +165,8 @@ export const team: TeamMember[] = [
   },
 
   // ── Coordinadores de capítulos ──
-  {
-    id: "coord-pes-2026",
-    name: "Nombre Apellido",
-    role: "Coordinador PES",
-    linkedin: "https://www.linkedin.com/in/usuario/",
-    chapters: [{ slug: "pes", role: "Coordinador" }],
-  },
-  {
-    id: "coord-wie-2026",
-    name: "Nombre Apellido",
-    role: "Coordinadora WIE",
-    chapters: [{ slug: "wie", role: "Coordinadora" }],
-    committees: ["comunicaciones"], // aquí es solo miembro
-  },
-  {
-    id: "coord-cs-2026",
-    name: "Nombre Apellido",
-    role: "Coordinador CS",
-    chapters: [{ slug: "cs", role: "Coordinador" }],
-  },
 
   // ── Miembros de comités ──
-  {
-    id: "miembro-eventos-01",
-    name: "Nombre Apellido",
-    role: "Miembro",
-    committees: ["eventos"],
-  },
-  {
-    id: "miembro-comunicaciones-01",
-    name: "Nombre Apellido",
-    role: "Miembro",
-    committees: ["comunicaciones"],
-  },
-  {
-    id: "miembro-proyectos-01",
-    name: "Nombre Apellido",
-    role: "Miembro",
-    committees: ["proyectos"],
-    chapters: ["cs"],
-  },
 
   // ── Miembros de la rama ──────────────────────────────────────
   // Tomados del reporte de membresías de IEEE (agosto de 2026).
@@ -217,101 +179,121 @@ export const team: TeamMember[] = [
     id: "jennifer-castro",
     name: "Jennifer Castro",
     role: "Miembro",
+    chapters: ["aes", "cis", "wie"],
   },
   {
     id: "david-esteban-dulce",
     name: "David Esteban Dulce",
     role: "Miembro",
+    chapters: ["comsoc", "wie"],
   },
   {
     id: "nicolas-javier-salazar-echeverry",
     name: "Nicolás Javier Salazar Echeverry",
     role: "Miembro",
+    chapters: ["comsoc"],
   },
   {
     id: "isabella-hernandez",
     name: "Isabella Hernández",
     role: "Miembro",
+    chapters: ["wie"],
   },
   {
     id: "felipe-rojas-prado",
     name: "Felipe Rojas Prado",
     role: "Miembro",
+    chapters: ["comsoc"],
   },
   {
     id: "sara-lucia-diaz-puerta",
     name: "Sara Lucía Díaz Puerta",
     role: "Miembro",
+    chapters: ["comsoc"],
   },
   {
     id: "oscar-stiven-munoz-ramirez",
     name: "Oscar Stiven Muñoz Ramírez",
     role: "Miembro",
+    chapters: ["wie"],
   },
   {
     id: "manuela-marin-millan",
     name: "Manuela Marín Millán",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "jose-david-rodriguez-pinilla",
     name: "José David Rodríguez Pinilla",
     role: "Miembro",
+    chapters: ["aes", "cs", "comsoc"],
   },
   {
     id: "samuel-barona",
     name: "Samuel Barona",
     role: "Miembro",
+    chapters: ["cs", "comsoc", "wie"],
   },
   {
     id: "isabella-londono",
     name: "Isabella Londoño",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "sara-sofia-bedoya",
     name: "Sara Sofía Bedoya",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "maria-camila-munoz",
     name: "María Camila Muñoz",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "nicolas-diaz-higuera",
     name: "Nicolás Díaz Higuera",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "juan-david-maldonado",
     name: "Juan David Maldonado",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "luis-zambrano",
     name: "Luis Zambrano",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "john-maurice-hortua",
     name: "John Maurice Hortúa",
     role: "Miembro",
+    chapters: ["cs", "cis"],
   },
   {
     id: "juan-correa",
     name: "Juan Correa",
     role: "Miembro",
+    chapters: ["comsoc", "pes"],
   },
   {
     id: "sara-castrillon-roldan",
     name: "Sara Castrillón Roldán",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "gabriela-mosquera-morales",
     name: "Gabriela Mosquera Morales",
     role: "Miembro",
+    chapters: ["pes"],
   },
   {
     id: "faiber-stiven-piedrahita",
@@ -327,70 +309,84 @@ export const team: TeamMember[] = [
     id: "alejandro-rendon-garzon",
     name: "Alejandro Rendón Garzón",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "esteban-gaviria-zambrano",
     name: "Esteban Gaviria Zambrano",
     role: "Miembro",
+    chapters: ["cs"],
   },
   {
     id: "alejandro-perez-garcia",
     name: "Alejandro Pérez García",
     role: "Miembro",
+    chapters: ["cs"],
   },
   {
     id: "ana-sofia-henao",
     name: "Ana Sofía Henao",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "juan-manuel-casanova",
     name: "Juan Manuel Casanova",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "fredy-alejandro-cifuentes-perez",
     name: "Fredy Alejandro Cifuentes Pérez",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "andres-felipe-rivas-ospina",
     name: "Andrés Felipe Rivas Ospina",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "miguel-perez",
     name: "Miguel Pérez",
     role: "Miembro",
+    chapters: ["cis"],
   },
   {
     id: "catalina-aguirre-arroyo",
     name: "Catalina Aguirre Arroyo",
     role: "Miembro",
+    chapters: ["wie"],
   },
   {
     id: "carol-andrea-mosquera",
     name: "Carol Andrea Mosquera",
     role: "Miembro",
+    chapters: ["comsoc"],
   },
   {
     id: "isabella-cuervo-vargas",
     name: "Isabella Cuervo Vargas",
     role: "Miembro",
+    chapters: ["cs", "wie"],
   },
   {
     id: "luis-felipe-cadena-cortes",
     name: "Luis Felipe Cadena Cortés",
     role: "Miembro",
+    chapters: ["cs", "wie"],
   },
   {
     id: "melissa-dayana-mora-ballesteros",
     name: "Melissa Dayana Mora Ballesteros",
     role: "Miembro",
+    chapters: ["wie"],
   },
   {
     id: "diana-isabella-ramirez-caracas",
     name: "Diana Isabella Ramírez Caracas",
     role: "Miembro",
+    chapters: ["wie"],
   },
 ];
