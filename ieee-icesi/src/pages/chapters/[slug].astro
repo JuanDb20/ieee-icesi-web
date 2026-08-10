@@ -1,7 +1,7 @@
 ---
 /**
  * PÁGINA DE CAPÍTULO — /chapters/[slug]
- * Una página por capítulo (pes, comsoc, wie, cs, ci, aes). Toda la página
+ * Una página por capítulo (pes, comsoc, wie, cs, cis, aes). Toda la página
  * toma el COLOR de su capítulo: la navbar (link activo, botón "Únete ya",
  * línea inferior), el hero, los chips y los botones se pintan del mismo tono.
  * El "Inicio" y el CTA de la navbar se quedan; solo cambia la marca.
@@ -13,6 +13,7 @@
  */
 
 import Layout from "../../layouts/Layout.astro";
+import { metaDescription } from "../../data/site";
 import ChapterArt from "../../components/chapters/ChapterArt.astro";
 import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
 import Button from "../../components/ui/Button.astro";
@@ -55,17 +56,13 @@ function eventDate(date: string) {
 
 // Description para buscadores. El `tagline` solo es una frase de gancho:
 // se lee bonito en la página pero no dice de qué trata el capítulo. Le
-// anteponemos el nombre y le sumamos el arranque de la descripción real,
-// recortado a ~160 caracteres (lo que Google muestra antes de cortar).
-const metaDescription = `${chapter.fullName} — IEEE ICESI. ${chapter.description}`
-  .slice(0, 157)
-  .replace(/\s+\S*$/, "")
-  .concat("…");
+// anteponemos el nombre y le sumamos el arranque de la descripción real.
+const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${chapter.description}`);
 ---
 
 <Layout
   title={`${chapter.name} — ${chapter.fullName}`}
-  description={metaDescription}
+  description={seoDescription}
   accent={accent}
 >
   <!-- ===== Hero del capítulo ===== -->

@@ -45,3 +45,21 @@ export const SITE = {
   /** Azul institucional IEEE. Pinta la barra del navegador en móvil. */
   themeColor: "#00629B",
 } as const;
+
+/**
+ * Recorta un texto para usarlo como meta description.
+ *
+ * Los textos de eventos y capítulos están escritos para LEERSE en la página:
+ * son párrafos completos de 200-300 caracteres. Google muestra unos 160 y
+ * corta el resto con "…", así que una description larga no es más
+ * información: es una frase partida a mitad.
+ *
+ * Corta en el último espacio antes del límite para no partir una palabra.
+ * El texto completo se sigue mostrando en la página; esto solo afecta a la
+ * etiqueta del <head>.
+ */
+export function metaDescription(text: string, max = 157): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  return clean.slice(0, max).replace(/\s+\S*$/, "") + "…";
+}

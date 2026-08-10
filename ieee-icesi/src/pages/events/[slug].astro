@@ -11,7 +11,7 @@ import Button from "../../components/ui/Button.astro";
 import { events } from "../../data/events";
 import { chapters } from "../../data/chapters";
 import EventGallery from "../../components/EventGallery.astro";
-import { SITE } from "../../data/site";
+import { SITE, metaDescription } from "../../data/site";
 
 // getStaticPaths: le dice a Astro qué páginas generar (una por evento).
 export function getStaticPaths() {
@@ -148,7 +148,12 @@ const eventSchema = {
 // fecha (el evento) de una página fija del sitio ("website").
 ---
 
-<Layout title={event.title} description={event.description} image={event.image} ogType="article">
+<Layout
+  title={event.title}
+  description={metaDescription(event.description)}
+  image={event.image}
+  ogType="article"
+>
   <Fragment slot="head">
     <script type="application/ld+json" is:inline set:html={JSON.stringify(eventSchema)} />
   </Fragment>
