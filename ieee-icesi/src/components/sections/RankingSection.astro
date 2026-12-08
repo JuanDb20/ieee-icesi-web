@@ -5,7 +5,7 @@
  * lista de reconocimientos a la derecha. Datos en src/data/awards.ts.
  */
 import { Image } from "astro:assets";
-import bg from "../../assets/gallery/foto5.jpg";
+import bg from "../../assets/gallery/rama-icesi-2026.jpg";
 import { awards } from "../../data/awards";
 
 const ranks = [
@@ -63,6 +63,7 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
     color: #fff;
   }
   .rk :global(.rk-bg) {
+    object-position: center 62%;
     position: absolute;
     inset: 0;
     width: 100%;
@@ -72,7 +73,7 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
   .rk-veil {
     position: absolute;
     inset: 0;
-    background: rgba(20, 22, 28, 0.72);
+    background: linear-gradient(90deg, rgba(4, 22, 40, 0.86) 0%, rgba(4, 22, 40, 0.72) 55%, rgba(4, 22, 40, 0.55) 100%);
   }
   .rk-in {
     position: relative;
@@ -108,8 +109,8 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
     justify-content: center;
     min-width: 170px;
     padding: 22px 24px 18px;
-    background: #17181c;
-    color: #ffc72c;
+    background: rgba(0, 20, 38, 0.82);
+    color: #00b5e2;
     text-decoration: none;
     transition: transform 0.2s;
   }
@@ -117,8 +118,8 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
     transform: translateY(-3px);
   }
   .rk-box--hl {
-    background: #ffc72c;
-    color: #17181c;
+    background: #00629b;
+    color: #fff;
   }
   .rk-no {
     font-size: 52px;
@@ -132,7 +133,7 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
     color: #fff;
   }
   .rk-box--hl .rk-where {
-    color: #17181c;
+    color: #fff;
   }
   .rk-list {
     display: grid;
@@ -162,14 +163,14 @@ const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) a
   }
   .rk-list strong {
     font-weight: 500;
-    color: #ffc72c;
+    color: #00b5e2;
   }
   .rk-more {
     padding-left: 30px;
   }
   .rk-more a {
     font-weight: 500;
-    color: #ffc72c !important;
+    color: #00b5e2 !important;
   }
   @media (max-width: 1000px) {
     .rk-in {

@@ -13,6 +13,8 @@ import { branchBoard, advisorsOf } from "../data/structure";
 import { chapters } from "../data/chapters";
 import { branchLogo, icesiLogos } from "../data/icesiLogos";
 import { BRANCH } from "../data/branch";
+import { Image } from "astro:assets";
+import banderas from "../assets/gallery/banderas-rama.jpg";
 
 const board = branchBoard();
 const active = chapters.filter((c) => c.status === "activo").length;
@@ -77,6 +79,7 @@ const stats = [
 
   <section class="rm rm-units">
     <div class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
+      <Image src={banderas} alt="Las banderas de la rama, ComSoc, PES y WIE de la Universidad Icesi" class="rm-photo" widths={[800, 1400, 2000]} sizes="(max-width: 1280px) 100vw, 1280px" />
       <h2 class="rm-h2">Lo que compone la rama</h2>
       <div class="rm-grid">
         <a href="/grupo-general" class="rm-unit rm-unit--general">
@@ -154,6 +157,14 @@ const stats = [
     font-size: 2.2rem;
     line-height: 1;
     order: -1;
+  }
+  .rm-units :global(.rm-photo) {
+    width: 100%;
+    height: clamp(220px, 34vw, 420px);
+    margin-bottom: 40px;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: center 45%;
   }
   .rm-h2 {
     font-size: 2rem;

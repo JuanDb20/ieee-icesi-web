@@ -111,7 +111,7 @@ const localEvents: EventItem[] = [
     endDate: "2026-09-13T18:00",
     location: "Rionegro, Antioquia",
     description:
-      "El encuentro nacional de las ramas estudiantiles IEEE de Colombia: tres días de conferencias, competencias, formación en liderazgo y contacto con estudiantes de todo el país. Abierto a cualquier miembro IEEE de la rama.",
+      "El encuentro nacional de las ramas estudiantiles IEEE de Colombia: tres días de conferencias, competencias y formación en liderazgo. La rama Icesi volvió a casa como la mejor rama del Suroccidente y la segunda de Colombia, con reconocimientos a la mejor página web, la mejor foto y la colaboración del año.",
     image: "/events/rnr-2026.jpg",
     type: "Congreso",
     modality: "Presencial",
@@ -122,6 +122,22 @@ const localEvents: EventItem[] = [
     registerDeadline: "2026-08-18T23:59",
     bannerDesktop: "/banners/rnr2026-desktop.jpg",
     bannerMobile: "/banners/rnr2026-movil.jpg",
+  },
+  {
+    // Evento de IEEE Región 9. Fechas y sede: r9.ieee.org/sbrm (29–31 oct 2026,
+    // campus de la Universidad de Guadalajara). Fotos: src/assets/events/sbrm-2026-guadalajara/
+    slug: "sbrm-2026-guadalajara",
+    title: "SBRM 2026 · Guadalajara",
+    date: "2026-10-29T08:00",
+    endDate: "2026-10-31T18:00",
+    location: "Universidad de Guadalajara, Guadalajara (México)",
+    description:
+      "La XXIX Reunión Regional de Ramas Estudiantiles (SBRM) de IEEE Región 9, el encuentro de líderes estudiantiles de Latinoamérica y el Caribe. La rama Icesi viajó a Guadalajara a representar a Colombia: formación en liderazgo, la feria de ramas y de países, y contacto con voluntarios de toda la región.",
+    image: "/og-default.jpg",
+    type: "Congreso",
+    modality: "Presencial",
+    organizerName: "IEEE Región 9",
+    externalUrl: "https://r9.ieee.org/sbrm/",
   },
   {
     // ⚠️ PENDIENTE DE CONFIRMAR: hora y lugar exacto. Verificado solo que es
