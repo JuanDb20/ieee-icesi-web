@@ -16,6 +16,10 @@
 //     accent      = versión para modo claro (debe contrastar con blanco)
 //     accentDark  = versión para modo oscuro (más luminosa)
 //     accent2     = segundo color, solo para degradados
+//   Los colores salen de la identidad oficial de cada sociedad y de los logos
+//   de Icesi del capítulo (OneDrive → Logos IEEE ICESI): WIE PMS 526, CS naranja
+//   del logo + azul IEEE, ComSoc azul del logo + PMS 3135, CIS azul del logo,
+//   PES verdes del logo, AESS azul del logo + gris IEEE (Cool Gray 9).
 //
 //   art → qué ilustración SVG usa (ver src/components/chapters/ChapterArt.astro).
 //     Valores: "tower" | "signal" | "network" | "code" | "neural" | "orbit"
@@ -100,9 +104,9 @@ export const chapters: Chapter[] = [
     name: "PES",
     fullName: "Power & Energy Society",
     logo: pes,
-    accent: "#157f4f",
-    accentDark: "#35c98a",
-    accent2: "#f4b400",
+    accent: "#205830",
+    accentDark: "#8dbb5a",
+    accent2: "#709840",
     art: "tower",
     tagline: "La energía que mueve una ciudad, diseñada desde un salón de clase.",
     description:
@@ -155,9 +159,9 @@ export const chapters: Chapter[] = [
     name: "ComSoc",
     fullName: "Communications Society",
     logo: comsoc,
-    accent: "#0e7490",
-    accentDark: "#38bdf8",
-    accent2: "#01a499",
+    accent: "#004c70",
+    accentDark: "#4fb3d9",
+    accent2: "#008eaa",
     art: "signal",
     tagline: "Todo lo que viaja por el aire y nadie ve: eso es lo que estudiamos.",
     description:
@@ -211,9 +215,9 @@ export const chapters: Chapter[] = [
     name: "WIE",
     fullName: "Women in Engineering",
     logo: wie,
-    accent: "#7c3aed",
-    accentDark: "#a78bfa",
-    accent2: "#ec4899",
+    accent: "#68217a",
+    accentDark: "#b57cc9",
+    accent2: "#981e97",
     art: "network",
     tagline: "Ingeniería con más voces. Y con las voces que faltan.",
     description:
@@ -260,9 +264,9 @@ export const chapters: Chapter[] = [
     name: "CS",
     fullName: "Computer Society",
     logo: cs,
-    accent: "#4338ca",
-    accentDark: "#8b93f8",
-    accent2: "#22d3ee",
+    accent: "#f8981d",
+    accentDark: "#f8a63a",
+    accent2: "#00629b",
     art: "code",
     tagline: "Del `hola mundo` al sistema que aguanta mil usuarios.",
     description:
@@ -315,9 +319,9 @@ export const chapters: Chapter[] = [
     name: "CIS",
     fullName: "Computational Intelligence Society",
     logo: ci,
-    accent: "#be123c",
-    accentDark: "#fb7185",
-    accent2: "#f59e0b",
+    accent: "#0070b0",
+    accentDark: "#5ab0e6",
+    accent2: "#00a3e0",
     art: "neural",
     tagline: "Enseñarle a una máquina a decidir. Y entender por qué decidió eso.",
     description:
@@ -370,9 +374,9 @@ export const chapters: Chapter[] = [
     name: "AESS",
     fullName: "Aerospace & Electronic Systems Society",
     logo: aes,
-    accent: "#0f3d6e",
-    accentDark: "#60a5fa",
-    accent2: "#f97316",
+    accent: "#106090",
+    accentDark: "#6ba9d6",
+    accent2: "#75787b",
     art: "orbit",
     tagline: "Cohetes, drones y satélites. Sí, se puede desde Cali.",
     description:
