@@ -14,7 +14,7 @@ import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
-import { unitBoard, generalBoard } from "../data/structure";
+import { unitBoard, branchBoard } from "../data/structure";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
@@ -75,9 +75,9 @@ const boardSections = [
   {
     key: "junta:rama",
     group: "juntas",
-    title: "Junta de la rama y del Grupo General",
-    subtitle: "Presidente, vicepresidente, secretario, tesorero y webmaster",
-    people: generalBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
+    title: "Junta directiva de la rama",
+    subtitle: "Presidente, vicepresidente, secretario, tesorero y webmaster de la rama, más los presidentes de cada capítulo y grupo de afinidad",
+    people: branchBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
   },
   ...chapters
     .map((ch) => ({
@@ -89,6 +89,18 @@ const boardSections = [
     }))
     .filter((s) => s.people.length > 0),
 ];
+
+// En cada capítulo/comité: primero la junta (quien tiene cargo), luego los miembros.
+const splitBoard = <T extends { displayRole: string }>(section: { group: string; people: T[] }) => {
+  if (section.group) return [{ label: "", people: section.people }];
+  const board = section.people.filter((p) => p.displayRole !== "Miembro");
+  const rest = section.people.filter((p) => p.displayRole === "Miembro");
+  if (!board.length || !rest.length) return [{ label: "", people: section.people }];
+  return [
+    { label: "Junta directiva", people: board },
+    { label: "Miembros", people: rest },
+  ];
+};
 
 // Todas las secciones en orden: juntas → capítulos → comités → resto
 const sections = [
@@ -208,8 +220,11 @@ function avatarGradient(id: string) {
               <span class="cm-count">{section.people.length}</span>
             </div>
 
-            <div class="cm-grid">
-              {section.people.map((person) => (
+            {splitBoard(section).map((part) => (
+              <>
+                {part.label && <p class="cm-part-label">{part.label}</p>}
+                <div class="cm-grid">
+              {part.people.map((person) => (
                 <article
                   class="cm-card"
                   data-person
@@ -267,6 +282,8 @@ function avatarGradient(id: string) {
                 </article>
               ))}
             </div>
+              </>
+            ))}
           </div>
         </section>
       ))
@@ -354,6 +371,14 @@ function avatarGradient(id: string) {
   .cm-search input:focus {
     border-color: var(--color-ieee-blue);
   }
+  .cm-part-label {
+    margin: 4px 0 16px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .cm-grid + .cm-part-label { margin-top: 40px; }
   .cm-select-wrap { display: none; }
   .cm-select {
     width: 100%;
