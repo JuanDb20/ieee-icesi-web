@@ -1,0 +1,116 @@
+---
+/**
+ * /awards — Premios y reconocimientos de la rama.
+ * Los datos viven en src/data/awards.ts; las fotos, en src/assets/awards/[slug]/.
+ */
+import Layout from "../../layouts/Layout.astro";
+import AwardCard from "../../components/cards/AwardCard.astro";
+import { sortedAwards } from "../../data/awards";
+
+const list = sortedAwards();
+const highlights = [
+  { value: "#1", label: "Rama del Suroccidente", sub: "RNR 2026" },
+  { value: "#2", label: "Rama Ejemplar de Colombia", sub: "RNR 2026" },
+  { value: String(list.length), label: "Reconocimientos", sub: "en 2026" },
+];
+---
+
+<Layout
+  title="Premios"
+  description="Premios de la Rama IEEE Icesi: 1.º del Suroccidente y 2.º de Colombia en la RNR 2026, mejor evento del año con TestLab y mejor voluntario de IEEE Colombia 2026."
+>
+  <section class="awh">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="mb-4 border-l-[3px] border-ieee-blue pl-3">
+        <span class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase">
+          Premios y reconocimientos
+        </span>
+      </div>
+      <h1 class="awh-title">Lo que la rama se ha ganado</h1>
+      <p class="awh-sub">
+        Primeros del Suroccidente y segundos de Colombia en la Reunión Nacional de Ramas 2026, el
+        mejor evento del año de IEEE Colombia con TestLab y el mejor voluntario del país. Cada premio
+        tiene detrás un equipo de voluntarios.
+      </p>
+      <dl class="awh-stats">
+        {
+          highlights.map((h) => (
+            <div>
+              <dd>{h.value}</dd>
+              <dt>
+                {h.label}
+                <small>{h.sub}</small>
+              </dt>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
+    <div class="aw-grid">
+      {list.map((award) => <AwardCard award={award} />)}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .awh {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .awh-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+  }
+  .awh-sub {
+    max-width: 40rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .awh-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    max-width: 44rem;
+  }
+  .awh-stats div {
+    display: flex;
+    flex: 1;
+    min-width: 160px;
+    flex-direction: column;
+    padding: 0 20px 0 0;
+  }
+  .awh-stats div + div {
+    padding-left: 20px;
+    border-left: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .awh-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1.05;
+  }
+  .awh-stats dt {
+    font-size: 14px;
+    color: var(--hero-text);
+  }
+  .awh-stats small {
+    display: block;
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .aw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+    margin-top: 8px;
+  }
+</style>

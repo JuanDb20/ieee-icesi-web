@@ -1,0 +1,139 @@
+---
+/**
+ * AWARD CARD — tarjeta de un premio en /awards.
+ * Portada: la primera foto de src/assets/awards/[slug]/ (si hay).
+ * Sin fotos muestra un diseño de respaldo con el puesto y la categoría.
+ */
+import { Image } from "astro:assets";
+import type { Award } from "../../data/awards";
+import { formatAwardDate } from "../../data/awards";
+import { awardCover, categoryColor } from "../../data/awardPhotos";
+
+interface Props {
+  award: Award;
+}
+const { award } = Astro.props;
+const cover = awardCover(award.slug);
+const color = categoryColor(award);
+---
+
+<a href={`/awards/${award.slug}`} class="aw-card" style={`--aw:${color}`}>
+  <div class="aw-cover">
+    {
+      cover ? (
+        <Image src={cover} alt={award.title} width={640} loading="lazy" decoding="async" />
+      ) : (
+        <div class="aw-fallback" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M20 8h24v14a12 12 0 0 1-24 0V8Z" />
+            <path d="M20 13h-8a8 8 0 0 0 9 9M44 13h8a8 8 0 0 1-9 9" />
+            <path d="M32 34v10M24 56h16M27 44h10l2 12H25l2-12Z" />
+          </svg>
+          <span>{award.place ?? award.category}</span>
+        </div>
+      )
+    }
+    {award.place && <span class="aw-place">{award.place}</span>}
+  </div>
+  <div class="aw-body">
+    <span class="aw-meta">{award.category} · {formatAwardDate(award.date)}</span>
+    <h3 class="aw-title">{award.title}</h3>
+    <p class="aw-summary">{award.summary}</p>
+    <span class="aw-by">{award.awardedBy}</span>
+  </div>
+</a>
+
+<style>
+  .aw-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--hero-bg) 70%, white);
+    color: var(--hero-text);
+    text-decoration: none;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease;
+  }
+  :global([data-theme="dark"]) .aw-card {
+    background: color-mix(in srgb, var(--hero-bg) 88%, white);
+  }
+  .aw-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--aw) 55%, transparent);
+  }
+  .aw-cover {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--aw) 12%, var(--hero-bg));
+  }
+  .aw-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .aw-fallback {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--aw);
+    background:
+      radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--aw) 22%, transparent), transparent 60%),
+      color-mix(in srgb, var(--aw) 8%, var(--hero-bg));
+  }
+  .aw-fallback svg {
+    width: 64px;
+    height: 64px;
+  }
+  .aw-fallback span {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .aw-place {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--aw);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .aw-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px 20px;
+  }
+  .aw-meta {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--aw);
+  }
+  .aw-title {
+    font-family: var(--font-display);
+    font-size: 23px;
+    line-height: 1.15;
+    color: var(--hero-text);
+  }
+  .aw-summary {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--hero-text-muted);
+  }
+  .aw-by {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+</style>

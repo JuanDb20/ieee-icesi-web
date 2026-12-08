@@ -7,13 +7,20 @@
  * By: Majumashe - WebMaster 2026
  */
 
+import { BRANCH } from "../../data/branch";
+import { events } from "../../data/events";
+import { awards } from "../../data/awards";
+
+const year = new Date().getFullYear();
+const eventsThisYear = events.filter((e) => e.date.startsWith(String(year))).length;
+
 const stats = [
-  { to: 50, label: "Miembros activos", accent: "var(--color-ieee-blue)", icon: "users" },
+  { to: BRANCH.volunteers, label: "Voluntarios", accent: "var(--color-ieee-blue)", icon: "users" },
+  { to: BRANCH.ieeeMembers, label: "Miembros IEEE", accent: "var(--color-ieee-blue)", icon: "users" },
+  { to: eventsThisYear, label: `Eventos en ${year}`, accent: "var(--color-teal)", icon: "coffee" },
   { to: 4, label: "Proyectos", accent: "var(--color-ieee-blue)", icon: "code" },
-  { to: 25, label: "Eventos", accent: "var(--color-teal)", icon: "coffee" },
-  { to: 65, label: "Voluntarios activos", accent: "var(--color-ieee-blue)", icon: "share" },
   { to: 11, label: "Comités y grupos", accent: "var(--color-teal)", icon: "groups" },
-  { to: 1, label: "Premio", accent: "var(--color-warning)", icon: "trophy", float: true },
+  { to: awards.length, label: "Reconocimientos", accent: "var(--color-warning)", icon: "trophy", float: true },
 ];
 
 const icons: Record<string, string> = {
