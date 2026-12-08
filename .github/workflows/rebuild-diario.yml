@@ -1,0 +1,30 @@
+# Reconstruye el sitio todos los días para que:
+#   - lleguen los eventos nuevos de vTools,
+#   - los eventos pasen solos de "próximos" a "realizados".
+#
+# Usa un Deploy Hook de Cloudflare Workers Builds. Para activarlo:
+#   1. Cloudflare → Workers & Pages → ieee-icesi-web → Settings → Builds →
+#      Deploy Hooks → nombre "rebuild-diario", rama "main" → Create → copia la URL.
+#   2. GitHub → el repo → Settings → Secrets and variables → Actions →
+#      New repository secret → nombre CF_DEPLOY_HOOK, valor la URL.
+# Sin el secreto, el trabajo termina sin hacer nada.
+name: Reconstrucción diaria
+
+on:
+  schedule:
+    - cron: "17 10 * * *" # 5:17 a. m. hora de Cali (10:17 UTC)
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar el build en Cloudflare
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "Falta el secreto CF_DEPLOY_HOOK; no se hace nada."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"
