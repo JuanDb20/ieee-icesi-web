@@ -13,6 +13,7 @@ import Layout from "../layouts/Layout.astro";
 import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
+import { photoFor } from "../data/photos";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
@@ -22,7 +23,9 @@ import { chapters } from "../data/chapters";
 // rama aparecería como "Presidenta" en un comité que no preside.
 
 // Junta directiva
-const boardPeople = team.filter((p) => p.board).map((p) => ({ ...p, displayRole: p.role }));
+const boardPeople = team
+  .filter((p) => p.board)
+  .map((p) => ({ ...p, displayRole: p.role, displayPhoto: photoFor(p, "rama") }));
 
 // Capítulos: solo los que tienen al menos una persona
 const chapterSections = chapters
@@ -32,7 +35,7 @@ const chapterSections = chapters
     subtitle: ch.fullName,
     people: team
       .filter((p) => belongsTo(p.chapters, ch.slug))
-      .map((p) => ({ ...p, displayRole: roleIn(p.chapters, ch.slug) })),
+      .map((p) => ({ ...p, displayRole: roleIn(p.chapters, ch.slug), displayPhoto: photoFor(p, ch.slug) })),
   }))
   .filter((s) => s.people.length > 0);
 
@@ -44,7 +47,7 @@ const committeeSections = committees
     subtitle: "",
     people: team
       .filter((p) => belongsTo(p.committees, co.slug))
-      .map((p) => ({ ...p, displayRole: roleIn(p.committees, co.slug) })),
+      .map((p) => ({ ...p, displayRole: roleIn(p.committees, co.slug), displayPhoto: photoFor(p, co.slug) })),
   }))
   .filter((s) => s.people.length > 0);
 
@@ -53,7 +56,7 @@ const committeeSections = committees
 // filtrando por pertenencia, así que quien no tiene ninguna quedaba invisible.
 const generalMembers = team
   .filter((p) => !p.board && !p.chapters?.length && !p.committees?.length)
-  .map((p) => ({ ...p, displayRole: p.role }))
+  .map((p) => ({ ...p, displayRole: p.role, displayPhoto: photoFor(p, "perfil") }))
   .sort((a, b) => a.name.localeCompare(b.name, "es"));
 
 // Todas las secciones en orden: Junta → capítulos → comités → resto
@@ -179,9 +182,9 @@ function avatarGradient(id: string) {
                   data-search={`${person.name} ${person.role} ${person.displayRole}`.toLowerCase()}
                 >
                   <div class="cm-photo">
-                    {person.photo ? (
+                    {person.displayPhoto ? (
                       <Image
-                        src={person.photo}
+                        src={person.displayPhoto}
                         alt={person.name}
                         width={360}
                         height={480}

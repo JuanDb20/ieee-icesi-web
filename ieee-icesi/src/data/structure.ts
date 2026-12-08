@@ -24,6 +24,7 @@
 import type { ImageMetadata } from "astro";
 import { team, roleIn, belongsTo, personSlug, type TeamMember } from "./team";
 import { chapters } from "./chapters";
+import { photoFor } from "./photos";
 
 export const GENERAL_GROUP = {
   slug: "grupo-general",
@@ -54,6 +55,8 @@ export const advisors: Advisor[] = [
 export interface BoardSeat {
   person: TeamMember;
   role: string;
+  /** La foto que eligió para ESTE grupo (ver photos.ts). */
+  photo?: ImageMetadata;
   unit: string; // "rama" o slug del capítulo
   href: string; // perfil
 }
@@ -67,6 +70,7 @@ const bySeat = (a: BoardSeat, b: BoardSeat) => rank(a.role) - rank(b.role);
 const seat = (person: TeamMember, role: string, unit: string): BoardSeat => ({
   person,
   role,
+  photo: photoFor(person, unit),
   unit,
   href: `/community/${personSlug(person)}`,
 });

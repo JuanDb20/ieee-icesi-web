@@ -7,6 +7,7 @@ import Layout from "../layouts/Layout.astro";
 import PersonTile from "../components/PersonTile.astro";
 import { terms } from "../data/history";
 import { team, personSlug } from "../data/team";
+import { photoFor } from "../data/photos";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 const lookup = (name: string) => team.find((p) => norm(p.name) === norm(name));
@@ -44,7 +45,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                     <PersonTile
                       name={s.name}
                       role={s.role}
-                      photo={s.photo ?? p?.photo}
+                      photo={s.photo ?? (p ? photoFor(p, "rama") : undefined)}
                       href={p ? `/community/${personSlug(p)}` : undefined}
                     />
                   );

@@ -30,7 +30,7 @@ const { title = "Junta directiva", kicker = "Quién lo lidera", intro, seats, ad
       seats.length > 0 ? (
         <div class="bs-grid">
           {seats.map((s) => (
-            <PersonTile name={s.person.name} role={s.role} photo={s.person.photo} href={s.href} />
+            <PersonTile name={s.person.name} role={s.role} photo={s.photo} href={s.href} />
           ))}
         </div>
       ) : (

@@ -14,6 +14,7 @@ import { achievements, achievementPhotos } from "../../data/achievements";
 import { formatAwardDate } from "../../data/awards";
 import { initials, avatarColors } from "../../data/structure";
 import { directivesOf } from "../../data/history";
+import { photoFor } from "../../data/photos";
 
 export function getStaticPaths() {
   return team.map((person) => ({ params: { slug: personSlug(person) }, props: { person } }));
@@ -21,6 +22,7 @@ export function getStaticPaths() {
 
 const { person } = Astro.props as { person: TeamMember };
 const slug = personSlug(person);
+const profilePhoto = photoFor(person, "perfil");
 const [ca, cb] = avatarColors(person.name);
 
 // Cargos: el de la rama (si está en la junta) + los que tenga dentro de cada grupo
@@ -66,8 +68,8 @@ const socials = [
       <header class="pf-head">
         <div class="pf-photo">
           {
-            person.photo ? (
-              <Image src={person.photo} alt={person.name} width={400} height={400} />
+            profilePhoto ? (
+              <Image src={profilePhoto} alt={person.name} width={400} height={400} />
             ) : (
               <span class="pf-avatar" style={`--a:${ca};--b:${cb}`}>{initials(person.name)}</span>
             )
