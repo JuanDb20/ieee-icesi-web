@@ -1,0 +1,132 @@
+---
+/** Sección "En Instagram" de un capítulo: video destacado + últimos 3 posts + enlace al perfil. */
+import type { Chapter } from "../../data/chapters";
+import { chapterInstagram } from "../../data/chapterInstagram";
+
+interface Props {
+  chapter: Chapter;
+}
+const { chapter } = Astro.props;
+const data = chapterInstagram[chapter.slug];
+const profile = data ? `https://www.instagram.com/${data.handle}/` : "";
+---
+
+{
+  data && (
+    <section class="ci">
+      <div class="mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
+        <div class="ci-head">
+          <div>
+            <span class="ci-kicker">{chapter.name} en Instagram</span>
+            <h2 class="ci-title">Lo último de @{data.handle}</h2>
+          </div>
+          <a href={profile} target="_blank" rel="noopener" class="ci-follow">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+            Seguir @{data.handle}
+          </a>
+        </div>
+
+        <div class="ci-grid">
+          {data.video && (
+            <figure class="ci-item ci-video">
+              <figcaption>Video destacado</figcaption>
+              <blockquote class="instagram-media" data-instgrm-permalink={data.video} data-instgrm-version="14">
+                <a href={data.video} target="_blank" rel="noopener">Ver el video en Instagram</a>
+              </blockquote>
+            </figure>
+          )}
+          <div class="ci-posts">
+            {data.posts.slice(0, 3).map((p) => (
+              <figure class="ci-item">
+                <blockquote class="instagram-media" data-instgrm-permalink={p} data-instgrm-version="14">
+                  <a href={p} target="_blank" rel="noopener">Ver este post en Instagram</a>
+                </blockquote>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+      <script is:inline async src="https://www.instagram.com/embed.js"></script>
+    </section>
+  )
+}
+
+<style>
+  .ci {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .ci-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .ci-kicker {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .ci-title {
+    margin-top: 6px;
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    line-height: 1.1;
+  }
+  .ci-follow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: var(--brand-accent);
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .ci-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .ci-posts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+  .ci-item {
+    margin: 0;
+  }
+  .ci-item :global(.instagram-media) {
+    min-width: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  .ci-video figcaption {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+  @media (max-width: 1100px) {
+    .ci-grid {
+      grid-template-columns: 1fr;
+    }
+    .ci-video {
+      max-width: 420px;
+    }
+  }
+  @media (max-width: 700px) {
+    .ci-posts {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+    }
+  }
+</style>

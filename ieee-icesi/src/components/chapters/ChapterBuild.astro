@@ -1,0 +1,50 @@
+---
+/**
+ * Animación del hero de un capítulo: se construye algo propio del área y
+ * termina formando el logo de Icesi del capítulo. Lógica en scripts/chapterBuild.js.
+ */
+import { getImage } from "astro:assets";
+import type { Chapter } from "../../data/chapters";
+import { icesiLogos } from "../../data/icesiLogos";
+
+interface Props {
+  chapter: Chapter;
+  class?: string;
+}
+const { chapter, class: cls } = Astro.props;
+const logos = icesiLogos[chapter.slug];
+const light = logos ? await getImage({ src: logos.color, width: 1100, format: "webp" }) : null;
+const dark = logos ? await getImage({ src: logos.blanco, width: 1100, format: "webp" }) : null;
+---
+
+{
+  light && dark && (
+    <canvas
+      class:list={["chb", cls]}
+      data-chapter-build
+      data-art={chapter.art}
+      data-logo={light.src}
+      data-logo-dark={dark.src}
+      data-accent={chapter.accent}
+      data-accent-dark={chapter.accentDark}
+      data-accent2={chapter.accent2}
+      role="img"
+      aria-label={`Logo de ${chapter.fullName} · Universidad Icesi`}
+      title="Toca para verlo de nuevo"
+    />
+  )
+}
+
+<script>
+  import { initChapterBuild } from "../../scripts/chapterBuild.js";
+  document.querySelectorAll<HTMLCanvasElement>("canvas[data-chapter-build]").forEach((c) => initChapterBuild(c));
+</script>
+
+<style>
+  .chb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 560 / 440;
+    cursor: pointer;
+  }
+</style>
