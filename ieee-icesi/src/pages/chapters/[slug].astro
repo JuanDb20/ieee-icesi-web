@@ -15,6 +15,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { metaDescription } from "../../data/site";
 import ChapterArt from "../../components/chapters/ChapterArt.astro";
+import ChapterInstagram from "../../components/chapters/ChapterInstagram.astro";
 import ChapterBuild from "../../components/chapters/ChapterBuild.astro";
 import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
 import Button from "../../components/ui/Button.astro";
@@ -225,6 +226,9 @@ const chapterAdvisors = advisorsOf(chapter.slug);
       </section>
     )
   }
+
+  <!-- ===== Instagram del capítulo (solo si tiene cuenta) ===== -->
+  <ChapterInstagram chapter={chapter} />
 
   <!-- ===== Llamado a unirse ===== -->
   <section class="cp-cta">
