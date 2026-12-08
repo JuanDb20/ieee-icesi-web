@@ -47,6 +47,19 @@ const SAC = "Comité de Actividades Estudiantiles (SAC) de IEEE Sección Colombi
 
 export const awards: Award[] = [
   {
+    slug: "lidera-2026-conecta-comunidad",
+    title: "Premios Lidera 2026 · Conecta y Construye Comunidad",
+    place: "1.er puesto",
+    category: "Rama",
+    awardedBy: "Universidad Icesi · Decanatura de Innovación Educativa y Consejo Estudiantil",
+    occasion: "Premios Lidera 2026 · Universidad Icesi",
+    date: "2026-11",
+    recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
+    summary: "Primer puesto entre todos los grupos estudiantiles de Icesi en la categoría Conecta y Construye Comunidad.",
+    description:
+      "Los Premios Lidera reconocen a los grupos estudiantiles de la Universidad Icesi; en ellos compiten todos los grupos de la universidad. IEEE Icesi ganó el primer puesto en la categoría Conecta y Construye Comunidad, que premia liderar para articular personas y propósitos.\n\nEl diploma lo otorgaron la Decanatura de Innovación Educativa y Fortalecimiento del PEI, la Coordinación de Experiencia Estudiantil y el Consejo Estudiantil, por la destacada participación y liderazgo de la rama.",
+  },
+  {
     slug: "rnr-2026-rama-suroccidente",
     title: "Mejor rama estudiantil del Suroccidente",
     place: "1.er lugar",
