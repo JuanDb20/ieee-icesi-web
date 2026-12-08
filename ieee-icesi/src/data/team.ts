@@ -81,7 +81,7 @@ export interface TeamMember {
   // ── Pertenencias (una persona puede tener varias) ──
   board?: boolean; // ¿junta directiva?
   chapters?: Membership[]; // ["wie"] o [{ slug: "wie", role: "Coordinadora" }]
-  committees?: Membership[]; // ["eventos"] o [{ slug: "eventos", role: "Líder" }]
+  committees?: Membership[]; // ["marketing-identidad"] o [{ slug: "marketing-identidad", role: "Líder" }]
 }
 
 // ── Utilidades para leer las pertenencias ──
@@ -127,10 +127,10 @@ export function roleIn(list: Membership[] | undefined, slug: string): string {
  * (Los capítulos ya viven en chapters.ts)
  */
 export const committees = [
-  { slug: "eventos", name: "Comité de Eventos" },
-  { slug: "comunicaciones", name: "Comité de Comunicaciones" },
-  { slug: "logistica", name: "Comité de Logística" },
-  { slug: "proyectos", name: "Comité de Proyectos" },
+  // Comités del Grupo General (como están organizados en el Drive de la rama).
+  { slug: "comunidad-alianzas", name: "Comité de Comunidad y Alianzas" },
+  { slug: "innovacion-desarrollo", name: "Comité de Innovación y Desarrollo" },
+  { slug: "marketing-identidad", name: "Comité de Marketing e Identidad" },
 ];
 
 /**
@@ -148,7 +148,7 @@ export const team: TeamMember[] = [
     career: "Ingeniería de Sistemas",
     ieeeMember: true,
     board: true,
-    committees: ["proyectos"],
+    committees: ["innovacion-desarrollo"],
     chapters: [{ slug: "cs", role: "Presidente" }, "comsoc", "pes", "wie"],
   },
   {
@@ -190,7 +190,7 @@ export const team: TeamMember[] = [
       { slug: "wie", role: "WebMaster" },
       { slug: "cs", role: "WebMaster" },
     ],
-    committees: [{ slug: "comunicaciones", role: "WebMaster" }],
+    committees: [{ slug: "marketing-identidad", role: "WebMaster" }],
   },
 
   // ── Coordinadores de capítulos ──
@@ -257,6 +257,7 @@ export const team: TeamMember[] = [
     name: "José David Rodríguez Pinilla",
     role: "Miembro",
     chapters: ["aes", "cs", "comsoc"],
+    committees: ["innovacion-desarrollo"],
   },
   {
     id: "samuel-barona",
@@ -323,16 +324,19 @@ export const team: TeamMember[] = [
     name: "Gabriela Mosquera Morales",
     role: "Miembro",
     chapters: ["pes"],
+    committees: ["innovacion-desarrollo"],
   },
   {
     id: "faiber-stiven-piedrahita",
     name: "Faiber Stiven Piedrahíta",
     role: "Miembro",
+    committees: ["comunidad-alianzas"],
   },
   {
     id: "maria-del-mar-villada",
     name: "María del Mar Villada",
     role: "Miembro",
+    committees: ["innovacion-desarrollo"],
   },
   {
     id: "alejandro-rendon-garzon",
@@ -405,6 +409,7 @@ export const team: TeamMember[] = [
     name: "Luis Felipe Cadena Cortés",
     role: "Miembro",
     chapters: ["cs", "wie"],
+    committees: ["marketing-identidad"],
   },
   {
     id: "melissa-dayana-mora-ballesteros",
@@ -423,5 +428,78 @@ export const team: TeamMember[] = [
     name: "Natalia Delgado",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Tesorera" }],
+  },
+  // ── Grupo General: sesión de fotos 2026 (Drive de la rama, por comité) ──
+  {
+    id: "valeria-valencia",
+    name: "Valeria Valencia",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "ivan-quintero",
+    name: "Iván Quintero",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "juana-mercado",
+    name: "Juana Mercado",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "miguel-pabon",
+    name: "Miguel Pabón",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "pablo-de-francisco",
+    name: "Pablo De Francisco",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "valeria-piza",
+    name: "Valeria Piza",
+    role: "Miembro",
+    committees: ["comunidad-alianzas"],
+  },
+  {
+    id: "andres-felipe-valencia",
+    name: "Andrés Felipe Valencia",
+    role: "Miembro",
+    committees: ["innovacion-desarrollo"],
+  },
+  {
+    id: "edisson-david-ramirez-guevara",
+    name: "Edisson David Ramírez Guevara",
+    role: "Miembro",
+    committees: ["innovacion-desarrollo"],
+  },
+  {
+    id: "jeronimo-millan",
+    name: "Jerónimo Millán",
+    role: "Miembro",
+    committees: ["innovacion-desarrollo"],
+  },
+  {
+    id: "andres-felipe-diaz",
+    name: "Andrés Felipe Díaz",
+    role: "Miembro",
+    committees: ["marketing-identidad"],
+  },
+  {
+    id: "krystal-angely",
+    name: "Krystal Angely",
+    role: "Miembro",
+    committees: ["marketing-identidad"],
+  },
+  {
+    id: "majo-gomez",
+    name: "Majo Gómez",
+    role: "Miembro",
+    committees: ["marketing-identidad"],
   },
 ];

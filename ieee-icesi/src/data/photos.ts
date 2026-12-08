@@ -11,7 +11,7 @@
 //     perfil.jpg   → su página de perfil y donde no haya otra más específica
 //     rama.jpg     → junta de la rama, Grupo General y Salón de Recuerdos
 //     cs.jpg, wie.jpg, comsoc.jpg, cis.jpg, pes.jpg, aes.jpg → en ese capítulo
-//     eventos.jpg, comunicaciones.jpg, logistica.jpg, proyectos.jpg → en ese comité
+//     comunidad-alianzas.jpg, innovacion-desarrollo.jpg, marketing-identidad.jpg → en ese comité
 //   Formatos: .jpg .jpeg .png .webp. No hay que tocar ningún .ts.
 //
 // Si no hay foto para ese grupo se usa: perfil → la `photo` de team.ts → iniciales.

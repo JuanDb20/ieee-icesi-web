@@ -10,6 +10,6 @@ su slug (nombre en minúsculas con guiones) y nombra cada foto según dónde sal
       wie.jpg      ← en WIE
       comsoc.jpg   ← en ComSoc
 
-Capítulos: cs, wie, comsoc, cis, pes, aes · Comités: eventos, comunicaciones,
-logistica, proyectos. Sin foto para un grupo se usa perfil → la de team.ts → iniciales.
+Capítulos: cs, wie, comsoc, cis, pes, aes · Comités: comunidad-alianzas,
+innovacion-desarrollo, marketing-identidad. Sin foto para un grupo se usa perfil → la de team.ts → iniciales.
 Más detalles en src/data/photos.ts.
