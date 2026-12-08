@@ -15,6 +15,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { metaDescription } from "../../data/site";
 import ChapterArt from "../../components/chapters/ChapterArt.astro";
+import ChapterBuild from "../../components/chapters/ChapterBuild.astro";
 import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
 import Button from "../../components/ui/Button.astro";
 import { chapters } from "../../data/chapters";
@@ -84,8 +85,8 @@ const chapterAdvisors = advisorsOf(chapter.slug);
 >
   <!-- ===== Hero del capítulo ===== -->
   <section class="cp-hero">
-    <div class="cp-hero-art" aria-hidden="true">
-      <ChapterArt art={chapter.art} animated />
+    <div class="cp-hero-build">
+      <ChapterBuild chapter={chapter} />
     </div>
     <div class="cp-hero-inner mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
       <a href="/chapters" class="cp-back">← Todos los capítulos</a>
@@ -291,6 +292,39 @@ const chapterAdvisors = advisorsOf(chapter.slug);
         transparent 55%
       ),
       var(--hero-bg);
+  }
+  .cp-hero-build {
+    position: absolute;
+    top: 50%;
+    right: max(24px, calc((100vw - 1280px) / 2 + 24px));
+    z-index: 1;
+    width: min(44%, 580px);
+    transform: translateY(-50%);
+  }
+  @media (min-width: 1024px) {
+    .cp-hero-tagline,
+    .cp-hero-desc {
+      max-width: min(62ch, 48vw) !important;
+    }
+  }
+  @media (max-width: 1023px) {
+    .cp-hero {
+      display: flex;
+      flex-direction: column;
+    }
+    .cp-hero-inner {
+      order: 1;
+      width: 100%;
+    }
+    .cp-hero-build {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: min(100%, 480px);
+      margin: 0 auto 32px;
+      transform: none;
+      order: 2;
+    }
   }
   .cp-hero-art {
     position: absolute;
