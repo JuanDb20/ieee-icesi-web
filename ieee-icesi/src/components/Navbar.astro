@@ -211,11 +211,23 @@ function isActiveLink(href: string) {
 
 <style>
   /* ===== Barra superior de IEEE ===== */
+  /* Claro: franja gris suave que se integra con el hero claro.
+     Oscuro: negro, como en ieee.org. */
   .ieee-meta {
-    background: #000;
-    color: #fff;
+    --meta-bg: #eceef2;
+    --meta-text: #3c4350;
+    --meta-sep: rgba(60, 67, 80, 0.35);
+    background: var(--meta-bg);
+    color: var(--meta-text);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     font-size: 12.5px;
     line-height: 1;
+  }
+  :global([data-theme="dark"]) .ieee-meta {
+    --meta-bg: #000;
+    --meta-text: #e8eaee;
+    --meta-sep: rgba(255, 255, 255, 0.4);
+    border-bottom-color: transparent;
   }
   .ieee-meta-list {
     display: flex;
@@ -227,12 +239,12 @@ function isActiveLink(href: string) {
   .ieee-meta-list li + li::before {
     content: "|";
     margin: 0 12px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--meta-sep);
   }
   .ieee-meta-list a {
     display: inline-block;
     padding: 9px 0;
-    color: #fff;
+    color: var(--meta-text);
     text-decoration: none;
   }
   .ieee-meta-list a:hover {
