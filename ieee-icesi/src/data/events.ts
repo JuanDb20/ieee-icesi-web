@@ -33,6 +33,7 @@
 //                    Es MANUAL: sale de tabular las encuestas post-evento.
 // ─────────────────────────────────────────────────────────────
 // By: Majumashe - WebMaster 2026
+import { loadVtoolsEvents } from "./vtools";
 
 export interface EventSpeaker {
   name: string;
@@ -89,10 +90,17 @@ export interface EventItem {
   /** Quién lo organiza de verdad. Sin esto, los datos estructurados dirían
    *  que lo organiza la rama, que sería falso. Ej. "IEEE Colombia". */
   organizerName?: string;
+
+  // ── vTools ──
+  /** Número del evento en vTools (events.vtools.ieee.org/m/NUMERO). Si lo
+   *  pones en un evento de aquí, el mismo evento no se repite desde vTools. */
+  vtoolsId?: string;
+  /** Página del evento en vTools (la llenan solos los eventos traídos de vTools). */
+  vtoolsUrl?: string;
 }
 
-// ⚠️ Estos son eventos de EJEMPLO. Reemplázalos por los reales.
-export const events: EventItem[] = [
+// Eventos cargados a mano (con foto, ponentes y textos propios).
+const localEvents: EventItem[] = [
   {
     // Evento de IEEE Colombia, NO de la rama. Se anuncia porque es una
     // oportunidad abierta a nuestros miembros. Datos tomados del sitio
@@ -112,7 +120,6 @@ export const events: EventItem[] = [
     registerUrl:
       "https://www.asistiendo.com/prod/0020101/0397H4S2I4/reg/login.asp?lang=es&id=000001A0U3M4G7C0V2H4K9V8U2Y9A5H4S2I4",
     registerDeadline: "2026-08-18T23:59",
-    featured: true,
     bannerDesktop: "/banners/rnr2026-desktop.jpg",
     bannerMobile: "/banners/rnr2026-movil.jpg",
   },
@@ -541,6 +548,10 @@ export const events: EventItem[] = [
     rating: 4.5,
   },
 ];
+
+// Todos los eventos del sitio: los de arriba + los de vTools que no estén
+// ya aquí (ver src/data/vtools.ts). Se consulta vTools una vez al compilar.
+export const events: EventItem[] = [...localEvents, ...(await loadVtoolsEvents(localEvents))];
 
 // ============================================
 // HELPERS: clasifican y ordenan los eventos solos
