@@ -8,21 +8,20 @@
  * toman el color de acento del tema (azul IEEE en claro, azul luminoso
  * en oscuro).
  *
- * Las cifras salen de los datos reales del sitio: si cambian los capítulos,
- * los miembros o los eventos, se actualizan solas.
+ * Las cifras salen de src/data/branch.ts (voluntarios y miembros IEEE) y de
+ * los eventos (events.ts + vTools), así que se actualizan solas.
  * By: Majumashe - WebMaster 2026
  */
 import TowerBuild from "./TowerBuild.astro";
 import Button from "./ui/Button.astro";
-import { chapters } from "../data/chapters";
-import { team } from "../data/team";
 import { events } from "../data/events";
+import { BRANCH } from "../data/branch";
 
 const year = new Date().getFullYear();
 const eventsThisYear = events.filter((e) => e.date.startsWith(String(year))).length;
 const stats = [
-  { value: chapters.length, label: "Capítulos" },
-  { value: team.length, label: "Miembros" },
+  { value: BRANCH.volunteers, label: "Voluntarios" },
+  { value: BRANCH.ieeeMembers, label: "Miembros IEEE" },
   { value: eventsThisYear, label: `Eventos en ${year}` },
 ];
 ---
@@ -50,9 +49,9 @@ const stats = [
       </h1>
 
       <p class="hero-lead">
-        Somos la rama estudiantil IEEE de la Universidad Icesi, en Cali. Seis
-        capítulos técnicos, {team.length} miembros y {eventsThisYear} eventos
-        en {year}.
+        Somos la rama estudiantil IEEE de la Universidad Icesi, en Cali: tres
+        capítulos técnicos, Women in Engineering y dos capítulos más en camino.
+        Primeros del Suroccidente y segundos de Colombia en la RNR 2026.
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">

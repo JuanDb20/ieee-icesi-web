@@ -36,6 +36,7 @@
 
 // El tipo ImageMetadata es lo que Astro devuelve al importar una imagen.
 import type { ImageMetadata } from "astro";
+import { BRANCH } from "./branch";
 
 import aes from "../assets/brand/logos/aes.svg";
 import ci from "../assets/brand/logos/ci.svg";
@@ -85,6 +86,12 @@ export interface Chapter {
   activities: ChapterActivity[]; // "Qué hacemos"
   projects: ChapterProject[]; // "En qué estamos trabajando"
   stats: ChapterStat[]; // números del hero
+
+  // ── Estado ──
+  /** "capitulo" = capítulo técnico (sociedad IEEE); "afinidad" = grupo de afinidad (WIE). */
+  kind: "capitulo" | "afinidad";
+  /** "activo" = registrado en IEEE; "en-apertura" = en proceso de apertura. */
+  status: "activo" | "en-apertura";
 }
 
 export const chapters: Chapter[] = [
@@ -136,8 +143,10 @@ export const chapters: Chapter[] = [
         text: "Medidores conectados que grafican en tiempo real cuánta energía gasta cada laboratorio.",
       },
     ],
+    kind: "capitulo",
+    status: "en-apertura",
     stats: [
-      { value: "10", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.pes), label: "Miembros IEEE" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -190,8 +199,10 @@ export const chapters: Chapter[] = [
         text: "Medición sistemática de señal WiFi y celular para encontrar las zonas muertas de ICESI.",
       },
     ],
+    kind: "capitulo",
+    status: "activo",
     stats: [
-      { value: "10", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.comsoc), label: "Miembros IEEE" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -237,8 +248,10 @@ export const chapters: Chapter[] = [
         text: "Jornada abierta con panel, talleres simultáneos y feria de oportunidades para estudiantes.",
       },
     ],
+    kind: "afinidad",
+    status: "activo",
     stats: [
-      { value: "11", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.wie), label: "Miembros IEEE" },
       { value: "12", label: "Mentorías activas" },
     ],
   },
@@ -290,8 +303,10 @@ export const chapters: Chapter[] = [
         text: "Automatización de inscripciones a eventos y recordatorios para los miembros de la rama.",
       },
     ],
+    kind: "capitulo",
+    status: "activo",
     stats: [
-      { value: "11", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.cs), label: "Miembros IEEE" },
       { value: "3", label: "Proyectos abiertos" },
     ],
   },
@@ -343,8 +358,10 @@ export const chapters: Chapter[] = [
         text: "Análisis de factores asociados a la deserción, con foco en el uso responsable de los datos.",
       },
     ],
+    kind: "capitulo",
+    status: "activo",
     stats: [
-      { value: "9", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.cis), label: "Miembros IEEE" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },
@@ -396,8 +413,10 @@ export const chapters: Chapter[] = [
         text: "UAV con cámara para levantamiento fotogramétrico de terrenos.",
       },
     ],
+    kind: "capitulo",
+    status: "en-apertura",
     stats: [
-      { value: "2", label: "Miembros" },
+      { value: String(BRANCH.societyMembers.aes), label: "Miembros IEEE" },
       { value: "2", label: "Proyectos abiertos" },
     ],
   },

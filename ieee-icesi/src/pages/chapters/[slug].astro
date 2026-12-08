@@ -90,7 +90,11 @@ const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${ch
           <img src={chapter.logo.src} alt={`Logo ${chapter.name}`} />
         </span>
         <div>
-          <span class="cp-eyebrow">{chapter.name}</span>
+          <span class="cp-eyebrow">
+            {chapter.name}
+            {chapter.kind === "afinidad" ? " · Grupo de afinidad" : " · Capítulo técnico"}
+            {chapter.status === "en-apertura" && " · En proceso de apertura"}
+          </span>
           <h1 class="cp-hero-title">{chapter.fullName}</h1>
         </div>
       </div>

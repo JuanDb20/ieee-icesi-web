@@ -19,6 +19,7 @@ const { videoId = "dQw4w9WgXcQ" } = Astro.props;
 
 // Miniatura oficial de YouTube en alta resolución
 const thumbnail = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+import { BRANCH } from "../../data/branch";
 ---
 
 <section class="about-themed">
@@ -62,8 +63,8 @@ const thumbnail = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
       </h2>
 
       <p class="about-lead mb-6 max-w-md text-lg leading-relaxed">
-        Conoce quiénes somos, qué hacemos y por qué cientos de estudiantes han
-        encontrado en IEEE ICESI un espacio para crecer técnica y
+        Conoce quiénes somos, qué hacemos y por qué más de {BRANCH.volunteers}
+        voluntarios encontraron en IEEE ICESI un espacio para crecer técnica y
         profesionalmente.
       </p>
 
