@@ -1,0 +1,68 @@
+---
+/**
+ * /hall-of-fame — Miembros que dejaron una huella indiscutible en la rama.
+ * Por ahora en construcción: los requisitos los definirán los presidentes
+ * de la rama en los estatutos. Cuando existan, aquí se listan los elegidos.
+ */
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/ui/Button.astro";
+---
+
+<Layout
+  title="Hall of Fame"
+  description="El Hall of Fame de IEEE Icesi reconocerá a los miembros que dejaron una huella indiscutible en la rama. Próximamente."
+>
+  <section class="hof">
+    <div class="mx-auto max-w-screen-md px-6 py-24 text-center lg:px-12">
+      <svg class="hof-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5L32 6Z" />
+      </svg>
+      <span class="hof-kicker">Próximamente</span>
+      <h1 class="hof-title">Hall of Fame</h1>
+      <p class="hof-lead">
+        Un lugar para los miembros que dejaron una huella indiscutible en IEEE Icesi: quienes
+        abrieron caminos, sostuvieron la rama en los momentos difíciles y la hicieron crecer.
+      </p>
+      <p class="hof-lead">
+        Los presidentes de la rama están definiendo en los estatutos los requisitos para entrar.
+        Cuando estén listos, aquí aparecerán los primeros nombres.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <Button href="/salon-de-recuerdos" variant="primary">Ver el Salón de Recuerdos</Button>
+        <Button href="/awards" variant="outline">Ver los premios</Button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hof {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .hof-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    color: #b8860b;
+  }
+  .hof-kicker {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .hof-title {
+    margin: 8px 0 20px;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1;
+  }
+  .hof-lead {
+    max-width: 36rem;
+    margin: 0 auto 12px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+</style>

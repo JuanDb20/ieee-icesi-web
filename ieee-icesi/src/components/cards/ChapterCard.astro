@@ -49,7 +49,10 @@ const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.
   </div>
 
   <div class="ch-body">
-    <h3 class="ch-name">{chapter.name}</h3>
+    <h3 class="ch-name">
+      {chapter.name}
+      {chapter.status === "en-apertura" && <span class="ch-badge">En apertura</span>}
+    </h3>
     <p class="ch-full">{chapter.fullName}</p>
     <p class="ch-tagline">{chapter.tagline}</p>
 
@@ -155,6 +158,17 @@ const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.
     flex-direction: column;
     flex: 1;
     padding: 20px 20px 22px;
+  }
+  .ch-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 9px;
+    border: 1px solid color-mix(in srgb, var(--accent, var(--brand-accent)) 45%, transparent);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    color: var(--hero-text-muted);
   }
   .ch-name {
     font-size: 22px;

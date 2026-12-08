@@ -1,0 +1,150 @@
+// ============================================
+// ESTRUCTURA DE LA RAMA — IEEE ICESI
+// ============================================
+// Cómo está organizada la rama (lo usan /estructura, /grupo-general,
+// las páginas de capítulo y el Salón de Recuerdos):
+//
+//   IEEE ICESI = todos los voluntarios.
+//   ├─ Grupo General: el más grande y la puerta de entrada. No se
+//   │  especializa en nada, por eso coopera con todas las áreas y hace
+//   │  los eventos más grandes. Su junta es la misma de la rama
+//   │  (presidente, vicepresidente, secretario, tesorero y webmaster).
+//   ├─ Capítulos técnicos (ComSoc, CS, CIS… ) → chapters.ts, kind "capitulo"
+//   └─ Grupos de afinidad (WIE)               → chapters.ts, kind "afinidad"
+//
+//   Junta Directiva de la Rama = junta del Grupo General
+//                               + presidentes de capítulos y grupos de afinidad.
+//   Comité Extendido = Junta Directiva de la Rama
+//                      + secretarios y tesoreros de todos los grupos.
+//                      Solo se convoca en situaciones extraordinarias.
+//
+// Los cargos de cada persona se escriben en team.ts. Aquí solo van
+// los consejeros/asesores (profesores) y las reglas para armar juntas.
+// ============================================
+import type { ImageMetadata } from "astro";
+import { team, roleIn, belongsTo, personSlug, type TeamMember } from "./team";
+import { chapters } from "./chapters";
+import { photoFor } from "./photos";
+
+export const GENERAL_GROUP = {
+  slug: "grupo-general",
+  name: "Grupo General",
+  tagline: "La puerta de entrada a IEEE Icesi.",
+  description:
+    "Es el grupo más grande de la rama y por donde entran casi todos los voluntarios. No se especializa en un área: por eso puede trabajar con todos los capítulos y grupos de afinidad, y es el que saca adelante los eventos más grandes, los que necesitan más gente.",
+};
+
+/** Consejeros (counselors) y asesores (advisors): profesores que acompañan cada unidad. */
+export interface Advisor {
+  /** "rama" o el slug del capítulo/grupo en chapters.ts */
+  unit: string;
+  name: string;
+  role: string;
+  photo?: ImageMetadata;
+}
+
+// Tomados de los cargos registrados en IEEE (OU Analytics, dic 2026).
+export const advisors: Advisor[] = [
+  { unit: "rama", name: "José Luis Jurado Muñoz", role: "Consejero de la rama" },
+  { unit: "comsoc", name: "Andrés Navarro", role: "Asesor" },
+  { unit: "cs", name: "Norha Villegas", role: "Asesora" },
+  { unit: "cis", name: "Milton Orlando Sarria-Paja", role: "Asesor" },
+  { unit: "wie", name: "Angela Villota", role: "Asesora" },
+];
+
+export interface BoardSeat {
+  person: TeamMember;
+  role: string;
+  /** La foto que eligió para ESTE grupo (ver photos.ts). */
+  photo?: ImageMetadata;
+  unit: string; // "rama" o slug del capítulo
+  href: string; // perfil
+}
+
+const ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster"];
+const rank = (role: string) => {
+  const i = ORDER.findIndex((k) => role.toLowerCase().startsWith(k));
+  return i === -1 ? ORDER.length : i;
+};
+const bySeat = (a: BoardSeat, b: BoardSeat) => rank(a.role) - rank(b.role);
+const seat = (person: TeamMember, role: string, unit: string): BoardSeat => ({
+  person,
+  role,
+  photo: photoFor(person, unit),
+  unit,
+  href: `/community/${personSlug(person)}`,
+});
+
+/** Junta del Grupo General = cargos de la rama (board: true en team.ts). */
+export function generalBoard(): BoardSeat[] {
+  return team
+    .filter((p) => p.board)
+    .map((p) => seat(p, p.role, "rama"))
+    .sort(bySeat);
+}
+
+/** Junta de un capítulo o grupo de afinidad: quien tenga cargo en él. */
+export function unitBoard(unit: string): BoardSeat[] {
+  return team
+    .filter((p) => belongsTo(p.chapters, unit) && roleIn(p.chapters, unit) !== "Miembro")
+    .map((p) => seat(p, roleIn(p.chapters, unit), unit))
+    .sort(bySeat);
+}
+
+/** Junta Directiva de la Rama = junta del Grupo General + presidentes de cada unidad. */
+export function branchBoard(): BoardSeat[] {
+  const presidents = chapters
+    .filter((c) => c.status === "activo")
+    .flatMap((c) =>
+      unitBoard(c.slug)
+        .filter((s) => rank(s.role) === 0)
+        .map((s) => ({ ...s, role: `${s.role} de ${c.name}` })),
+    );
+  return mergeSeats([...generalBoard(), ...presidents]);
+}
+
+/** Si alguien tiene dos cargos (ej. presidente de la rama y de CS), sale una vez con ambos. */
+function mergeSeats(list: BoardSeat[]): BoardSeat[] {
+  const out: BoardSeat[] = [];
+  for (const s of list) {
+    const prev = out.find((o) => o.person === s.person);
+    if (prev) prev.role = `${prev.role} · ${s.role}`;
+    else out.push({ ...s });
+  }
+  return out;
+}
+
+/** Comité Extendido = Junta de la Rama + secretarios y tesoreros de todos los grupos. */
+export function extendedCommittee(): BoardSeat[] {
+  const extra = chapters.flatMap((c) =>
+    unitBoard(c.slug)
+      .filter((s) => rank(s.role) === 2 || rank(s.role) === 3)
+      .map((s) => ({ ...s, role: `${s.role} de ${c.name}` })),
+  );
+  return mergeSeats([...branchBoard(), ...extra]);
+}
+
+export function advisorsOf(unit: string): Advisor[] {
+  return advisors.filter((a) => a.unit === unit);
+}
+
+/** Iniciales y color estable para quien no tiene foto. */
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+const AVATAR = [
+  ["#00629b", "#01a499"],
+  ["#0118ab", "#005da4"],
+  ["#01a499", "#028473"],
+  ["#5353ee", "#0118ab"],
+];
+export function avatarColors(key: string): [string, string] {
+  let h = 0;
+  for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return AVATAR[h % AVATAR.length] as [string, string];
+}

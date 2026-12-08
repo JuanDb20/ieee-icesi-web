@@ -1,0 +1,423 @@
+---
+/**
+ * /estructura — Organigrama: cómo está organizada la rama.
+ *   IEEE Icesi (todos) → Grupo General al centro, capítulos técnicos y
+ *   grupos de afinidad a los lados. Debajo, quién decide: Junta Directiva
+ *   de la Rama y Comité Extendido. Cada caja enlaza a su página.
+ * Las reglas viven en src/data/structure.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import PersonTile from "../components/PersonTile.astro";
+import { chapters } from "../data/chapters";
+import { BRANCH } from "../data/branch";
+import { branchBoard, extendedCommittee, advisors, generalBoard } from "../data/structure";
+
+const technical = chapters.filter((c) => c.kind === "capitulo");
+const affinity = chapters.filter((c) => c.kind === "afinidad");
+const board = branchBoard();
+const extended = extendedCommittee().filter((s) => !board.some((b) => b.person === s.person));
+const general = generalBoard();
+---
+
+<Layout
+  title="Cómo está organizada la rama"
+  description="Organigrama de la Rama IEEE Icesi: el Grupo General, los capítulos técnicos, los grupos de afinidad, la Junta Directiva de la Rama y el Comité Extendido."
+>
+  <section class="es">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="mb-4 border-l-[3px] border-ieee-blue pl-3">
+        <span class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase">La rama</span>
+      </div>
+      <h1 class="es-title">Cómo está organizada la rama</h1>
+      <p class="es-lead">
+        IEEE Icesi somos todos. De ahí se desprende el Grupo General, el más grande, y a sus lados
+        están los capítulos técnicos y los grupos de afinidad. Toca cualquier grupo para ver quién lo
+        lidera.
+      </p>
+
+      <!-- ===== Organigrama ===== -->
+      <div class="org" role="group" aria-label="Organigrama de la rama">
+        <div class="org-root">
+          <span class="org-root-name">IEEE Icesi</span>
+          <span class="org-root-sub">{BRANCH.volunteers} voluntarios · {BRANCH.ieeeMembers} miembros IEEE</span>
+        </div>
+
+        <div class="org-branches">
+          <div class="org-col">
+            <span class="org-col-label">Capítulos técnicos</span>
+            <div class="org-units">
+              {
+                technical.map((c) => (
+                  <a
+                    href={`/chapters/${c.slug}`}
+                    class:list={["org-unit", { "org-unit--opening": c.status === "en-apertura" }]}
+                    style={`--u:${c.accent}`}
+                  >
+                    <img src={c.logo.src} alt="" />
+                    <span>
+                      <strong>{c.name}</strong>
+                      <small>{c.status === "en-apertura" ? "En apertura" : c.fullName}</small>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+          <a href="/grupo-general" class="org-general">
+            <span class="org-general-kicker">El más grande · la puerta de entrada</span>
+            <strong>Grupo General</strong>
+            <span class="org-general-text">
+              No se especializa: trabaja con todos los grupos y hace los eventos más grandes.
+            </span>
+            <span class="org-faces">
+              {
+                general.map((s) => (
+                  <span class="org-face" title={`${s.person.name} · ${s.role}`}>
+                    {s.photo ? <img src={s.photo.src} alt="" /> : s.person.name[0]}
+                  </span>
+                ))
+              }
+            </span>
+            <span class="org-general-cta">Ver su junta →</span>
+          </a>
+
+          <div class="org-col">
+            <span class="org-col-label">Grupos de afinidad</span>
+            <div class="org-units">
+              {
+                affinity.map((c) => (
+                  <a href={`/chapters/${c.slug}`} class="org-unit" style={`--u:${c.accent}`}>
+                    <img src={c.logo.src} alt="" />
+                    <span>
+                      <strong>{c.name}</strong>
+                      <small>{c.fullName}</small>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quién decide ===== -->
+  <section class="es es-gov">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <h2 class="es-h2">Quién toma las decisiones</h2>
+
+      <div class="gov">
+        <div class="gov-head">
+          <h3>Junta Directiva de la Rama</h3>
+          <p>
+            La junta del Grupo General (presidente, vicepresidente, secretario, tesorero y webmaster)
+            más los presidentes de cada capítulo y grupo de afinidad.
+          </p>
+        </div>
+        <div class="gov-grid">
+          {board.map((s) => <PersonTile name={s.person.name} role={s.role} photo={s.photo} href={s.href} size="sm" />)}
+        </div>
+      </div>
+
+      <div class="gov">
+        <div class="gov-head">
+          <h3>Comité Extendido</h3>
+          <p>
+            La Junta Directiva de la Rama más los secretarios y tesoreros de todos los grupos. Solo se
+            convoca en situaciones extraordinarias.
+          </p>
+        </div>
+        {
+          extended.length > 0 && (
+            <div class="gov-grid">
+              <span class="gov-plus">Junta de la Rama +</span>
+              {extended.map((s) => <PersonTile name={s.person.name} role={s.role} photo={s.photo} href={s.href} size="sm" />)}
+            </div>
+          )
+        }
+      </div>
+
+      <div class="gov">
+        <div class="gov-head">
+          <h3>Consejeros y asesores</h3>
+          <p>Profesores de la Universidad Icesi que acompañan a la rama y a cada capítulo.</p>
+        </div>
+        <div class="gov-grid">
+          {advisors.map((a) => {
+            const unit = chapters.find((c) => c.slug === a.unit);
+            return <PersonTile name={a.name} role={unit ? `${a.role} · ${unit.name}` : a.role} size="sm" />;
+          })}
+        </div>
+      </div>
+
+      <div class="es-more">
+        <a href="/salon-de-recuerdos">Salón de Recuerdos de Directivos →</a>
+        <a href="/hall-of-fame">Hall of Fame →</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .es {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .es-gov {
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  .es-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+  }
+  .es-lead {
+    max-width: 44rem;
+    font-size: 1.12rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .es-h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+
+  /* ── Organigrama ── */
+  .org {
+    --line: color-mix(in srgb, var(--hero-text) 18%, transparent);
+    margin-top: 48px;
+  }
+  .org-root {
+    position: relative;
+    display: flex;
+    width: fit-content;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    padding: 14px 28px;
+    border-radius: 14px;
+    background: var(--hero-text);
+    color: var(--hero-bg);
+  }
+  .org-root-name {
+    font-family: var(--font-display);
+    font-size: 26px;
+  }
+  .org-root-sub {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+  .org-branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 28px;
+    margin-top: 56px;
+  }
+  /* conectores: línea vertical desde la raíz + línea horizontal + bajantes */
+  .org-branches::before {
+    content: "";
+    position: absolute;
+    top: -56px;
+    left: 50%;
+    height: 28px;
+    border-left: 2px solid var(--line);
+  }
+  .org-branches::after {
+    content: "";
+    position: absolute;
+    top: -28px;
+    left: 14.65%;
+    right: 14.65%;
+    border-top: 2px solid var(--line);
+  }
+  .org-col,
+  .org-general {
+    position: relative;
+  }
+  .org-col::before,
+  .org-general::before {
+    content: "";
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    height: 28px;
+    border-left: 2px solid var(--line);
+  }
+  .org-col-label {
+    display: block;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .org-units {
+    display: grid;
+    gap: 10px;
+  }
+  .org-unit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--u) 35%, transparent);
+    border-left: 4px solid var(--u);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--u) 6%, var(--hero-bg));
+    color: var(--hero-text);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+  .org-unit:hover {
+    transform: translateX(3px);
+  }
+  .org-unit--opening {
+    border-style: dashed;
+    border-left-style: solid;
+    opacity: 0.8;
+  }
+  .org-unit img {
+    width: 44px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .org-unit strong {
+    display: block;
+    font-weight: 500;
+  }
+  .org-unit small {
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .org-general {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 26px;
+    border: 2px solid var(--brand-accent);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--brand-accent) 7%, var(--hero-bg));
+    color: var(--hero-text);
+    text-decoration: none;
+    text-align: center;
+    align-items: center;
+  }
+  .org-general::before {
+    top: -56px;
+    height: 56px;
+  }
+  .org-general-kicker {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .org-general strong {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+  .org-general-text {
+    max-width: 22rem;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--hero-text-muted);
+  }
+  .org-faces {
+    display: flex;
+    margin-top: 4px;
+  }
+  .org-face {
+    display: flex;
+    overflow: hidden;
+    width: 40px;
+    height: 40px;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--hero-bg);
+    border-radius: 50%;
+    background: var(--brand-accent);
+    color: #fff;
+    font-size: 14px;
+  }
+  .org-face:first-child {
+    margin-left: 0;
+  }
+  .org-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .org-general-cta {
+    font-size: 14px;
+    color: var(--brand-accent);
+  }
+
+  @media (max-width: 900px) {
+    .org-branches {
+      grid-template-columns: 1fr;
+      margin-top: 28px;
+    }
+    .org-general {
+      order: -1;
+      margin-top: 0;
+    }
+    .org-branches::after,
+    .org-col::before,
+    .org-general::before {
+      display: none;
+    }
+    .org-branches::before {
+      top: -28px;
+    }
+  }
+
+  /* ── Gobierno ── */
+  .gov {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 8%, transparent);
+  }
+  .gov-head h3 {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400 !important;
+  }
+  .gov-head p {
+    max-width: 40rem;
+    margin-top: 6px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .gov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 24px 16px;
+    margin-top: 22px;
+    align-items: start;
+  }
+  .gov-plus {
+    align-self: center;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .es-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .es-more a {
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+</style>

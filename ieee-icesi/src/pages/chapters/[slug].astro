@@ -19,6 +19,8 @@ import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
 import Button from "../../components/ui/Button.astro";
 import { chapters } from "../../data/chapters";
 import { events } from "../../data/events";
+import BoardSection from "../../components/sections/BoardSection.astro";
+import { unitBoard, advisorsOf } from "../../data/structure";
 
 // getStaticPaths: una página por capítulo.
 export function getStaticPaths() {
@@ -70,6 +72,9 @@ function eventDate(date: string) {
 // se lee bonito en la página pero no dice de qué trata el capítulo. Le
 // anteponemos el nombre y le sumamos el arranque de la descripción real.
 const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${chapter.description}`);
+
+const board = unitBoard(chapter.slug);
+const chapterAdvisors = advisorsOf(chapter.slug);
 ---
 
 <Layout
@@ -90,7 +95,11 @@ const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${ch
           <img src={chapter.logo.src} alt={`Logo ${chapter.name}`} />
         </span>
         <div>
-          <span class="cp-eyebrow">{chapter.name}</span>
+          <span class="cp-eyebrow">
+            {chapter.name}
+            {chapter.kind === "afinidad" ? " · Grupo de afinidad" : " · Capítulo técnico"}
+            {chapter.status === "en-apertura" && " · En proceso de apertura"}
+          </span>
           <h1 class="cp-hero-title">{chapter.fullName}</h1>
         </div>
       </div>
@@ -116,6 +125,15 @@ const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${ch
       </div>
     </div>
   </section>
+
+  <!-- ===== Junta directiva ===== -->
+  <BoardSection
+    seats={board}
+    advisors={chapterAdvisors}
+    intro={chapter.status === "en-apertura"
+      ? `${chapter.name} está en proceso de apertura: su junta se está conformando.`
+      : `Las personas que lideran ${chapter.name} este año. Toca una foto para ver su perfil.`}
+  />
 
   <!-- ===== Áreas de enfoque ===== -->
   <section class="cp-section">

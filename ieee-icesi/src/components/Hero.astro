@@ -1,78 +1,242 @@
 ---
 /**
- * Dependencias: Tailwind CSS v4 and use please kebab-case for ids and camelCase for const and var:D
- * Congrats for your new charge!:3
+ * HERO — IEEE ICESI
+ * Diseñado primero para el modo claro (el principal del sitio).
+ * En modo oscuro cambia solo la paleta: mismo layout, misma torre.
+ *
+ * A la derecha, la animación de la torre (TowerBuild): las letras IEEE
+ * toman el color de acento del tema (azul IEEE en claro, azul luminoso
+ * en oscuro).
+ *
+ * Las cifras salen de src/data/branch.ts (voluntarios y miembros IEEE) y de
+ * los eventos (events.ts + vTools), así que se actualizan solas.
  * By: Majumashe - WebMaster 2026
  */
-const nameBranch = "Rama estudiantil IEEE de la Universidad Icesi";
-import bgMint from "../assets/hero/bgMint.svg";
-import IconCollage from "./IconCollage.astro";
+import TowerBuild from "./TowerBuild.astro";
 import Button from "./ui/Button.astro";
+import { events } from "../data/events";
+import { BRANCH } from "../data/branch";
+
+const year = new Date().getFullYear();
+const eventsThisYear = events.filter((e) => e.date.startsWith(String(year))).length;
+const stats = [
+  { value: BRANCH.volunteers, label: "Voluntarios" },
+  { value: BRANCH.ieeeMembers, label: "Miembros IEEE" },
+  { value: eventsThisYear, label: `Eventos en ${year}` },
+];
 ---
 
-<main>
-  <section
-    class="hero-themed relative mx-auto grid max-w-screen-xl grid-cols-1 items-center gap-8 px-0 py-8 text-left lg:grid-cols-2 lg:px-12 lg:py-16"
+<section class="hero relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="hero-glow"></div>
+    <div class="hero-warm"></div>
+    <div class="hero-ring" style="--r:520px"></div>
+    <div class="hero-ring" style="--r:760px"></div>
+    <div class="hero-ring" style="--r:1000px"></div>
+    <div class="hero-horizon"></div>
+  </div>
+
+  <div
+    class="relative mx-auto grid max-w-screen-xl grid-cols-1 items-center gap-6 px-6 pt-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-12 lg:pt-14"
   >
-    <!-- Columna 1: contenido -->
-    <div class="relative z-10 px-8 lg:px-0">
-      <!-- Fondo menta (solo móvil, decorativo) -->
-      <img
-        src={bgMint.src}
-        alt=""
-        aria-hidden="true"
-        class="absolute inset-0 -z-10 h-full w-full object-cover lg:hidden"
-      />
+    <div>
+      <span class="hero-pill">
+        <i></i>Rama Estudiantil IEEE · Universidad Icesi
+      </span>
 
-      <!-- Kicker editorial: línea lateral + versalitas -->
-      <div class="mb-5 border-l-[3px] border-ieee-blue pl-3">
-        <span
-          class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase"
-        >
-          IEEE · Universidad ICESI
-        </span>
-      </div>
-
-      <h1
-        class="hero-title mb-4 text-4xl leading-tight font-bold lg:text-5xl"
-      >
-        Conecta tu talento con el mundo de la ingeniería.
+      <h1 class="hero-title">
+        Ingeniería que se construye <em>ladrillo a ladrillo.</em>
       </h1>
 
       <p class="hero-lead">
-        Somos la {nameBranch}. Creamos espacios donde la tecnología, el
-        liderazgo y la innovación se convierten en
-        <span class="hero-emph font-semibold">
-          experiencia real, comunidad y proyección profesional.
-        </span>
+        Somos la rama estudiantil IEEE de la Universidad Icesi, en Cali: tres
+        capítulos técnicos, Women in Engineering y dos capítulos más en camino.
+        Primeros del Suroccidente y segundos de Colombia en la RNR 2026.
       </p>
 
-      <!-- CTAs: en fila desde sm, apilados en móvil estrecho -->
-      <div class="flex flex-col gap-4 py-6 sm:flex-row">
-        <Button href="/join-us" variant="hero">Ser miembro</Button>
-        <Button href="/sponsor" variant="outline">Ser patrocinador</Button>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/join-us" variant="primary" class="hero-main">Únete a la rama →</Button>
+        <Button href="/events" variant="outline" class="hero-ghost">Ver eventos</Button>
       </div>
+
+      <dl class="hero-stats">
+        {
+          stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
-    <!-- Columna 2: collage (oculto en móvil) -->
-    <div class="hidden justify-center lg:flex lg:justify-end">
-      <IconCollage class="max-w-sm" />
-    </div>
-  </section>
-</main>
+    <TowerBuild class="mx-auto w-full max-w-[280px] self-end lg:max-w-[430px]" />
+  </div>
+</section>
 
 <style>
-  .hero-themed {
-    background-color: var(--hero-bg);
-    transition: background-color 0.3s ease;
+  /* ── Paleta del hero. Modo claro por defecto ── */
+  .hero {
+    --h-bg: linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+    --h-text: #14181d;
+    --h-muted: #5b6673;
+    --h-soft: #6b7682;
+    --h-line: rgba(14, 17, 19, 0.09);
+    --h-ring: rgba(14, 17, 19, 0.07);
+    --h-pill-bg: #ffffff;
+    --h-dot: #00629b;
+    --h-glow: rgba(0, 98, 155, 0.16);
+    --h-glow-2: rgba(0, 98, 155, 0.05);
+    --h-warm: rgba(214, 110, 64, 0.1);
+    --h-horizon: rgba(0, 98, 155, 0.35);
+    --h-brick: linear-gradient(90deg, #d0784e, #b5532e 55%, #8e3b1c);
+    background: var(--h-bg);
+    color: var(--h-text);
+  }
+  :global([data-theme="dark"]) .hero {
+    --h-bg: #0a0d10;
+    --h-text: #f4f6f8;
+    --h-muted: #a3adb8;
+    --h-soft: #8a95a1;
+    --h-line: rgba(255, 255, 255, 0.08);
+    --h-ring: rgba(255, 255, 255, 0.06);
+    --h-pill-bg: rgba(255, 255, 255, 0.04);
+    --h-dot: #4da3db;
+    --h-glow: rgba(0, 98, 155, 0.55);
+    --h-glow-2: rgba(0, 98, 155, 0.18);
+    --h-warm: rgba(214, 110, 64, 0.12);
+    --h-horizon: rgba(77, 163, 219, 0.6);
+    --h-brick: linear-gradient(90deg, #f2b896, #d4703f 60%, #b8532e);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 760px;
+    height: 760px;
+    right: -60px;
+    bottom: -330px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--h-glow), var(--h-glow-2) 55%, transparent);
+  }
+  .hero-warm {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: 150px;
+    top: 40px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--h-warm), transparent);
+  }
+  .hero-ring {
+    position: absolute;
+    width: var(--r);
+    height: var(--r);
+    right: calc(23% - var(--r) / 2);
+    top: calc(52% - var(--r) / 2);
+    border: 1px solid var(--h-ring);
+    border-radius: 50%;
+  }
+  .hero-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--h-horizon), transparent);
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px 7px 10px;
+    border: 1px solid var(--h-line);
+    background: var(--h-pill-bg);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--h-muted);
+  }
+  .hero-pill i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--h-dot);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--h-dot) 18%, transparent);
   }
   .hero-title {
-    color: var(--hero-text);
+    margin: 22px 0 18px;
+    font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+    line-height: 1;
+    color: var(--h-text);
+  }
+  .hero-title em {
+    font-style: normal;
+    background: var(--h-brick);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .hero-lead {
-    color: var(--hero-text-muted);
+    max-width: 31rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--h-muted);
   }
-  .hero-emph {
-    color: var(--hero-text);
+  .hero-stats {
+    display: flex;
+    max-width: 30rem;
+    margin: 2.5rem 0 1rem;
+    padding-top: 22px;
+    border-top: 1px solid var(--h-line);
+  }
+  .hero-stats div {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse;
+    padding-right: 18px;
+  }
+  .hero-stats div + div {
+    padding-left: 18px;
+    border-left: 1px solid var(--h-line);
+  }
+  .hero-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--h-text);
+  }
+  .hero-stats dt {
+    font-size: 13px;
+    color: var(--h-soft);
+  }
+
+  /* Botones: en claro usan el azul IEEE (variantes normales);
+     en oscuro, blanco sólido + contorno suave */
+  :global([data-theme="dark"] .hero-main) {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0a0d10 !important;
+  }
+  :global([data-theme="dark"] .hero-ghost) {
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    color: #e6ebf0 !important;
+    background: rgba(255, 255, 255, 0.03);
+  }
+  :global([data-theme="dark"] .hero-ghost:hover) {
+    border-color: #4da3db !important;
+    background: rgba(77, 163, 219, 0.12) !important;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-stats {
+      margin-bottom: 3.5rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .hero-glow {
+      right: -260px;
+    }
   }
 </style>

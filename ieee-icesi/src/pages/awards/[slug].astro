@@ -1,0 +1,260 @@
+---
+/**
+ * /awards/[slug] — Página de un premio: portada, descripción, fecha,
+ * quién lo recibió, quién lo otorgó y galería de fotos.
+ */
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import EventGallery from "../../components/EventGallery.astro";
+import { awards, formatAwardDate, type Award } from "../../data/awards";
+import { awardCover, awardPhotos, categoryColor } from "../../data/awardPhotos";
+import { chapters } from "../../data/chapters";
+import { events } from "../../data/events";
+import { metaDescription } from "../../data/site";
+
+export function getStaticPaths() {
+  return awards.map((award) => ({ params: { slug: award.slug }, props: { award } }));
+}
+
+const { award } = Astro.props as { award: Award };
+const cover = awardCover(award.slug);
+const photoCount = awardPhotos(award.slug).length;
+const color = categoryColor(award);
+const chapter = award.chapter ? chapters.find((c) => c.slug === award.chapter) : undefined;
+const event = award.event ? events.find((e) => e.slug === award.event) : undefined;
+const paragraphs = award.description.split(/\n\n+/);
+---
+
+<Layout
+  title={award.title}
+  description={metaDescription(award.summary)}
+  image={cover ? cover.src : undefined}
+  ogType="article"
+>
+  <article class="awd" style={`--aw:${color}`}>
+    <div class="mx-auto max-w-screen-lg px-6 py-12 lg:px-12">
+      <a href="/awards" class="awd-back">← Todos los premios</a>
+
+      <div class="awd-cover">
+        {
+          cover ? (
+            <Image src={cover} alt={award.title} width={1200} loading="eager" />
+          ) : (
+            <div class="awd-fallback">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 8h24v14a12 12 0 0 1-24 0V8Z" />
+                <path d="M20 13h-8a8 8 0 0 0 9 9M44 13h8a8 8 0 0 1-9 9" />
+                <path d="M32 34v10M24 56h16M27 44h10l2 12H25l2-12Z" />
+              </svg>
+              <span>Foto del premio próximamente</span>
+            </div>
+          )
+        }
+      </div>
+
+      <div class="awd-head">
+        <span class="awd-kicker">
+          {award.place && <b>{award.place}</b>}
+          {award.category}
+        </span>
+        <h1 class="awd-title">{award.title}</h1>
+      </div>
+
+      <div class="awd-layout">
+        <div class="awd-text">
+          {paragraphs.map((p) => <p>{p}</p>)}
+
+          {
+            event && (
+              <a href={`/events/${event.slug}`} class="awd-link">
+                Ver el evento: {event.title} →
+              </a>
+            )
+          }
+
+          <EventGallery slug={award.slug} title={award.title} collection="awards" />
+          {
+            photoCount === 0 && (
+              <p class="awd-nophotos">Aún no hay fotos de este premio.</p>
+            )
+          }
+        </div>
+
+        <aside class="awd-facts">
+          <dl>
+            <dt>Fecha</dt>
+            <dd>{formatAwardDate(award.date)}</dd>
+
+            <dt>Lo recibió</dt>
+            <dd>
+              <ul>
+                {award.recipients.map((r) => <li>{r}</li>)}
+              </ul>
+            </dd>
+
+            <dt>Lo otorga</dt>
+            <dd>{award.awardedBy}</dd>
+
+            {
+              award.occasion && (
+                <>
+                  <dt>Dónde</dt>
+                  <dd>{award.occasion}</dd>
+                </>
+              )
+            }
+
+            {
+              chapter && (
+                <>
+                  <dt>Capítulo</dt>
+                  <dd>
+                    <a href={`/chapters/${chapter.slug}`} class="awd-chapter">
+                      <img src={chapter.logo.src} alt="" />
+                      {chapter.fullName}
+                    </a>
+                  </dd>
+                </>
+              )
+            }
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .awd {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .awd-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 14px;
+    color: var(--aw);
+    text-decoration: none;
+  }
+  .awd-cover {
+    overflow: hidden;
+    border-radius: 20px;
+    aspect-ratio: 16 / 7;
+    background: color-mix(in srgb, var(--aw) 10%, var(--hero-bg));
+  }
+  .awd-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .awd-fallback {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--aw);
+    background: radial-gradient(circle at 75% 20%, color-mix(in srgb, var(--aw) 20%, transparent), transparent 60%);
+  }
+  .awd-fallback svg {
+    width: 84px;
+    height: 84px;
+  }
+  .awd-fallback span {
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .awd-head {
+    margin: 28px 0 8px;
+  }
+  .awd-kicker {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--aw);
+  }
+  .awd-kicker b {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--aw);
+    color: #fff;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .awd-title {
+    margin-top: 10px;
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .awd-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  @media (min-width: 900px) {
+    .awd-layout {
+      grid-template-columns: 1fr 300px;
+    }
+  }
+  .awd-text p {
+    margin-bottom: 1rem;
+    font-size: 1.08rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--hero-text-muted);
+  }
+  .awd-link {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--aw);
+    text-decoration: none;
+  }
+  .awd-nophotos {
+    margin-top: 2rem;
+    font-size: 14px !important;
+  }
+  .awd-facts {
+    align-self: start;
+    padding: 22px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    border-radius: 16px;
+  }
+  .awd-facts dt {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .awd-facts dt:first-child {
+    margin-top: 0;
+  }
+  .awd-facts dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .awd-facts ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .awd-chapter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--hero-text);
+    text-decoration: none;
+  }
+  .awd-chapter img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+</style>

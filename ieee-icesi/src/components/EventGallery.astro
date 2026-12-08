@@ -12,9 +12,13 @@
  *   ordenadas por nombre de archivo. No hay que tocar events.ts.
  * ─────────────────────────────────────────────────────────────
  *
+ * También la usan los premios: src/assets/awards/[slug-del-premio]/
+ *
  * Props:
- *   slug  → el slug del evento (para encontrar su carpeta)
- *   title → nombre del evento (para el alt de las fotos)
+ *   slug       → el slug del evento o premio (para encontrar su carpeta)
+ *   title      → nombre (para el alt de las fotos)
+ *   collection → "events" (por defecto), "awards" o "members"
+ *                (para miembros, slug = "persona/reconocimiento")
  *
  * By: Majumashe - WebMaster 2026
  */
@@ -25,19 +29,20 @@ import { Image } from "astro:assets";
 interface Props {
   slug: string;
   title?: string;
+  collection?: "events" | "awards" | "members";
 }
 
-const { slug, title = "Evento" } = Astro.props;
+const { slug, title = "Evento", collection = "events" } = Astro.props;
 
-// Carga TODAS las fotos de TODOS los eventos (glob estático), luego filtramos.
+// Carga TODAS las fotos de eventos y premios (glob estático), luego filtramos.
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/events/**/*.{jpg,jpeg,png,webp}",
+  "../assets/{events,awards,members}/**/*.{jpg,jpeg,png,webp}",
   { eager: true },
 );
 
-// Filtra solo las fotos cuya ruta incluye /[slug]/ y ordénalas por nombre.
+// Filtra solo las fotos cuya ruta incluye /[collection]/[slug]/ y ordénalas por nombre.
 const photos = Object.entries(allImages)
-  .filter(([path]) => path.includes(`/events/${slug}/`))
+  .filter(([path]) => path.includes(`/${collection}/${slug}/`))
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, mod]) => mod.default);
 ---

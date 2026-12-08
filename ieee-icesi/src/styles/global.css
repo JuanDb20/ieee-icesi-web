@@ -22,6 +22,7 @@
 
   /* Tipografía */
   --font-formata: "Formata", system-ui, sans-serif;
+  --font-display: "Libre Caslon Display", "Adobe Caslon Pro", Georgia, serif;
 }
 
 /* ============================================
@@ -87,6 +88,9 @@
   }
 }
 
+/* Formata: Light y Regular para casi todo; Medium para botones, menú y
+   cifras. Lo que pide 600-700 ("negrita") usa Regular a propósito y
+   800-900 usa Medium: la Bold de Formata es demasiado pesada. */
 @font-face {
   font-family: "Formata";
   src: url("/fonts/formata-light.otf") format("opentype");
@@ -113,8 +117,16 @@
 
 @font-face {
   font-family: "Formata";
-  src: url("/fonts/formata-bold.otf") format("opentype");
-  font-weight: 700;
+  src: url("/fonts/formata-regular.otf") format("opentype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Formata";
+  src: url("/fonts/formata-medium.otf") format("opentype");
+  font-weight: 800 900;
   font-style: normal;
   font-display: swap;
 }
@@ -137,4 +149,55 @@
 }
 [data-theme="dark"] .logo-dark {
   display: block;
+}
+
+/* ============================================
+   TÍTULOS EN CASLON (serif aprobada por IEEE)
+   ============================================
+   IEEE usa Formata como fuente de marca y Adobe Caslon Pro como
+   serif. Libre Caslon Display es la versión libre (licencia OFL,
+   ver public/fonts/LibreCaslon-OFL.txt).
+   Los h1 y h2 van en Caslon y el resto del texto sigue en Formata.
+   El !important es a propósito: muchos componentes fijan
+   font-weight: 700 en sus títulos, y Caslon Display solo tiene un
+   peso (400); sin esto el navegador inventaría una negrita fea.
+   Las etiquetas pequeñas en mayúsculas (.gallery-title) se quedan
+   en Formata.
+   ============================================ */
+@font-face {
+  font-family: "Libre Caslon Display";
+  src: url("/fonts/libre-caslon-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Libre Caslon Display";
+  src: url("/fonts/libre-caslon-display-400-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+h1,
+h2:not(.gallery-title),
+.font-display {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.005em !important;
+}
+
+/* ============================================
+   PESOS DE FORMATA — más livianos
+   ============================================
+   Formata Medium es casi tan gruesa como la Bold, y el sitio
+   pedía 600-800 en casi todos los títulos de tarjetas, etiquetas
+   y botones. Por eso arriba 600-700 usan Regular y 800-900 Medium:
+   todo lo que pedía "negrita" baja sin tocar cada componente.
+   Los subtítulos (h3, h4) van en Regular.
+   ============================================ */
+h3,
+h4 {
+  font-weight: 400 !important;
 }

@@ -280,6 +280,15 @@ const eventSchema = {
         )
       }
 
+      <!-- Enlace al registro oficial en vTools (eventos traídos de vTools) -->
+      {
+        event.vtoolsUrl && (
+          <a href={event.vtoolsUrl} class="detail-external-link" target="_blank" rel="noopener">
+            Ver este evento en vTools de IEEE ↗
+          </a>
+        )
+      }
+
       <!-- CTA de inscripción (solo próximos) -->
       {
         !isPast && event.registerUrl && (
