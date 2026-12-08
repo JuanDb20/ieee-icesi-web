@@ -65,6 +65,19 @@ export interface TeamMember {
   photo?: ImageMetadata; // imagen importada de src/assets (opcional → avatar de iniciales)
   linkedin?: string;
 
+  // ── Perfil (página /community/[slug]) ──
+  // Todo es opcional: lo que no esté, no se muestra. Se llena con lo que
+  // cada persona responde en el formulario de perfil (ver docs/formulario-perfiles.md).
+  // Antes de publicar foto y datos de alguien, debe haber dado su autorización.
+  bio?: string; // 2-4 frases en primera persona
+  career?: string; // ej. "Ingeniería de Sistemas"
+  semester?: number; // semestre que cursa
+  instagram?: string; // URL completa
+  github?: string; // URL completa
+  website?: string; // URL completa
+  /** ¿Tiene membresía IEEE activa? Solo muestra la insignia, nunca el número. */
+  ieeeMember?: boolean;
+
   // ── Pertenencias (una persona puede tener varias) ──
   board?: boolean; // ¿junta directiva?
   chapters?: Membership[]; // ["wie"] o [{ slug: "wie", role: "Coordinadora" }]
@@ -74,6 +87,20 @@ export interface TeamMember {
 // ── Utilidades para leer las pertenencias ──
 // Las usa community.astro; se exportan aquí para que la forma del dato
 // y la manera de leerlo vivan en el mismo archivo.
+
+/** "Juan Diego Balanta Molina" → "juan-diego-balanta-molina" (URL del perfil). */
+export function personSlug(p: Pick<TeamMember, "name">): string {
+  return p.name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function findPerson(slug: string): TeamMember | undefined {
+  return team.find((p) => personSlug(p) === slug);
+}
 
 /** Slug de una pertenencia, venga como cadena o como objeto. */
 export function membershipSlug(m: Membership): string {
@@ -118,9 +145,11 @@ export const team: TeamMember[] = [
     role: "Presidente",
     photo: presiPhoto,
     linkedin: "https://www.linkedin.com/in/juan-diego-balanta-molina-707a1925b/",
+    career: "Ingeniería de Sistemas",
+    ieeeMember: true,
     board: true,
     committees: ["proyectos"],
-    chapters: ["cs", "comsoc", "pes", "wie"],
+    chapters: [{ slug: "cs", role: "Presidente" }, "comsoc", "pes", "wie"],
   },
   {
     id: "vicepresidente-2026",
@@ -221,7 +250,7 @@ export const team: TeamMember[] = [
     id: "manuela-marin-millan",
     name: "Manuela Marín Millán",
     role: "Miembro",
-    chapters: ["cis"],
+    chapters: [{ slug: "cis", role: "Presidenta" }],
   },
   {
     id: "jose-david-rodriguez-pinilla",
@@ -233,7 +262,7 @@ export const team: TeamMember[] = [
     id: "samuel-barona",
     name: "Samuel Barona",
     role: "Miembro",
-    chapters: ["cs", "comsoc", "wie"],
+    chapters: ["cs", { slug: "comsoc", role: "Presidente" }, "wie"],
   },
   {
     id: "isabella-londono",
@@ -357,7 +386,7 @@ export const team: TeamMember[] = [
     id: "catalina-aguirre-arroyo",
     name: "Catalina Aguirre Arroyo",
     role: "Miembro",
-    chapters: ["wie"],
+    chapters: [{ slug: "wie", role: "Presidenta" }],
   },
   {
     id: "carol-andrea-mosquera",
@@ -387,6 +416,12 @@ export const team: TeamMember[] = [
     id: "diana-isabella-ramirez-caracas",
     name: "Diana Isabella Ramírez Caracas",
     role: "Miembro",
-    chapters: ["wie"],
+    chapters: [{ slug: "wie", role: "Vicepresidenta" }],
+  },
+  {
+    id: "natalia-delgado",
+    name: "Natalia Delgado",
+    role: "Miembro",
+    chapters: [{ slug: "wie", role: "Tesorera" }],
   },
 ];

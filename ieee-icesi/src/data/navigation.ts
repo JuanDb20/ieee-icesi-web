@@ -12,6 +12,7 @@ export interface NavLink {
 
 export const navLinks: NavLink[] = [
   { label: "Inicio", href: "/" },
+  { label: "La rama", href: "/estructura" },
   { label: "Comunidad", href: "/community" },
   { label: "Eventos", href: "/events" },
   { label: "Capítulos & Grupos", href: "/chapters" },

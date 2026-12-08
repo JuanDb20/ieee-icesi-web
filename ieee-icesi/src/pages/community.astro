@@ -12,7 +12,7 @@ import Layout from "../layouts/Layout.astro";
 
 import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
-import { team, committees, belongsTo, roleIn, membershipSlug } from "../data/team";
+import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
@@ -223,7 +223,9 @@ function avatarGradient(id: string) {
                       </a>
                     )}
                   </div>
-                  <h3 class="cm-name">{person.name}</h3>
+                  <h3 class="cm-name">
+                    <a href={`/community/${personSlug(person)}`} class="cm-profile">{person.name}</a>
+                  </h3>
                   <p class="cm-role">{person.displayRole}</p>
                 </article>
               ))}
@@ -238,6 +240,24 @@ function avatarGradient(id: string) {
 </Layout>
 
 <style>
+  /* Toda la tarjeta lleva al perfil; el botón de LinkedIn queda por encima */
+  .cm-card {
+    position: relative;
+  }
+  .cm-profile {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cm-profile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .cm-linkedin {
+    z-index: 2;
+  }
+
   .cm-controls,
   .cm-sections {
     background-color: var(--hero-bg);

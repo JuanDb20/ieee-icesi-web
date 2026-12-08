@@ -17,7 +17,8 @@
  * Props:
  *   slug       → el slug del evento o premio (para encontrar su carpeta)
  *   title      → nombre (para el alt de las fotos)
- *   collection → "events" (por defecto) o "awards"
+ *   collection → "events" (por defecto), "awards" o "members"
+ *                (para miembros, slug = "persona/reconocimiento")
  *
  * By: Majumashe - WebMaster 2026
  */
@@ -28,14 +29,14 @@ import { Image } from "astro:assets";
 interface Props {
   slug: string;
   title?: string;
-  collection?: "events" | "awards";
+  collection?: "events" | "awards" | "members";
 }
 
 const { slug, title = "Evento", collection = "events" } = Astro.props;
 
 // Carga TODAS las fotos de eventos y premios (glob estático), luego filtramos.
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/{events,awards}/**/*.{jpg,jpeg,png,webp}",
+  "../assets/{events,awards,members}/**/*.{jpg,jpeg,png,webp}",
   { eager: true },
 );
 

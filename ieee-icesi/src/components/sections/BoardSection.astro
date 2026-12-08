@@ -1,0 +1,96 @@
+---
+/**
+ * BOARD SECTION — "Junta directiva" de una unidad (rama, Grupo General,
+ * capítulo o grupo de afinidad), con fotos y su consejero/asesor.
+ */
+import PersonTile from "../PersonTile.astro";
+import type { BoardSeat, Advisor } from "../../data/structure";
+
+interface Props {
+  title?: string;
+  kicker?: string;
+  intro?: string;
+  seats: BoardSeat[];
+  advisors?: Advisor[];
+}
+const { title = "Junta directiva", kicker = "Quién lo lidera", intro, seats, advisors = [] } = Astro.props;
+---
+
+<section class="bs">
+  <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+    <div class="mb-3 border-l-[3px] pl-3" style="border-color:var(--brand-accent)">
+      <span class="text-xs font-medium tracking-[1.5px] uppercase" style="color:var(--brand-accent)">
+        {kicker}
+      </span>
+    </div>
+    <h2 class="bs-title">{title}</h2>
+    {intro && <p class="bs-intro">{intro}</p>}
+
+    {
+      seats.length > 0 ? (
+        <div class="bs-grid">
+          {seats.map((s) => (
+            <PersonTile name={s.person.name} role={s.role} photo={s.person.photo} href={s.href} />
+          ))}
+        </div>
+      ) : (
+        <p class="bs-empty">La junta de este grupo se está conformando.</p>
+      )
+    }
+
+    {
+      advisors.length > 0 && (
+        <div class="bs-advisors">
+          <span class="bs-adv-label">{advisors.length > 1 ? "Acompañan" : "Acompaña"}</span>
+          <div class="bs-grid bs-grid-sm">
+            {advisors.map((a) => (
+              <PersonTile name={a.name} role={a.role} photo={a.photo} size="sm" />
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .bs {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .bs-title {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+  .bs-intro {
+    max-width: 40rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .bs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 20px;
+    margin-top: 32px;
+  }
+  .bs-grid-sm {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    margin-top: 16px;
+  }
+  .bs-advisors {
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .bs-adv-label {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .bs-empty {
+    margin-top: 20px;
+    color: var(--hero-text-muted);
+  }
+</style>

@@ -1,0 +1,442 @@
+---
+/**
+ * /community/[persona] — Perfil de un miembro, estilo LinkedIn:
+ * foto, cargos, carrera, grupos, redes y reconocimientos con fotos.
+ * Datos: team.ts (perfil) y achievements.ts (reconocimientos).
+ */
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import EventGallery from "../../components/EventGallery.astro";
+import { team, personSlug, membershipSlug, roleIn, type TeamMember } from "../../data/team";
+import { committees } from "../../data/team";
+import { chapters } from "../../data/chapters";
+import { achievements, achievementPhotos } from "../../data/achievements";
+import { formatAwardDate } from "../../data/awards";
+import { initials, avatarColors } from "../../data/structure";
+import { directivesOf } from "../../data/history";
+
+export function getStaticPaths() {
+  return team.map((person) => ({ params: { slug: personSlug(person) }, props: { person } }));
+}
+
+const { person } = Astro.props as { person: TeamMember };
+const slug = personSlug(person);
+const [ca, cb] = avatarColors(person.name);
+
+// Cargos: el de la rama (si está en la junta) + los que tenga dentro de cada grupo
+const positions: { role: string; where: string; href?: string }[] = [];
+if (person.board) positions.push({ role: person.role, where: "Rama Estudiantil IEEE Icesi", href: "/grupo-general" });
+for (const m of person.chapters ?? []) {
+  const ch = chapters.find((c) => c.slug === membershipSlug(m));
+  const role = roleIn(person.chapters, membershipSlug(m));
+  if (ch && role !== "Miembro") positions.push({ role, where: ch.fullName, href: `/chapters/${ch.slug}` });
+}
+for (const m of person.committees ?? []) {
+  const co = committees.find((c) => c.slug === membershipSlug(m));
+  const role = roleIn(person.committees, membershipSlug(m));
+  if (co && role !== "Miembro") positions.push({ role, where: co.name });
+}
+
+const groups = (person.chapters ?? [])
+  .map((m) => chapters.find((c) => c.slug === membershipSlug(m)))
+  .filter((c): c is (typeof chapters)[number] => Boolean(c));
+const committeeNames = (person.committees ?? [])
+  .map((m) => committees.find((c) => c.slug === membershipSlug(m))?.name)
+  .filter(Boolean);
+
+const items = (achievements[slug] ?? []).map((a) => ({ ...a, photos: achievementPhotos(slug, a.slug) }));
+const history = directivesOf(person.name);
+
+const headline =
+  positions[0] ? `${positions[0].role} · ${positions[0].where}` : person.career ?? "Voluntario de IEEE Icesi";
+const socials = [
+  person.linkedin && { label: "LinkedIn", href: person.linkedin },
+  person.instagram && { label: "Instagram", href: person.instagram },
+  person.github && { label: "GitHub", href: person.github },
+  person.website && { label: "Sitio web", href: person.website },
+].filter(Boolean) as { label: string; href: string }[];
+---
+
+<Layout title={person.name} description={`${person.name}: ${headline}. Rama Estudiantil IEEE Universidad Icesi.`}>
+  <section class="pf">
+    <div class="mx-auto max-w-screen-lg px-6 py-12 lg:px-12">
+      <a href="/community" class="pf-back">← Comunidad</a>
+
+      <!-- ===== Encabezado ===== -->
+      <header class="pf-head">
+        <div class="pf-photo">
+          {
+            person.photo ? (
+              <Image src={person.photo} alt={person.name} width={400} height={400} />
+            ) : (
+              <span class="pf-avatar" style={`--a:${ca};--b:${cb}`}>{initials(person.name)}</span>
+            )
+          }
+        </div>
+        <div class="pf-id">
+          <h1 class="pf-name">{person.name}</h1>
+          <p class="pf-headline">{headline}</p>
+          <p class="pf-meta">
+            {person.career && <span>{person.career}</span>}
+            {person.semester && <span>{person.semester}.º semestre</span>}
+            <span>Universidad Icesi · Cali</span>
+          </p>
+          <div class="pf-tags">
+            {person.ieeeMember && <span class="pf-badge">Miembro IEEE</span>}
+            {history.length > 0 && <a href="/salon-de-recuerdos" class="pf-badge pf-badge--gold">Salón de Recuerdos</a>}
+          </div>
+          {
+            socials.length > 0 && (
+              <div class="pf-socials">
+                {socials.map((s) => (
+                  <a href={s.href} target="_blank" rel="noopener">
+                    {s.label} ↗
+                  </a>
+                ))}
+              </div>
+            )
+          }
+        </div>
+      </header>
+
+      <div class="pf-body">
+        <div class="pf-main">
+          <!-- Sobre mí -->
+          <section class="pf-block">
+            <h2>Sobre mí</h2>
+            {
+              person.bio ? (
+                <p class="pf-bio">{person.bio}</p>
+              ) : (
+                <p class="pf-muted">Este perfil se está completando.</p>
+              )
+            }
+          </section>
+
+          <!-- Reconocimientos -->
+          {
+            items.length > 0 && (
+              <section class="pf-block">
+                <h2>Reconocimientos</h2>
+                <div class="pf-achs">
+                  {items.map((a) => (
+                    <article class="pf-ach" id={a.slug}>
+                      {a.photos[0] && (
+                        <div class="pf-ach-cover">
+                          <Image src={a.photos[0]} alt={a.title} width={720} loading="lazy" />
+                        </div>
+                      )}
+                      <div class="pf-ach-body">
+                        <span class="pf-ach-meta">
+                          {a.place && <b>{a.place}</b>}
+                          {formatAwardDate(a.date)}
+                        </span>
+                        <h3 class="pf-ach-title">{a.title}</h3>
+                        <p class="pf-ach-issuer">{a.issuer}</p>
+                        <p class="pf-ach-text">{a.description}</p>
+                        {a.award && (
+                          <a href={`/awards/${a.award}`} class="pf-link">
+                            Ver el premio →
+                          </a>
+                        )}
+                        {a.photos.length > 1 && (
+                          <EventGallery slug={`${slug}/${a.slug}`} title={a.title} collection="members" />
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </div>
+
+        <aside class="pf-side">
+          {
+            positions.length > 0 && (
+              <div class="pf-card">
+                <h2>Cargos</h2>
+                <ul class="pf-list">
+                  {positions.map((p) => (
+                    <li>
+                      <strong>{p.role}</strong>
+                      {p.href ? <a href={p.href}>{p.where}</a> : <span>{p.where}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+
+          {
+            (groups.length > 0 || committeeNames.length > 0) && (
+              <div class="pf-card">
+                <h2>Grupos</h2>
+                <div class="pf-groups">
+                  {groups.map((c) => (
+                    <a href={`/chapters/${c.slug}`} class="pf-group" style={`--u:${c.accent}`}>
+                      <img src={c.logo.src} alt="" />
+                      {c.name}
+                    </a>
+                  ))}
+                  {committeeNames.map((n) => (
+                    <span class="pf-group">{n}</span>
+                  ))}
+                </div>
+              </div>
+            )
+          }
+
+          {
+            history.length > 0 && (
+              <div class="pf-card">
+                <h2>Directivo de la rama</h2>
+                <ul class="pf-list">
+                  {history.map((h) => (
+                    <li>
+                      <strong>{h.role}</strong>
+                      <span>{h.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </aside>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pf {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .pf-back {
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .pf-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .pf-photo {
+    overflow: hidden;
+    width: 168px;
+    height: 168px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .pf-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pf-avatar {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    color: #fff;
+    font-size: 48px;
+    font-weight: 500;
+  }
+  .pf-id {
+    flex: 1;
+    min-width: 260px;
+  }
+  .pf-name {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+  }
+  .pf-headline {
+    margin-top: 8px;
+    font-size: 1.1rem;
+  }
+  .pf-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--hero-text-muted);
+  }
+  .pf-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pf-badge {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+    color: var(--brand-accent);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .pf-badge--gold {
+    background: color-mix(in srgb, #b8860b 14%, transparent);
+    color: #9a6d00;
+  }
+  :global([data-theme="dark"]) .pf-badge--gold {
+    color: #e2b84a;
+  }
+  .pf-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .pf-socials a,
+  .pf-link {
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .pf-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  @media (min-width: 900px) {
+    .pf-body {
+      grid-template-columns: 1fr 300px;
+    }
+  }
+  .pf-block + .pf-block {
+    margin-top: 40px;
+  }
+  .pf-block h2 {
+    margin-bottom: 14px;
+    font-size: 1.9rem;
+  }
+  .pf-bio {
+    font-size: 1.08rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .pf-muted {
+    color: var(--hero-text-muted);
+  }
+  .pf-achs {
+    display: grid;
+    gap: 20px;
+  }
+  .pf-ach {
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    border-radius: 16px;
+  }
+  .pf-ach-cover {
+    aspect-ratio: 16 / 7;
+    overflow: hidden;
+  }
+  .pf-ach-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pf-ach-body {
+    padding: 18px 20px 20px;
+  }
+  .pf-ach-meta {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .pf-ach-meta b {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--brand-accent);
+    color: #fff;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .pf-ach-title {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: 24px;
+    line-height: 1.15;
+  }
+  .pf-ach-issuer {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .pf-ach-text {
+    margin: 10px 0;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .pf-card {
+    padding: 20px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    border-radius: 16px;
+  }
+  .pf-card + .pf-card {
+    margin-top: 16px;
+  }
+  .pf-card h2 {
+    margin-bottom: 12px;
+    font-size: 1.4rem;
+  }
+  .pf-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pf-list li {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .pf-list strong {
+    font-weight: 500;
+  }
+  .pf-list a,
+  .pf-list span {
+    color: var(--hero-text-muted);
+    text-decoration: none;
+  }
+  .pf-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pf-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--u, var(--hero-text)) 30%, transparent);
+    border-radius: 999px;
+    color: var(--hero-text);
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .pf-group img {
+    width: 22px;
+    height: 16px;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+/**
+ * /salon-de-recuerdos — Directivos y consejeros de la rama, periodo por periodo.
+ * Datos en src/data/history.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import PersonTile from "../components/PersonTile.astro";
+import { terms } from "../data/history";
+import { team, personSlug } from "../data/team";
+
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const lookup = (name: string) => team.find((p) => norm(p.name) === norm(name));
+const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
+---
+
+<Layout
+  title="Salón de Recuerdos de Directivos"
+  description="Todas las juntas directivas y consejeros que han liderado la Rama Estudiantil IEEE Universidad Icesi."
+>
+  <section class="sr">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <div class="mb-4 border-l-[3px] border-ieee-blue pl-3">
+        <span class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase">La rama</span>
+      </div>
+      <h1 class="sr-title">Salón de Recuerdos de Directivos</h1>
+      <p class="sr-lead">
+        Las personas que han estado al frente de la rama: presidentes, vicepresidentes, secretarios,
+        tesoreros, webmasters y los consejeros que los acompañaron. Cada junta deja la rama un poco
+        más grande de lo que la encontró.
+      </p>
+
+      {
+        sorted.map((t) => (
+          <article class="sr-term">
+            <div class="sr-period">
+              <span>Junta</span>
+              <strong>{t.period}</strong>
+            </div>
+            <div>
+              <div class="sr-grid">
+                {t.officers.map((s) => {
+                  const p = lookup(s.name);
+                  return (
+                    <PersonTile
+                      name={s.name}
+                      role={s.role}
+                      photo={s.photo ?? p?.photo}
+                      href={p ? `/community/${personSlug(p)}` : undefined}
+                    />
+                  );
+                })}
+              </div>
+              {t.counselors.length > 0 && (
+                <div class="sr-counselors">
+                  <span class="sr-label">Consejería</span>
+                  <div class="sr-grid">
+                    {t.counselors.map((s) => (
+                      <PersonTile name={s.name} role={s.note ? `${s.role} · ${s.note}` : s.role} photo={s.photo} size="sm" />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+
+      <p class="sr-note">
+        ¿Fuiste directivo o consejero de la rama en años anteriores? Escríbenos desde
+        <a href="/contact">Contacto</a> para agregarte al salón.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sr {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .sr-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+  }
+  .sr-lead {
+    max-width: 42rem;
+    font-size: 1.12rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .sr-term {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  @media (min-width: 900px) {
+    .sr-term {
+      grid-template-columns: 180px 1fr;
+    }
+  }
+  .sr-period span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .sr-period strong {
+    font-family: var(--font-display);
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .sr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 28px 18px;
+  }
+  .sr-counselors {
+    margin-top: 28px;
+  }
+  .sr-label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .sr-note {
+    margin-top: 48px;
+    font-size: 15px;
+    color: var(--hero-text-muted);
+  }
+  .sr-note a {
+    color: var(--brand-accent);
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+/**
+ * /grupo-general — El grupo más grande de la rama y la puerta de entrada.
+ * Textos en src/data/structure.ts (GENERAL_GROUP); junta = cargos de la rama.
+ */
+import Layout from "../layouts/Layout.astro";
+import Button from "../components/ui/Button.astro";
+import BoardSection from "../components/sections/BoardSection.astro";
+import { GENERAL_GROUP, generalBoard, advisorsOf } from "../data/structure";
+import { committees, team, belongsTo } from "../data/team";
+import { BRANCH } from "../data/branch";
+
+const board = generalBoard();
+const activeCommittees = committees
+  .map((c) => ({ ...c, people: team.filter((p) => belongsTo(p.committees, c.slug)).length }))
+  .filter((c) => c.people > 0);
+---
+
+<Layout title={GENERAL_GROUP.name} description={GENERAL_GROUP.description}>
+  <section class="gg-hero">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <a href="/estructura" class="gg-back">← Cómo está organizada la rama</a>
+      <div class="mt-6 mb-4 border-l-[3px] border-ieee-blue pl-3">
+        <span class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase">Grupo General</span>
+      </div>
+      <h1 class="gg-title">{GENERAL_GROUP.tagline}</h1>
+      <p class="gg-lead">{GENERAL_GROUP.description}</p>
+      <ul class="gg-points">
+        <li>
+          <strong>Entras aquí.</strong> Casi todos los {BRANCH.volunteers} voluntarios de la rama empezaron
+          en el Grupo General.
+        </li>
+        <li>
+          <strong>Trabajas con todos.</strong> Como no se especializa, apoya a los capítulos técnicos y a
+          los grupos de afinidad en lo que necesiten.
+        </li>
+        <li>
+          <strong>Haces los eventos grandes.</strong> Los que necesitan más gente salen de aquí.
+        </li>
+      </ul>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href="/join-us" variant="primary">Quiero entrar</Button>
+        <Button href="/chapters" variant="outline">Ver capítulos y grupos</Button>
+      </div>
+    </div>
+  </section>
+
+  <BoardSection
+    seats={board}
+    advisors={advisorsOf("rama")}
+    intro="La junta del Grupo General es la misma de la rama: presidente, vicepresidente, secretario, tesorero y webmaster."
+  />
+
+  {
+    activeCommittees.length > 0 && (
+      <section class="gg-committees">
+        <div class="mx-auto max-w-screen-xl px-6 pb-16 lg:px-12">
+          <h2 class="gg-h2">Comités</h2>
+          <ul class="gg-chips">
+            {activeCommittees.map((c) => (
+              <li>
+                {c.name} <span>{c.people}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Layout>
+
+<style>
+  .gg-hero,
+  .gg-committees {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .gg-back {
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .gg-title {
+    margin: 0 0 16px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+  }
+  .gg-lead {
+    max-width: 42rem;
+    font-size: 1.12rem;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .gg-points {
+    display: grid;
+    gap: 10px;
+    max-width: 42rem;
+    margin-top: 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .gg-points li {
+    padding-left: 16px;
+    border-left: 2px solid var(--brand-accent);
+    line-height: 1.55;
+    color: var(--hero-text-muted);
+  }
+  .gg-points strong {
+    font-weight: 500;
+    color: var(--hero-text);
+  }
+  .gg-h2 {
+    font-size: 2rem;
+  }
+  .gg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+  .gg-chips li {
+    padding: 8px 14px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .gg-chips span {
+    margin-left: 6px;
+    color: var(--hero-text-muted);
+  }
+</style>
