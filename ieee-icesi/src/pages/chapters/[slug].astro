@@ -22,7 +22,7 @@ import Button from "../../components/ui/Button.astro";
 import { chapters } from "../../data/chapters";
 import { events } from "../../data/events";
 import BoardSection from "../../components/sections/BoardSection.astro";
-import { unitBoard, advisorsOf } from "../../data/structure";
+import { unitMembers, advisorsOf } from "../../data/structure";
 
 // getStaticPaths: una página por capítulo.
 export function getStaticPaths() {
@@ -75,7 +75,7 @@ function eventDate(date: string) {
 // anteponemos el nombre y le sumamos el arranque de la descripción real.
 const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${chapter.description}`);
 
-const board = unitBoard(chapter.slug);
+const members = unitMembers(chapter.slug);
 const chapterAdvisors = advisorsOf(chapter.slug);
 ---
 
@@ -130,17 +130,14 @@ const chapterAdvisors = advisorsOf(chapter.slug);
 
   <!-- ===== Junta directiva ===== -->
   <BoardSection
-    seats={board}
+    title="Quiénes somos"
+    kicker={`${members.length} ${members.length === 1 ? "integrante" : "integrantes"}`}
+    seats={members}
     advisors={chapterAdvisors}
     intro={chapter.status === "en-apertura"
-      ? `${chapter.name} está en proceso de apertura: su junta se está conformando.`
-      : `Las personas que lideran ${chapter.name} este año. Toca una foto para ver su perfil.`}
+      ? `${chapter.name} está en proceso de apertura: su equipo se está conformando.`
+      : `Las personas que hacen parte de ${chapter.name}, empezando por quienes tienen un cargo. Toca una foto para ver su perfil.`}
   />
-  <div class="mx-auto -mt-6 mb-10 max-w-screen-xl px-6 lg:px-12">
-    <a href={`/community?grupo=chapter:${chapter.slug}`} class="text-sm font-medium underline underline-offset-4" style={`color:${chapter.accent}`}>
-      Ver todos los miembros de {chapter.name} →
-    </a>
-  </div>
 
   <!-- ===== Áreas de enfoque ===== -->
   <section class="cp-section">

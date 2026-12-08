@@ -90,6 +90,15 @@ export function unitBoard(unit: string): BoardSeat[] {
     .sort(bySeat);
 }
 
+/** Todos los integrantes de un capítulo: primero quienes tienen cargo (en orden), luego el resto. */
+export function unitMembers(unit: string): BoardSeat[] {
+  const rk = (r: string) => (r === "Miembro" ? 99 : rank(r));
+  return team
+    .filter((p) => belongsTo(p.chapters, unit))
+    .map((p) => seat(p, roleIn(p.chapters, unit), unit))
+    .sort((a, b) => rk(a.role) - rk(b.role) || a.person.name.localeCompare(b.person.name, "es"));
+}
+
 /** Junta Directiva de la Rama = junta del Grupo General + presidentes de cada unidad. */
 export function branchBoard(): BoardSeat[] {
   const presidents = chapters

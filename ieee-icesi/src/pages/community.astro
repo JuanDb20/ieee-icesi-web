@@ -97,11 +97,8 @@ const splitBoard = <T extends { displayRole: string }>(section: { group: string;
   if (section.group) return [{ label: "", people: section.people }];
   const board = section.people.filter((p) => p.displayRole !== "Miembro");
   const rest = section.people.filter((p) => p.displayRole === "Miembro");
-  if (!board.length || !rest.length) return [{ label: "", people: section.people }];
-  return [
-    { label: "Junta directiva", people: board },
-    { label: "Miembros", people: rest },
-  ];
+  // Un solo bloque: quienes tienen cargo ya van primero (officersFirst).
+  return [{ label: "", people: [...board, ...rest] }];
 };
 
 // Todas las secciones en orden: juntas → capítulos → comités → resto
