@@ -1,0 +1,189 @@
+---
+/**
+ * RANKING — inspirado en el bloque "Ranking nacionales y mundiales" de icesi.edu.co:
+ * foto a sangre con velo oscuro, tres cajas "No. X" (una resaltada) y una
+ * lista de reconocimientos a la derecha. Datos en src/data/awards.ts.
+ */
+import { Image } from "astro:assets";
+import bg from "../../assets/gallery/foto5.jpg";
+import { awards } from "../../data/awards";
+
+const ranks = [
+  { n: "1", where: "en Suroccidente", href: "/awards/rnr-2026-rama-suroccidente" },
+  { n: "2", where: "en Colombia", href: "/awards/rnr-2026-rama-ejemplar", hl: true },
+  { n: "1", where: "en Icesi · Lidera", href: "/awards/lidera-2026-conecta-comunidad" },
+];
+const pick = ["testlab-2026-mejor-evento", "voluntario-del-ano-2026", "rnr-2026-mejor-pagina-web"];
+const list = pick.map((s) => awards.find((a) => a.slug === s)).filter(Boolean) as typeof awards;
+---
+
+<section class="rk">
+  <Image src={bg} alt="" class="rk-bg" widths={[800, 1400, 2000]} sizes="100vw" />
+  <div class="rk-veil"></div>
+  <div class="rk-in mx-auto max-w-screen-xl px-6 lg:px-12">
+    <div class="rk-left">
+      <h2 class="rk-title">Reconocimientos nacionales</h2>
+      <p class="rk-lead">
+        El trabajo de la rama lo reconocen IEEE Colombia y la Universidad Icesi. Así nos fue en 2026.
+      </p>
+      <div class="rk-boxes">
+        {
+          ranks.map((r) => (
+            <a href={r.href} class:list={["rk-box", { "rk-box--hl": r.hl }]}>
+              <span class="rk-no">No. {r.n}</span>
+              <span class="rk-where">{r.where}</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <ul class="rk-list">
+      {
+        list.map((a) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M8 12.5l2.6 2.6L16 9.6" />
+            </svg>
+            <a href={`/awards/${a.slug}`}>
+              <strong>{a.place}</strong> · {a.title}, {a.awardedBy.includes("Icesi") ? "Universidad Icesi" : "IEEE Colombia"}.
+            </a>
+          </li>
+        ))
+      }
+      <li class="rk-more"><a href="/awards">Ver todos los reconocimientos →</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rk {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+  .rk :global(.rk-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .rk-veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 22, 28, 0.72);
+  }
+  .rk-in {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 56px;
+    align-items: end;
+    padding-top: 110px;
+    padding-bottom: 110px;
+  }
+  .rk-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+    line-height: 1.1;
+    color: #fff;
+  }
+  .rk-lead {
+    max-width: 34rem;
+    margin: 14px 0 40px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .rk-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .rk-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 170px;
+    padding: 22px 24px 18px;
+    background: #17181c;
+    color: #ffc72c;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .rk-box:hover {
+    transform: translateY(-3px);
+  }
+  .rk-box--hl {
+    background: #ffc72c;
+    color: #17181c;
+  }
+  .rk-no {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .rk-where {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #fff;
+  }
+  .rk-box--hl .rk-where {
+    color: #17181c;
+  }
+  .rk-list {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rk-list li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .rk-list svg {
+    flex: none;
+    margin-top: 1px;
+  }
+  .rk-list a {
+    color: #fff;
+    text-decoration: none;
+  }
+  .rk-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .rk-list strong {
+    font-weight: 500;
+    color: #ffc72c;
+  }
+  .rk-more {
+    padding-left: 30px;
+  }
+  .rk-more a {
+    font-weight: 500;
+    color: #ffc72c !important;
+  }
+  @media (max-width: 1000px) {
+    .rk-in {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+    .rk-box {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+    .rk-no {
+      font-size: 40px;
+    }
+  }
+</style>
