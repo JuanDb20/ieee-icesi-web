@@ -1,0 +1,43 @@
+---
+/**
+ * TOWER BUILD — las letras IEEE construyen la torre del reloj de Icesi.
+ * Toda la animación vive en src/scripts/tower.js (canvas, sin imágenes).
+ * Clic sobre la torre para repetirla.
+ *
+ * Props:
+ *   class  → clases del contenedor (ancho, márgenes)
+ *   accent → color de las letras IEEE (por defecto, el --brand-accent del tema)
+ */
+interface Props {
+  class?: string;
+  accent?: string;
+}
+const { class: className = "", accent } = Astro.props;
+---
+
+<div class:list={["tower-build", className]}>
+  <canvas
+    data-tower
+    data-accent={accent}
+    role="img"
+    aria-label="Las letras IEEE se convierten en ladrillos que construyen la torre del reloj de la Universidad Icesi"
+    title="Clic para construirla otra vez"></canvas>
+</div>
+
+<style>
+  .tower-build {
+    position: relative;
+    aspect-ratio: 440 / 620;
+  }
+  .tower-build canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  import { initTower } from "../scripts/tower.js";
+  document.querySelectorAll<HTMLCanvasElement>("[data-tower]").forEach(initTower);
+</script>
