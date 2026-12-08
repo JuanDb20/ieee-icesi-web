@@ -16,10 +16,9 @@
 //     accent      = versión para modo claro (debe contrastar con blanco)
 //     accentDark  = versión para modo oscuro (más luminosa)
 //     accent2     = segundo color, solo para degradados
-//   Los colores salen de la identidad oficial de cada sociedad y de los logos
-//   de Icesi del capítulo (OneDrive → Logos IEEE ICESI): WIE PMS 526, CS naranja
-//   del logo + azul IEEE, ComSoc azul del logo + PMS 3135, CIS azul del logo,
-//   PES verdes del logo, AESS azul del logo + gris IEEE (Cool Gray 9).
+//   `accent` = color EXACTO medido en los píxeles del logo oficial de Icesi de
+//   cada capítulo (OneDrive → Logos IEEE ICESI). accentDark es una versión más
+//   clara para modo oscuro. Si cambian los logos, vuelve a medirlos.
 //
 //   art → qué ilustración SVG usa (ver src/components/chapters/ChapterArt.astro).
 //     Valores: "tower" | "signal" | "network" | "code" | "neural" | "orbit"
@@ -42,12 +41,12 @@
 import type { ImageMetadata } from "astro";
 import { BRANCH } from "./branch";
 
-import aes from "../assets/brand/logos/aes.svg";
-import ci from "../assets/brand/logos/ci.svg";
-import comsoc from "../assets/brand/logos/comsoc.svg";
-import cs from "../assets/brand/logos/cs.svg";
-import pes from "../assets/brand/logos/pes.svg";
-import wie from "../assets/brand/logos/wie.svg";
+import aes from "../assets/brand/icesi/aes-mark-color.png";
+import ci from "../assets/brand/icesi/cis-mark-color.png";
+import comsoc from "../assets/brand/icesi/comsoc-mark-color.png";
+import cs from "../assets/brand/icesi/cs-mark-color.png";
+import pes from "../assets/brand/icesi/pes-mark-color.png";
+import wie from "../assets/brand/icesi/wie-mark-color.png";
 
 /** Ilustraciones disponibles en ChapterArt.astro */
 export type ChapterArt = "tower" | "signal" | "network" | "code" | "neural" | "orbit";
@@ -104,9 +103,9 @@ export const chapters: Chapter[] = [
     name: "PES",
     fullName: "Power & Energy Society",
     logo: pes,
-    accent: "#205830",
+    accent: "#4a7c3c",
     accentDark: "#8dbb5a",
-    accent2: "#709840",
+    accent2: "#9cc23e",
     art: "tower",
     tagline: "La energía que mueve una ciudad, diseñada desde un salón de clase.",
     description:
@@ -159,7 +158,7 @@ export const chapters: Chapter[] = [
     name: "ComSoc",
     fullName: "Communications Society",
     logo: comsoc,
-    accent: "#004c70",
+    accent: "#005176",
     accentDark: "#4fb3d9",
     accent2: "#008eaa",
     art: "signal",
@@ -215,9 +214,9 @@ export const chapters: Chapter[] = [
     name: "WIE",
     fullName: "Women in Engineering",
     logo: wie,
-    accent: "#68217a",
-    accentDark: "#b57cc9",
-    accent2: "#981e97",
+    accent: "#7f4299",
+    accentDark: "#b98ad0",
+    accent2: "#b07cc6",
     art: "network",
     tagline: "Ingeniería con más voces. Y con las voces que faltan.",
     description:
@@ -264,8 +263,8 @@ export const chapters: Chapter[] = [
     name: "CS",
     fullName: "Computer Society",
     logo: cs,
-    accent: "#f8981d",
-    accentDark: "#f8a63a",
+    accent: "#fb9b10",
+    accentDark: "#fbab3c",
     accent2: "#00629b",
     art: "code",
     tagline: "Del `hola mundo` al sistema que aguanta mil usuarios.",
@@ -319,7 +318,7 @@ export const chapters: Chapter[] = [
     name: "CIS",
     fullName: "Computational Intelligence Society",
     logo: ci,
-    accent: "#0070b0",
+    accent: "#0576b5",
     accentDark: "#5ab0e6",
     accent2: "#00a3e0",
     art: "neural",
@@ -374,7 +373,7 @@ export const chapters: Chapter[] = [
     name: "AESS",
     fullName: "Aerospace & Electronic Systems Society",
     logo: aes,
-    accent: "#106090",
+    accent: "#126393",
     accentDark: "#6ba9d6",
     accent2: "#75787b",
     art: "orbit",
