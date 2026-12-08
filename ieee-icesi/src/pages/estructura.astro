@@ -10,6 +10,7 @@ import Layout from "../layouts/Layout.astro";
 import PersonTile from "../components/PersonTile.astro";
 import { chapters } from "../data/chapters";
 import { BRANCH } from "../data/branch";
+import { committees } from "../data/team";
 import { branchBoard, extendedCommittee, advisors, generalBoard } from "../data/structure";
 
 const technical = chapters.filter((c) => c.kind === "capitulo");
@@ -30,8 +31,8 @@ const general = generalBoard();
       </div>
       <h1 class="es-title">Cómo está organizada la rama</h1>
       <p class="es-lead">
-        IEEE Icesi somos todos. De ahí se desprende el Grupo General, el más grande, y a sus lados
-        están los capítulos técnicos y los grupos de afinidad. Toca cualquier grupo para ver quién lo
+        IEEE Icesi somos todos. En el centro está el Grupo General, la puerta de entrada, y a sus lados
+        los capítulos técnicos y los grupos de afinidad. Toca cualquier grupo para ver quién lo
         lidera.
       </p>
 
@@ -65,10 +66,12 @@ const general = generalBoard();
           </div>
 
           <a href="/grupo-general" class="org-general">
-            <span class="org-general-kicker">El más grande · la puerta de entrada</span>
             <strong>Grupo General</strong>
             <span class="org-general-text">
-              No se especializa: trabaja con todos los grupos y hace los eventos más grandes.
+              La puerta de entrada de los voluntarios. Trabaja con todos los capítulos y grupos.
+            </span>
+            <span class="org-committees">
+              {committees.map((c) => <span>{c.name.replace(/^Comité de /, "")}</span>)}
             </span>
             <span class="org-faces">
               {
@@ -79,7 +82,7 @@ const general = generalBoard();
                 ))
               }
             </span>
-            <span class="org-general-cta">Ver su junta →</span>
+            <span class="org-general-cta">Ver su junta</span>
           </a>
 
           <div class="org-col">
@@ -186,7 +189,9 @@ const general = generalBoard();
 
   /* ── Organigrama ── */
   .org {
-    --line: color-mix(in srgb, var(--hero-text) 18%, transparent);
+    --line: color-mix(in srgb, var(--hero-text) 22%, transparent);
+    --card-bg: color-mix(in srgb, var(--hero-text) 2%, var(--hero-bg));
+    --card-line: color-mix(in srgb, var(--hero-text) 13%, transparent);
     margin-top: 48px;
   }
   .org-root {
@@ -196,10 +201,10 @@ const general = generalBoard();
     flex-direction: column;
     align-items: center;
     margin: 0 auto;
-    padding: 14px 28px;
-    border-radius: 14px;
-    background: var(--hero-text);
-    color: var(--hero-bg);
+    padding: 14px 30px;
+    border-radius: 12px;
+    background: var(--color-ieee-blue);
+    color: #fff;
   }
   .org-root-name {
     font-family: var(--font-display);
@@ -223,7 +228,7 @@ const general = generalBoard();
     top: -56px;
     left: 50%;
     height: 28px;
-    border-left: 2px solid var(--line);
+    border-left: 1px solid var(--line);
   }
   .org-branches::after {
     content: "";
@@ -231,7 +236,7 @@ const general = generalBoard();
     top: -28px;
     left: 14.65%;
     right: 14.65%;
-    border-top: 2px solid var(--line);
+    border-top: 1px solid var(--line);
   }
   .org-col,
   .org-general {
@@ -244,7 +249,7 @@ const general = generalBoard();
     top: -28px;
     left: 50%;
     height: 28px;
-    border-left: 2px solid var(--line);
+    border-left: 1px solid var(--line);
   }
   .org-col-label {
     display: block;
@@ -264,21 +269,21 @@ const general = generalBoard();
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    border: 1px solid color-mix(in srgb, var(--u) 35%, transparent);
-    border-left: 4px solid var(--u);
+    border: 1px solid var(--card-line);
     border-radius: 12px;
-    background: color-mix(in srgb, var(--u) 6%, var(--hero-bg));
+    background: var(--card-bg);
     color: var(--hero-text);
     text-decoration: none;
     transition: transform 0.2s ease;
   }
   .org-unit:hover {
-    transform: translateX(3px);
+    border-color: color-mix(in srgb, var(--hero-text) 35%, transparent);
   }
-  .org-unit--opening {
-    border-style: dashed;
-    border-left-style: solid;
-    opacity: 0.8;
+  .org-unit--opening strong {
+    color: var(--hero-text-muted);
+  }
+  :global([data-theme="dark"]) .org-unit img {
+    filter: invert(1) brightness(1.4);
   }
   .org-unit img {
     width: 44px;
@@ -299,10 +304,10 @@ const general = generalBoard();
     flex-direction: column;
     gap: 10px;
     margin-top: 28px;
-    padding: 26px;
-    border: 2px solid var(--brand-accent);
-    border-radius: 20px;
-    background: color-mix(in srgb, var(--brand-accent) 7%, var(--hero-bg));
+    padding: 28px 26px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 30%, transparent);
+    border-radius: 16px;
+    background: var(--card-bg);
     color: var(--hero-text);
     text-decoration: none;
     text-align: center;
@@ -311,12 +316,6 @@ const general = generalBoard();
   .org-general::before {
     top: -56px;
     height: 56px;
-  }
-  .org-general-kicker {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--brand-accent);
   }
   .org-general strong {
     font-family: var(--font-display);
@@ -344,8 +343,8 @@ const general = generalBoard();
     justify-content: center;
     border: 2px solid var(--hero-bg);
     border-radius: 50%;
-    background: var(--brand-accent);
-    color: #fff;
+    background: color-mix(in srgb, var(--hero-text) 15%, var(--hero-bg));
+    color: var(--hero-text);
     font-size: 14px;
   }
   .org-face:first-child {
@@ -358,7 +357,22 @@ const general = generalBoard();
   }
   .org-general-cta {
     font-size: 14px;
-    color: var(--brand-accent);
+    color: var(--hero-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .org-committees {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    max-width: 24rem;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+  .org-committees span + span::before {
+    content: "·";
+    margin-right: 14px;
   }
 
   @media (max-width: 900px) {
