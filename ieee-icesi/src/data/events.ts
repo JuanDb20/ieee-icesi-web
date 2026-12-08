@@ -133,7 +133,7 @@ const localEvents: EventItem[] = [
     location: "Universidad de Guadalajara, Guadalajara (México)",
     description:
       "La XXIX Reunión Regional de Ramas Estudiantiles (SBRM) de IEEE Región 9, el encuentro de líderes estudiantiles de Latinoamérica y el Caribe. La rama Icesi viajó a Guadalajara a representar a Colombia: formación en liderazgo, la feria de ramas y de países, y contacto con voluntarios de toda la región.",
-    image: "/og-default.jpg",
+    image: "/events/sbrm-2026-guadalajara.jpg",
     type: "Congreso",
     modality: "Presencial",
     organizerName: "IEEE Región 9",
