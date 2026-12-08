@@ -160,49 +160,65 @@ const THEMES = {
     };
   },
 
-  // WIE · personas que se van conectando
+  // WIE · una red de mujeres que se conectan alrededor del símbolo ♀
   network() {
+    const V = [VW / 2, 205]; // centro del símbolo de Venus
     const people = [
-      [110, 150],
-      [250, 95],
-      [400, 140],
-      [180, 300],
-      [330, 280],
-      [470, 320],
-      [70, 380],
-    ];
-    const links = [
-      [0, 1],
-      [1, 2],
-      [0, 3],
-      [1, 4],
-      [2, 4],
-      [3, 4],
-      [4, 5],
-      [3, 6],
-      [2, 5],
+      [92, 125],
+      [280, 70],
+      [468, 130],
+      [486, 320],
+      [380, 375],
+      [118, 340],
     ];
     const P = [];
-    for (const [a, b] of links) {
-      const [x1, y1] = people[a];
-      const [x2, y2] = people[b];
+    // símbolo ♀ al centro
+    P.push(circle(V[0], V[1], 50, 44));
+    P.push(seg(V[0], V[1] + 50, V[0], V[1] + 128), seg(V[0] - 32, V[1] + 92, V[0] + 32, V[1] + 92));
+    const link = (x1, y1, r1, x2, y2, r2) => {
       const d = Math.hypot(x2 - x1, y2 - y1);
       const ux = (x2 - x1) / d;
       const uy = (y2 - y1) / d;
-      P.push(seg(x1 + ux * 34, y1 + uy * 34, x2 - ux * 34, y2 - uy * 34));
-    }
-    for (const [x, y] of people) {
-      P.push(circle(x, y - 10, 11, 16)); // cabeza
-      P.push(circle(x, y + 22, 20, 16, Math.PI * 1.08, Math.PI * 1.92)); // hombros
-      P.push(circle(x, y + 2, 32, 30)); // aro
-    }
+      P.push(seg(x1 + ux * r1, y1 + uy * r1, x2 - ux * r2, y2 - uy * r2));
+    };
+    // cada mujer se conecta al símbolo y a su vecina
+    people.forEach(([x, y], i) => {
+      link(V[0], V[1], 56, x, y, 42);
+      const [nx, ny] = people[(i + 1) % people.length];
+      if (i < people.length - 1) link(x, y, 42, nx, ny, 42);
+    });
+    people.forEach(([x, y], i) => {
+      // figura de mujer: cabeza, melena que cae a los lados, moño y vestido
+      P.push(circle(x, y - 22, 11, 20)); // cabeza
+      P.push([
+        [x - 15, y - 4],
+        [x - 18, y - 20],
+        ...circle(x, y - 22, 18, 20, Math.PI * 1.06, Math.PI * 1.94),
+        [x + 18, y - 20],
+        [x + 15, y - 4],
+      ]); // melena
+      if (i % 2 === 0) P.push(circle(x + 13, y - 41, 6, 12)); // moño
+      P.push([
+        [x - 7, y - 4],
+        [x + 7, y - 4],
+        [x + 26, y + 40],
+        [x - 26, y + 40],
+        [x - 7, y - 4],
+      ]); // vestido
+    });
     return {
       paths: P,
       key: (x, y) => {
-        const i = people.reduce((best, p, k) => (Math.hypot(p[0] - x, p[1] - y) < Math.hypot(people[best][0] - x, people[best][1] - y) ? k : best), 0);
-        return (i + 0.5) / people.length;
+        const dv = Math.hypot(x - V[0], y - V[1] - 30);
+        if (dv < 80) return 0.05 + (dv / 80) * 0.15; // primero el ♀
+        const i = people.reduce(
+          (best, p, k) => (Math.hypot(p[0] - x, p[1] - y) < Math.hypot(people[best][0] - x, people[best][1] - y) ? k : best),
+          0,
+        );
+        return 0.25 + ((i + 0.5) / people.length) * 0.75;
       },
       enter: "grow",
+      lineAlpha: 0.35,
     };
   },
 };
