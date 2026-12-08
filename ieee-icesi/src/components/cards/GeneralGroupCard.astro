@@ -1,0 +1,140 @@
+---
+/** Tarjeta del Grupo General en /chapters: ocupa todo el ancho, encima de los capítulos. */
+import { GENERAL_GROUP, generalBoard } from "../../data/structure";
+import { committees, team, belongsTo } from "../../data/team";
+import ThemedLogo from "../ThemedLogo.astro";
+import { branchLogo } from "../../data/icesiLogos";
+
+const board = generalBoard();
+const active = committees.filter((c) => team.some((p) => belongsTo(p.committees, c.slug)));
+const list = (active.length ? active : committees).map((c) => c.name.replace(/^Comité de /, ""));
+const searchText = ["grupo general", GENERAL_GROUP.description, ...list, "eventos voluntarios"].join(" ").toLowerCase();
+---
+
+<a href="/grupo-general" class="gg-card" data-chapter data-slug="general" data-search={searchText} aria-label="Ver el Grupo General">
+  <div class="gg-left">
+    <ThemedLogo logo={branchLogo} alt="" width={420} class="gg-logo" />
+    <h3 class="gg-name">Grupo General</h3>
+    <p class="gg-tag">{GENERAL_GROUP.tagline}</p>
+    <p class="gg-desc">{GENERAL_GROUP.description}</p>
+    <span class="gg-cta">Conocer el Grupo General →</span>
+  </div>
+  <div class="gg-right">
+    <p class="gg-label">Comités</p>
+    <ul class="gg-coms">{list.map((c) => <li>{c}</li>)}</ul>
+    <p class="gg-label">Su junta</p>
+    <div class="gg-faces">
+      {
+        board.map((s) => (
+          <span class="gg-face" title={`${s.person.name} · ${s.role}`}>
+            {s.photo ? <img src={s.photo.src} alt="" loading="lazy" /> : s.person.name[0]}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</a>
+
+<style>
+  .gg-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    padding: 32px 36px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    border-top: 4px solid var(--color-ieee-blue);
+    border-radius: 18px;
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    text-decoration: none;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .gg-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -26px rgba(0, 0, 0, 0.45);
+  }
+  .gg-card :global(.gg-logo) {
+    width: 220px;
+    height: 40px;
+    margin-bottom: 18px;
+  }
+  .gg-name {
+    font-family: var(--font-display);
+    font-size: 2.1rem;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .gg-tag {
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .gg-desc {
+    margin-top: 10px;
+    max-width: 44rem;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .gg-cta {
+    display: inline-block;
+    margin-top: 18px;
+    font-weight: 500;
+    color: var(--color-ieee-blue);
+  }
+  :global([data-theme="dark"]) .gg-cta {
+    color: #7fb8ff;
+  }
+  .gg-label {
+    margin-bottom: 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .gg-coms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .gg-coms li {
+    padding: 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 15%, transparent);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  .gg-faces {
+    display: flex;
+  }
+  .gg-face {
+    display: flex;
+    overflow: hidden;
+    width: 46px;
+    height: 46px;
+    margin-left: -8px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--hero-bg);
+    border-radius: 50%;
+    background: var(--color-ieee-blue);
+    color: #fff;
+  }
+  .gg-face:first-child {
+    margin-left: 0;
+  }
+  .gg-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 860px) {
+    .gg-card {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 26px 22px;
+    }
+  }
+</style>

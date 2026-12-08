@@ -11,6 +11,7 @@
 
 import Layout from "../../layouts/Layout.astro";
 import ChapterCard from "../../components/cards/ChapterCard.astro";
+import GeneralGroupCard from "../../components/cards/GeneralGroupCard.astro";
 import ChapterArt from "../../components/chapters/ChapterArt.astro";
 import { chapters } from "../../data/chapters";
 import { BRANCH } from "../../data/branch";
@@ -21,6 +22,7 @@ const openingUnits = chapters.filter((c) => c.status === "en-apertura").length;
 // Chips de filtro: uno por capítulo, mostrando su color propio.
 const filters = [
   { key: "all", label: "Todos", color: "" },
+  { key: "general", label: "Grupo General", color: "#00629b" },
   ...chapters.map((c) => ({ key: c.slug, label: c.name, color: c.accent })),
 ];
 ---
@@ -42,7 +44,7 @@ const filters = [
       </div>
       <h1 class="ch-hero-title">Encuentra tu lugar en la ingeniería</h1>
       <p class="ch-hero-sub">
-        Tres capítulos técnicos, un grupo de afinidad y dos capítulos más en proceso de apertura.
+        El Grupo General, tres capítulos técnicos, un grupo de afinidad y dos capítulos más en proceso de apertura.
         Cada uno es una forma distinta de meterle mano a lo que te apasiona: elige por dónde
         empezar.
       </p>
@@ -112,6 +114,7 @@ const filters = [
   <section class="ch-grid-section">
     <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
       <div class="ch-grid" id="ch-grid">
+        <GeneralGroupCard />
         {chapters.map((chapter) => <ChapterCard chapter={chapter} />)}
       </div>
 
