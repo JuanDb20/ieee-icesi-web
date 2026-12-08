@@ -5,7 +5,9 @@
  */
 import Layout from "../../layouts/Layout.astro";
 import AwardCard from "../../components/cards/AwardCard.astro";
+import { Image } from "astro:assets";
 import { sortedAwards } from "../../data/awards";
+import rnrPhoto from "../../assets/awards/rnr-2026-reconocimientos.jpg";
 
 const list = sortedAwards();
 const highlights = [
@@ -46,6 +48,13 @@ const highlights = [
         }
       </dl>
     </div>
+  </section>
+
+  <section class="mx-auto max-w-screen-xl px-6 lg:px-12">
+    <figure class="aw-photo">
+      <Image src={rnrPhoto} alt="Los certificados y la placa que recibió la rama en la RNR 2026" width={1200} />
+      <figcaption>Lo que trajimos de la Reunión Nacional de Ramas 2026.</figcaption>
+    </figure>
   </section>
 
   <section class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
@@ -105,6 +114,20 @@ const highlights = [
   .awh-stats small {
     display: block;
     font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .aw-photo {
+    margin: 0 0 40px;
+  }
+  .aw-photo img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  .aw-photo figcaption {
+    margin-top: 10px;
+    font-size: 14px;
     color: var(--hero-text-muted);
   }
   .aw-grid {
