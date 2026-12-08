@@ -220,8 +220,13 @@ function isActiveLink(href: string) {
     background: var(--meta-bg);
     color: var(--meta-text);
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    font-size: 12.5px;
+    /* Fuente de sistema a 13px, como ieee.org: Formata a este tamaño se ve borrosa. */
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
     line-height: 1;
+    -webkit-font-smoothing: antialiased;
   }
   :global([data-theme="dark"]) .ieee-meta {
     --meta-bg: #000;
@@ -252,7 +257,12 @@ function isActiveLink(href: string) {
     text-underline-offset: 3px;
   }
   .ieee-meta-list sup {
-    font-size: 8px;
+    position: relative;
+    top: -0.35em;
+    margin-left: 1px;
+    font-size: 9px;
+    line-height: 0;
+    vertical-align: baseline;
   }
   @media (max-width: 767px) {
     .ieee-meta-hide {

@@ -79,5 +79,13 @@ const accentVars = accent
       <slot />
     </main>
     <Footer />
+    <script>
+      // Al cambiar de pestaña, el título invita a volver; al regresar se restaura.
+      const original = document.title;
+      const away = ["👋 ¡Vuelve pronto!", "⚡ La rama te espera", "🧱 Seguimos construyendo…", "💙 IEEE Icesi te extraña"];
+      document.addEventListener("visibilitychange", () => {
+        document.title = document.hidden ? away[Math.floor(Math.random() * away.length)] : original;
+      });
+    </script>
   </body>
 </html>
