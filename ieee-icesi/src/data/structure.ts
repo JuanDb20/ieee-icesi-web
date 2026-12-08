@@ -5,9 +5,8 @@
 // las páginas de capítulo y el Salón de Recuerdos):
 //
 //   IEEE ICESI = todos los voluntarios.
-//   ├─ Grupo General: el más grande y la puerta de entrada. No se
-//   │  especializa en nada, por eso coopera con todas las áreas y hace
-//   │  los eventos más grandes. Su junta es la misma de la rama
+//   ├─ Grupo General: la puerta de entrada. Coopera con todas las áreas
+//   │  y desde sus comités se organizan los eventos de toda la rama. Su junta es la misma de la rama
 //   │  (presidente, vicepresidente, secretario, tesorero y webmaster).
 //   ├─ Capítulos técnicos (ComSoc, CS, CIS… ) → chapters.ts, kind "capitulo"
 //   └─ Grupos de afinidad (WIE)               → chapters.ts, kind "afinidad"
@@ -31,7 +30,7 @@ export const GENERAL_GROUP = {
   name: "Grupo General",
   tagline: "La puerta de entrada a IEEE Icesi.",
   description:
-    "Es el grupo más grande de la rama y por donde entran casi todos los voluntarios. No se especializa en un área: por eso puede trabajar con todos los capítulos y grupos de afinidad, y es el que saca adelante los eventos más grandes, los que necesitan más gente.",
+    "Es por donde entran casi todos los voluntarios de la rama. Trabaja de la mano con todos los capítulos y grupos de afinidad, y desde sus comités se organizan los eventos que reúnen a toda la rama.",
 };
 
 /** Consejeros (counselors) y asesores (advisors): profesores que acompañan cada unidad. */

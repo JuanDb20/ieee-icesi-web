@@ -246,7 +246,7 @@ function avatarGradient(id: string) {
           </div>
           <div class="cm-org-col cm-org-general">
             <p class="cm-org-label">Grupo General</p>
-            <p class="cm-org-hint">El grupo más grande: la puerta de entrada a IEEE ICESI. Se organiza en comités.</p>
+            <p class="cm-org-hint">La puerta de entrada a IEEE ICESI. Se organiza en comités.</p>
             <div class="cm-org-committees">
               {orgGeneral.map((u) => (
                 <button class="cm-chip" data-filter={u.key}>{u.label}</button>
@@ -495,8 +495,7 @@ function avatarGradient(id: string) {
     border-left: 1px solid color-mix(in srgb, var(--hero-text) 22%, transparent);
   }
   .cm-org-general {
-    background: color-mix(in srgb, var(--color-ieee-blue) 7%, var(--hero-bg));
-    border-color: color-mix(in srgb, var(--color-ieee-blue) 30%, transparent);
+    border-color: color-mix(in srgb, var(--hero-text) 28%, transparent);
   }
   .cm-org-label {
     font-size: 12px;
@@ -505,15 +504,13 @@ function avatarGradient(id: string) {
     color: var(--hero-text-muted);
     text-align: center;
   }
-  .cm-org-general .cm-org-label { color: var(--color-ieee-blue); font-weight: 500; }
-  :global([data-theme="dark"]) .cm-org-general .cm-org-label { color: #7fb8ff; }
+  .cm-org-general .cm-org-label { color: var(--hero-text); font-weight: 500; }
   .cm-org-hint { font-size: 13px; text-align: center; color: var(--hero-text-muted); margin: -2px 0 4px; }
   .cm-org-committees { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .cm-org-unit {
     display: flex !important;
     justify-content: space-between;
     align-items: center;
-    border-left: 3px solid var(--u) !important;
   }
   .cm-org-unit small { font-size: 11px; font-weight: 400; opacity: 0.75; }
   .cm-back {
