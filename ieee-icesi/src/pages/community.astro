@@ -14,6 +14,7 @@ import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
+import { unitBoard, generalBoard } from "../data/structure";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
@@ -59,32 +60,59 @@ const generalMembers = team
   .map((p) => ({ ...p, displayRole: p.role, displayPhoto: photoFor(p, "perfil") }))
   .sort((a, b) => a.name.localeCompare(b.name, "es"));
 
-// Todas las secciones en orden: Junta → capítulos → comités → resto
-const sections = [
+// Cargos primero (presidente, vice, secretario, tesorero, webmaster), luego miembros
+const ROLE_ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster"];
+const roleRank = (r: string) => {
+  const i = ROLE_ORDER.findIndex((k) => r.toLowerCase().startsWith(k));
+  return i === -1 ? (r === "Miembro" ? 99 : ROLE_ORDER.length) : i;
+};
+const officersFirst = <T extends { displayRole: string; name: string }>(list: T[]) =>
+  [...list].sort((a, b) => roleRank(a.displayRole) - roleRank(b.displayRole) || a.name.localeCompare(b.name, "es"));
+
+// ── Juntas directivas: van PRIMERO y son la vista por defecto ──
+// Una sub-sección por grupo, todas con data-group="juntas".
+const boardSections = [
   {
-    key: "board",
-    title: "Junta directiva",
-    subtitle: "Quienes lideran la rama",
-    people: boardPeople,
+    key: "junta:rama",
+    group: "juntas",
+    title: "Junta de la rama y del Grupo General",
+    subtitle: "Presidente, vicepresidente, secretario, tesorero y webmaster",
+    people: generalBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
   },
-  ...chapterSections,
-  ...committeeSections,
+  ...chapters
+    .map((ch) => ({
+      key: `junta:${ch.slug}`,
+      group: "juntas",
+      title: `Junta de ${ch.name}`,
+      subtitle: ch.fullName,
+      people: unitBoard(ch.slug).map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
+    }))
+    .filter((s) => s.people.length > 0),
+];
+
+// Todas las secciones en orden: juntas → capítulos → comités → resto
+const sections = [
+  ...boardSections,
+  ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
+  ...committeeSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
   ...(generalMembers.length > 0
     ? [
         {
           key: "members",
-          title: "Miembros de la rama",
-          subtitle: "Estudiantes con membresía IEEE activa",
+          group: "",
+          title: "Miembros sin grupo asignado",
+          subtitle: "Aún no han elegido capítulo ni comité",
           people: generalMembers,
         },
       ]
     : []),
 ];
 
-// Chips de filtro (uno por sección + "Todos")
+// Chips: Juntas (por defecto) → cada capítulo → cada comité → resto → Todos
 const filters = [
+  { key: "juntas", label: "Juntas directivas" },
+  ...sections.filter((s) => !s.group).map((s) => ({ key: s.key, label: s.title })),
   { key: "all", label: "Todos" },
-  ...sections.map((s) => ({ key: s.key, label: s.title })),
 ];
 
 // Mapa de logos de capítulo para las esquinas de las fotos
@@ -147,6 +175,12 @@ function avatarGradient(id: string) {
             aria-label="Buscar personas"
           />
         </div>
+        <label class="cm-select-wrap">
+          <span class="sr-only">Ver grupo</span>
+          <select id="cm-select" class="cm-select">
+            {filters.map((f) => <option value={f.key}>{f.label}</option>)}
+          </select>
+        </label>
         <div class="cm-chips" id="cm-chips">
           {
             filters.map((f, i) => (
@@ -164,7 +198,7 @@ function avatarGradient(id: string) {
   <div class="cm-sections">
     {
       sections.map((section) => (
-        <section class="cm-group" data-section={section.key}>
+        <section class="cm-group" data-section={section.key} data-group={section.group}>
           <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
             <div class="cm-group-head">
               <div>
@@ -268,9 +302,10 @@ function avatarGradient(id: string) {
   }
 
   /* ===== Buscador + chips (mismo diseño que /events) ===== */
-  /* En móvil NO es sticky: los chips se reparten en varias filas y, sumados
-     al header, se comían media pantalla. Ahí se desplaza con la página. */
+  /* En móvil también es sticky: allí solo hay buscador + menú desplegable. */
   .cm-controls {
+    position: sticky;
+    top: var(--ev-sticky-top, 72px);
     z-index: 30;
     padding: 16px 0;
     backdrop-filter: blur(10px);
@@ -318,6 +353,21 @@ function avatarGradient(id: string) {
   }
   .cm-search input:focus {
     border-color: var(--color-ieee-blue);
+  }
+  .cm-select-wrap { display: none; }
+  .cm-select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 18%, transparent);
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    font: inherit;
+    font-size: 15px;
+  }
+  @media (max-width: 767px) {
+    .cm-select-wrap { display: block; }
+    .cm-chips { display: none !important; }
   }
   .cm-chips {
     display: flex;
@@ -396,6 +446,23 @@ function avatarGradient(id: string) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 26px;
+  }
+  /* Las juntas son la vista de entrada: tarjetas más compactas para ver
+     varias juntas sin tanto scroll. */
+  .cm-group[data-group="juntas"] .cm-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+  }
+  .cm-group[data-group="juntas"] > div { padding-top: 32px; padding-bottom: 32px; }
+  .cm-sections { scroll-margin-top: calc(var(--ev-sticky-top, 72px) + 80px); }
+  @media (max-width: 767px) {
+    .cm-grid,
+    .cm-group[data-group="juntas"] .cm-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cm-search { min-width: 0; flex-basis: 100%; }
+    .cm-select-wrap { flex-basis: 100%; }
   }
   .cm-card {
     text-align: center;
@@ -521,7 +588,10 @@ function avatarGradient(id: string) {
   const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")];
   const empty = document.getElementById("cm-empty");
 
-  let activeFilter = "all";
+  // Grupo inicial: ?grupo=chapter:wie en la URL (lo usan las páginas de
+  // capítulo y el organigrama); si no, las juntas directivas.
+  const fromUrl = new URLSearchParams(location.search).get("grupo");
+  let activeFilter = fromUrl || "juntas";
   let query = "";
 
   const applyFilters = () => {
@@ -529,13 +599,15 @@ function avatarGradient(id: string) {
 
     sections.forEach((sec) => {
       // ¿La sección entra por el chip activo?
-      const matchesChip = activeFilter === "all" || sec.dataset.section === activeFilter;
+      const matchesChip =
+        activeFilter === "all" || sec.dataset.section === activeFilter || sec.dataset.group === activeFilter;
 
       // Filtrar personas por búsqueda dentro de la sección
       let sectionVisible = 0;
       sec.querySelectorAll<HTMLElement>("[data-person]").forEach((card) => {
         const text = card.dataset.search || "";
-        const show = matchesChip && (query === "" || text.includes(query));
+        // Al buscar se busca en todos los grupos, sin importar el chip
+        const show = query === "" ? matchesChip : text.includes(query) && !sec.dataset.group;
         card.style.display = show ? "" : "none";
         if (show) sectionVisible++;
       });
@@ -548,6 +620,27 @@ function avatarGradient(id: string) {
     if (empty) empty.hidden = visibleCount > 0;
   };
 
+  const select = document.getElementById("cm-select") as HTMLSelectElement | null;
+  const markChip = () => {
+    chipsBox?.querySelectorAll<HTMLElement>(".cm-chip").forEach((c) =>
+      c.classList.toggle("is-active", c.dataset.filter === activeFilter),
+    );
+    if (select) select.value = activeFilter;
+  };
+  const choose = (key: string) => {
+    activeFilter = key;
+    markChip();
+    applyFilters();
+    const url = new URL(location.href);
+    if (activeFilter === "juntas") url.searchParams.delete("grupo");
+    else url.searchParams.set("grupo", activeFilter);
+    history.replaceState(null, "", url);
+    document.querySelector(".cm-sections")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  select?.addEventListener("change", () => choose(select.value));
+  markChip();
+  applyFilters();
+
   search?.addEventListener("input", () => {
     query = search.value.trim().toLowerCase();
     applyFilters();
@@ -556,10 +649,7 @@ function avatarGradient(id: string) {
   chipsBox?.addEventListener("click", (e) => {
     const chip = (e.target as HTMLElement).closest<HTMLElement>(".cm-chip");
     if (!chip) return;
-    chipsBox.querySelectorAll(".cm-chip").forEach((c) => c.classList.remove("is-active"));
-    chip.classList.add("is-active");
-    activeFilter = chip.dataset.filter || "all";
-    applyFilters();
+    choose(chip.dataset.filter || "juntas");
   });
 
   // === Offset sticky del buscador = altura real del header (igual que /events) ===
