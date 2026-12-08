@@ -11,6 +11,8 @@ import PersonTile from "../components/PersonTile.astro";
 import { chapters } from "../data/chapters";
 import { BRANCH } from "../data/branch";
 import { committees } from "../data/team";
+import ThemedLogo from "../components/ThemedLogo.astro";
+import { branchLogo, icesiLogos } from "../data/icesiLogos";
 import { branchBoard, extendedCommittee, advisors, generalBoard } from "../data/structure";
 
 const technical = chapters.filter((c) => c.kind === "capitulo");
@@ -38,10 +40,10 @@ const general = generalBoard();
 
       <!-- ===== Organigrama ===== -->
       <div class="org" role="group" aria-label="Organigrama de la rama">
-        <div class="org-root">
-          <span class="org-root-name">IEEE Icesi</span>
-          <span class="org-root-sub">{BRANCH.volunteers} voluntarios · {BRANCH.ieeeMembers} miembros IEEE</span>
-        </div>
+        <a href="/rama" class="org-root" aria-label="IEEE Icesi: qué es la rama y su junta directiva">
+          <ThemedLogo logo={branchLogo} alt="Universidad Icesi · IEEE Student Branch" width={480} class="org-root-logo" />
+          <span class="org-root-sub">{BRANCH.volunteers} voluntarios · {BRANCH.ieeeMembers} miembros IEEE · Ver la rama →</span>
+        </a>
 
         <div class="org-branches">
           <div class="org-col">
@@ -52,13 +54,11 @@ const general = generalBoard();
                   <a
                     href={`/chapters/${c.slug}`}
                     class:list={["org-unit", { "org-unit--opening": c.status === "en-apertura" }]}
-                    style={`--u:${c.accent}`}
+                    style={`--u:${c.accent};--ud:${c.accentDark}`}
+                    aria-label={c.fullName}
                   >
-                    <img src={c.logo.src} alt="" />
-                    <span>
-                      <strong>{c.name}</strong>
-                      <small>{c.status === "en-apertura" ? "En apertura" : c.fullName}</small>
-                    </span>
+                    <ThemedLogo logo={icesiLogos[c.slug]} alt={c.fullName} width={400} class="org-unit-logo" />
+                    {c.status === "en-apertura" && <small class="org-tag">En apertura</small>}
                   </a>
                 ))
               }
@@ -90,12 +90,8 @@ const general = generalBoard();
             <div class="org-units">
               {
                 affinity.map((c) => (
-                  <a href={`/chapters/${c.slug}`} class="org-unit" style={`--u:${c.accent}`}>
-                    <img src={c.logo.src} alt="" />
-                    <span>
-                      <strong>{c.name}</strong>
-                      <small>{c.fullName}</small>
-                    </span>
+                  <a href={`/chapters/${c.slug}`} class="org-unit" style={`--u:${c.accent};--ud:${c.accentDark}`} aria-label={c.fullName}>
+                    <ThemedLogo logo={icesiLogos[c.slug]} alt={c.fullName} width={400} class="org-unit-logo" />
                   </a>
                 ))
               }
@@ -201,15 +197,18 @@ const general = generalBoard();
     flex-direction: column;
     align-items: center;
     margin: 0 auto;
-    padding: 14px 30px;
+    gap: 10px;
+    padding: 18px 30px 14px;
+    border: 1px solid var(--card-line);
+    border-top: 3px solid var(--color-ieee-blue);
     border-radius: 12px;
-    background: var(--color-ieee-blue);
-    color: #fff;
+    background: var(--card-bg);
+    color: var(--hero-text);
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
   }
-  .org-root-name {
-    font-family: var(--font-display);
-    font-size: 26px;
-  }
+  .org-root:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--hero-text) 30%, transparent); border-top-color: var(--color-ieee-blue); }
+  .org-root :global(.org-root-logo) { width: 300px; height: 54px; }
   .org-root-sub {
     font-size: 13px;
     opacity: 0.75;
@@ -269,7 +268,11 @@ const general = generalBoard();
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
+    position: relative;
+    justify-content: center;
+    min-height: 92px;
     border: 1px solid var(--card-line);
+    border-left: 3px solid var(--u);
     border-radius: 12px;
     background: var(--card-bg);
     color: var(--hero-text);
@@ -279,23 +282,21 @@ const general = generalBoard();
   .org-unit:hover {
     border-color: color-mix(in srgb, var(--hero-text) 35%, transparent);
   }
-  .org-unit--opening strong {
-    color: var(--hero-text-muted);
+  :global([data-theme="dark"]) .org-unit {
+    border-left-color: var(--ud);
   }
-  :global([data-theme="dark"]) .org-unit img {
-    filter: invert(1) brightness(1.4);
+  .org-unit :global(.org-unit-logo) {
+    width: 100%;
+    height: 62px;
   }
-  .org-unit img {
-    width: 44px;
-    height: 32px;
-    object-fit: contain;
+  .org-unit--opening :global(.org-unit-logo) {
+    opacity: 0.7;
   }
-  .org-unit strong {
-    display: block;
-    font-weight: 500;
-  }
-  .org-unit small {
-    font-size: 12px;
+  .org-tag {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    font-size: 11px;
     color: var(--hero-text-muted);
   }
   .org-general {

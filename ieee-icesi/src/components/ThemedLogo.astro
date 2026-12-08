@@ -1,0 +1,38 @@
+---
+/** Logo que cambia a su versión blanca en modo oscuro. */
+import { Image } from "astro:assets";
+import type { ThemedLogo } from "../data/icesiLogos";
+interface Props {
+  logo: ThemedLogo;
+  alt: string;
+  width?: number;
+  class?: string;
+}
+const { logo, alt, width = 420, class: cls } = Astro.props;
+---
+
+<span class:list={["tl", cls]}>
+  <Image src={logo.color} alt={alt} width={width} class="tl-light" />
+  <Image src={logo.blanco} alt="" aria-hidden="true" width={width} class="tl-dark" />
+</span>
+
+<style>
+  .tl {
+    display: inline-flex;
+  }
+  .tl :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .tl-dark {
+    display: none !important;
+  }
+  :global([data-theme="dark"]) .tl-light {
+    display: none !important;
+  }
+  :global([data-theme="dark"]) .tl-dark {
+    display: block !important;
+  }
+</style>

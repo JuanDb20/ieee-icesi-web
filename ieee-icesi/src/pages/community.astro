@@ -14,6 +14,8 @@ import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
+import ThemedLogo from "../components/ThemedLogo.astro";
+import { branchLogo, icesiLogos } from "../data/icesiLogos";
 import { unitBoard, branchBoard, generalBoard } from "../data/structure";
 import { chapters } from "../data/chapters";
 
@@ -132,6 +134,7 @@ const sections = [
 const has = (key: string) => sections.some((s) => s.key === key);
 const unitItem = (c: (typeof chapters)[number]) => ({
   key: `chapter:${c.slug}`,
+  slug: c.slug,
   label: c.name,
   note: c.status === "en-apertura" ? "en apertura" : "",
   accent: c.accent,
@@ -229,8 +232,8 @@ function avatarGradient(id: string) {
 
       <nav class="cm-org" id="cm-chips" aria-label="Organigrama de IEEE ICESI">
         <div class="cm-org-root">
-          <button class="cm-chip cm-org-top is-active" data-filter="juntas">
-            <strong>IEEE ICESI</strong>
+          <button class="cm-chip cm-org-top is-active" data-filter="juntas" aria-label="IEEE ICESI: juntas directivas">
+            <ThemedLogo logo={branchLogo} alt="" width={360} class="cm-org-toplogo" />
             <span>Juntas directivas</span>
           </button>
           <button class="cm-chip cm-org-all" data-filter="all">Ver a todos</button>
@@ -239,8 +242,9 @@ function avatarGradient(id: string) {
           <div class="cm-org-col">
             <p class="cm-org-label">Capítulos técnicos</p>
             {orgTechnical.map((u) => (
-              <button class="cm-chip cm-org-unit" data-filter={u.key} style={`--u:${u.accent}`}>
-                {u.label}{u.note && <small>{u.note}</small>}
+              <button class="cm-chip cm-org-unit" data-filter={u.key} style={`--u:${u.accent}`} aria-label={u.label}>
+                <ThemedLogo logo={icesiLogos[u.slug]} alt="" width={320} class="cm-org-logo" />
+                {u.note && <small>{u.note}</small>}
               </button>
             ))}
           </div>
@@ -256,8 +260,8 @@ function avatarGradient(id: string) {
           <div class="cm-org-col">
             <p class="cm-org-label">Grupos de afinidad</p>
             {orgAffinity.map((u) => (
-              <button class="cm-chip cm-org-unit" data-filter={u.key} style={`--u:${u.accent}`}>
-                {u.label}
+              <button class="cm-chip cm-org-unit" data-filter={u.key} style={`--u:${u.accent}`} aria-label={u.label}>
+                <ThemedLogo logo={icesiLogos[u.slug]} alt="" width={320} class="cm-org-logo" />
               </button>
             ))}
           </div>
@@ -513,6 +517,20 @@ function avatarGradient(id: string) {
     align-items: center;
   }
   .cm-org-unit small { font-size: 11px; font-weight: 400; opacity: 0.75; }
+  .cm-org-unit {
+    position: relative;
+    justify-content: center !important;
+    padding: 10px 14px !important;
+    border-radius: 12px !important;
+    border-left: 3px solid var(--u) !important;
+    background: transparent !important;
+  }
+  .cm-org-unit small { position: absolute; top: 4px; right: 10px; }
+  .cm-org-unit.is-active { outline: 2px solid var(--u); outline-offset: 1px; }
+  .cm-org-unit :global(.cm-org-logo) { width: 100%; height: 40px; }
+  .cm-org-top { background: transparent !important; color: var(--hero-text) !important; border-top: 3px solid var(--color-ieee-blue) !important; }
+  .cm-org-top.is-active { outline: 2px solid var(--color-ieee-blue); outline-offset: 1px; }
+  .cm-org-top :global(.cm-org-toplogo) { width: 220px; height: 40px; }
   .cm-back {
     position: fixed;
     right: 22px;
