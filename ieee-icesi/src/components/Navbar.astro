@@ -12,6 +12,21 @@ import logoColor from "../assets/brand/logoColor.svg";
 import logoWhite from "../assets/brand/logoWhite.svg";
 import Button from "./ui/Button.astro";
 import AnnouncementBar from "./AnnouncementBar.astro";
+import ieeeBlue from "../assets/brand/ieeeBlue.svg";
+import ieeeWhite from "../assets/brand/ieeeWhite.svg";
+
+// Barra superior de IEEE (la misma de ieee.org y de las ramas IEEE).
+const ieeeLeft = [
+  { label: "IEEE.org", href: "https://www.ieee.org/" },
+  { label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/", sup: "®" },
+  { label: "IEEE Standards", href: "https://standards.ieee.org/" },
+  { label: "IEEE Spectrum", href: "https://spectrum.ieee.org/" },
+  { label: "More sites", href: "https://www.ieee.org/sitemap.html" },
+];
+const ieeeRight = [
+  { label: "Join IEEE", href: "https://www.ieee.org/membership/join" },
+  { label: "Donate", href: "https://www.ieeefoundation.org/" },
+];
 
 const currentPath = Astro.url.pathname;
 
@@ -28,6 +43,39 @@ function isActiveLink(href: string) {
 
 <!-- Header principal (sticky) -->
 <header id="main-header" class="sticky top-0 z-50 w-full">
+  <!-- Barra superior de IEEE (ieee.org) -->
+  <div class="ieee-meta">
+    <div class="mx-auto flex max-w-screen-xl items-center justify-between px-6">
+      <ul class="ieee-meta-list">
+        {
+          ieeeLeft.map((l, i) => (
+            <li class:list={{ "ieee-meta-hide": i > 0 }}>
+              <a href={l.href} target="_blank" rel="noopener">
+                {l.label === "IEEE Xplore" ? (
+                  <>
+                    IEEE <em>Xplore</em>
+                    <sup>®</sup>
+                  </>
+                ) : (
+                  l.label
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="ieee-meta-list">
+        {
+          ieeeRight.map((l) => (
+            <li>
+              <a href={l.href} target="_blank" rel="noopener">{l.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
   <!-- Barra de anuncios con gradiente de marca -->
   {/* Barra de anuncio desactivada. Para reactivarla: <AnnouncementBar endDate="AAAA-MM-DD" /> */}
 
@@ -116,6 +164,12 @@ function isActiveLink(href: string) {
         </button>
 
         <Button href="/join-us" variant="nav">Únete ya</Button>
+
+        <!-- Logo de IEEE (como en ieee.org) -->
+        <a href="https://www.ieee.org/" target="_blank" rel="noopener" class="ieee-mark" aria-label="IEEE.org">
+          <img src={ieeeBlue.src} alt="IEEE" class="logo-light" />
+          <img src={ieeeWhite.src} alt="IEEE" class="logo-dark" />
+        </a>
       </div>
 
       <!-- Menú de links -->
@@ -156,6 +210,57 @@ function isActiveLink(href: string) {
 </header>
 
 <style>
+  /* ===== Barra superior de IEEE ===== */
+  .ieee-meta {
+    background: #000;
+    color: #fff;
+    font-size: 12.5px;
+    line-height: 1;
+  }
+  .ieee-meta-list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ieee-meta-list li + li::before {
+    content: "|";
+    margin: 0 12px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .ieee-meta-list a {
+    display: inline-block;
+    padding: 9px 0;
+    color: #fff;
+    text-decoration: none;
+  }
+  .ieee-meta-list a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ieee-meta-list sup {
+    font-size: 8px;
+  }
+  @media (max-width: 767px) {
+    .ieee-meta-hide {
+      display: none;
+    }
+  }
+  /* Logo de IEEE a la derecha, separado por una línea */
+  .ieee-mark {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    margin-left: 8px;
+    padding-left: 18px;
+    border-left: 1px solid color-mix(in srgb, var(--nav-text, #1d1d1f) 20%, transparent);
+  }
+  .ieee-mark img {
+    height: 26px;
+    width: auto;
+  }
+
   /* Sombra que aparece al hacer scroll */
   #main-header {
     transition: box-shadow 0.3s ease;
