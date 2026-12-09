@@ -32,10 +32,14 @@ const pool = import.meta.glob<{ default: ImageMetadata }>(
     "../assets/gallery/rama-icesi-2026.jpg",
     "../assets/events/sbrm-2026-guadalajara/0[0-5].jpg",
     "../assets/awards/lidera-2026-conecta-comunidad/0[12]-*.jpg",
-    "../assets/images/members/*/perfil.jpg",
+    "../assets/images/members/*/{perfil,mini}.jpg",
   ],
   { eager: true },
 );
+// De cada miembro, la foto normal (mini) si existe; el póster con texto no.
+for (const k of Object.keys(pool)) {
+  if (k.endsWith("/perfil.jpg") && pool[k.replace("/perfil.jpg", "/mini.jpg")]) delete pool[k];
+}
 const photos = Object.entries(pool)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, mod]) => mod.default);

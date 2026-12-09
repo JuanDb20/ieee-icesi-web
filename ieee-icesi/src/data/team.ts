@@ -40,7 +40,7 @@ import type { ImageMetadata } from "astro";
 
 // ── Fotos de la junta directiva (src/assets/images/members) ──
 // Foto de la sesión del Grupo General 2026 (la editada anterior: members/presi.jpeg)
-import presiPhoto from "../assets/images/members/juan-diego-balanta-molina/perfil.jpg";
+import presiPhoto from "../assets/images/members/juan-diego-balanta-molina/mini.jpg";
 import vicePhoto from "../assets/images/members/vice.png";
 import secrePhoto from "../assets/images/members/secre.png";
 import treasPhoto from "../assets/images/members/treas.png";

@@ -14,7 +14,7 @@ import { achievements, achievementPhotos } from "../../data/achievements";
 import { formatAwardDate } from "../../data/awards";
 import { initials, avatarColors } from "../../data/structure";
 import { directivesOf } from "../../data/history";
-import { photoFor } from "../../data/photos";
+import { posterFor } from "../../data/photos";
 
 export function getStaticPaths() {
   return team.map((person) => ({ params: { slug: personSlug(person) }, props: { person } }));
@@ -22,7 +22,9 @@ export function getStaticPaths() {
 
 const { person } = Astro.props as { person: TeamMember };
 const slug = personSlug(person);
-const profilePhoto = photoFor(person, "perfil");
+const profilePhoto = posterFor(person);
+// Los pósters de Instagram (verticales, con texto) se muestran completos.
+const isPoster = !!profilePhoto && profilePhoto.height > profilePhoto.width * 1.1;
 const [ca, cb] = avatarColors(person.name);
 
 // Cargos: el de la rama (si está en la junta) + los que tenga dentro de cada grupo
@@ -66,10 +68,14 @@ const socials = [
 
       <!-- ===== Encabezado ===== -->
       <header class="pf-head">
-        <div class="pf-photo">
+        <div class:list={["pf-photo", isPoster && "pf-photo--poster"]}>
           {
             profilePhoto ? (
-              <Image src={profilePhoto} alt={person.name} width={400} height={400} />
+              isPoster ? (
+                <Image src={profilePhoto} alt={person.name} widths={[300, 600]} sizes="240px" />
+              ) : (
+                <Image src={profilePhoto} alt={person.name} width={400} height={400} />
+              )
             ) : (
               <span class="pf-avatar" style={`--a:${ca};--b:${cb}`}>{initials(person.name)}</span>
             )
@@ -236,6 +242,12 @@ const socials = [
     flex-shrink: 0;
     border-radius: 50%;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .pf-photo--poster {
+    width: 240px;
+    height: 300px;
+    border-radius: 10px;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
   }
   .pf-photo img {
     width: 100%;
