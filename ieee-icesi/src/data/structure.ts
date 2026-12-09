@@ -212,8 +212,8 @@ export function unitMembers(unit: string): BoardSeat[] {
 
 /** Junta Directiva de la Rama = junta del Grupo General + presidentes de cada unidad. */
 export function branchBoard(): BoardSeat[] {
+  // Todos los presidentes, también los de capítulos en apertura que ya lo tienen.
   const presidents = chapters
-    .filter((c) => c.status === "activo")
     .flatMap((c) =>
       unitBoard(c.slug)
         .filter((s) => rank(s.role) === 0)
