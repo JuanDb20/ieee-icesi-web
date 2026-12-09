@@ -30,6 +30,7 @@ export const AREAS = [
   "Marketing y comunicación",
   "Energía y sostenibilidad",
   "Arte digital y multimedia",
+  "Ciberseguridad",
 ] as const;
 
 export interface CV {
@@ -66,6 +67,63 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "esteban-gaviria-zambrano": {
+    areas: ["Datos e IA", "Desarrollo de software", "Nube y DevOps"],
+    resumen:
+      "Ingeniero de IA: construye agentes conversacionales que hablan en tiempo real con voz clonada y avatar, los pipelines de RAG que los anclan a los documentos de cada usuario y la infraestructura que los lleva a producción en Kubernetes y AWS. Termina la doble titulación en Ingeniería de Sistemas y Telemática, prepara las certificaciones Kubestronaut de la CNCF y compite en judo.",
+    experiencia: [
+      {
+        cargo: "AI Software Developer",
+        lugar: "Brain AIX (Vancouver, remoto)",
+        periodo: "2025 – hoy",
+        detalle:
+          "Orquestación de LLMs, pipeline de RAG con embeddings afinados (40 % menos respuestas sin sustento), voz en tiempo real en más de 10 idiomas y 9+ microservicios en FastAPI y NestJS desplegados en AWS.",
+      },
+      { cargo: "Monitor de Pensamiento Computacional", lugar: "Universidad Icesi", periodo: "2025 – 2026" },
+      {
+        cargo: "Monitor de matemáticas",
+        lugar: "Universidad Icesi",
+        periodo: "2023 – 2026",
+        detalle: "Matemáticas Aplicadas I, II y III, Pensamiento Matemático, Matemáticas Básicas y Cálculo.",
+      },
+    ],
+    formacion: [
+      { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2027" },
+      { titulo: "Ingeniería Telemática", lugar: "Universidad Icesi", periodo: "2022 – 2027" },
+    ],
+    proyectos: [
+      { nombre: "MicroTodoSuite", detalle: "Plataforma de microservicios en Kubernetes sobre AWS con Terraform, GitOps y respaldo en Azure" },
+      { nombre: "Portafolio", url: "https://estebangzam.github.io/ai" },
+    ],
+    certificaciones: [
+      { nombre: "CCNA: Switching, Routing, and Wireless Essentials", emisor: "Cisco" },
+      { nombre: "Scrum Foundation Professional Certificate (SFPC)" },
+      { nombre: "EF SET English Certificate (C1)", emisor: "EF" },
+      { nombre: "Wireless Communications Onramp" },
+      { nombre: "Certification in Software Development" },
+    ],
+    habilidades: ["LLMs", "RAG", "LangChain", "Python (FastAPI)", "TypeScript (NestJS)", "Docker", "Kubernetes", "AWS", "Terraform"],
+    idiomas: [{ idioma: "Inglés", nivel: "C1" }],
+    actualizado: "2026-12",
+  },
+  "fredy-alejandro-cifuentes-perez": {
+    areas: ["Desarrollo de software"],
+    resumen:
+      "Estudiante de sexto semestre de Ingeniería de Sistemas interesado en el desarrollo de software. Disfruta aprender nuevas tecnologías con proyectos que resuelven problemas reales y está construyendo su portafolio.",
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – hoy" }],
+    habilidades: ["JavaScript", "Java", "Git", "Scrum"],
+    actualizado: "2026-12",
+  },
+  "isabella-cuervo-vargas": {
+    areas: ["Desarrollo de software", "Ciberseguridad"],
+    resumen:
+      "Estudiante de Ingeniería de Sistemas enfocada en desarrollo full-stack y ciberseguridad: aplicaciones completas, de la interfaz a las APIs y las bases de datos, con buenas prácticas de calidad, rendimiento y seguridad desde el diseño. También es nadadora.",
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – 2027" }],
+    proyectos: [{ nombre: "Perfil profesional", url: "https://himalayas.app/@isabellacuervovargas" }],
+    certificaciones: [{ nombre: "Agile methodology – Scrum" }],
+    habilidades: ["React", "TypeScript", "Node.js", "Python", "Java", "SQL", "Ciberseguridad"],
+    actualizado: "2026-12",
+  },
   "david-esteban-dulce": {
     areas: ["Desarrollo de software", "Datos e IA", "Nube y DevOps"],
     resumen:
