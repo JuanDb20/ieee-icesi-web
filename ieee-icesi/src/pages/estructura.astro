@@ -146,7 +146,7 @@ const general = ggBoard();
         <div class="gov-grid">
           {advisors.map((a) => {
             const unit = chapters.find((c) => c.slug === a.unit);
-            return <PersonTile name={a.name} role={unit ? `${a.role} · ${unit.name}` : a.role} size="sm" />;
+            return <PersonTile name={a.name} role={unit ? `${a.role} · ${unit.name}` : a.role} photo={a.photo} href={a.slug ? `/consejeros/${a.slug}` : undefined} size="sm" />;
           })}
         </div>
       </div>

@@ -50,13 +50,14 @@ const [ca, cb] = avatarColors(a.name);
       {
         a.bio && (
           <section class="ad-block">
-            <h2>Sobre él</h2>
+            <h2>Perfil</h2>
             <p class="ad-bio">{a.bio}</p>
           </section>
         )
       }
 
       {a.cv && <CvSection cv={a.cv} slug={a.slug!} />}
+      {!a.bio && !a.cv && <p class="ad-bio ad-empty">Estamos completando este perfil.</p>}
     </div>
   </section>
 </Layout>
@@ -130,6 +131,10 @@ const [ca, cb] = avatarColors(a.name);
   .ad-block h2 {
     margin-bottom: 14px;
     font-size: 1.9rem;
+  }
+  .ad-empty {
+    margin-top: 32px;
+    color: var(--hero-text-muted);
   }
   .ad-bio {
     font-size: 1.08rem;

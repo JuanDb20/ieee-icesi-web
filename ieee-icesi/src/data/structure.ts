@@ -26,6 +26,7 @@ import { chapters } from "./chapters";
 import { photoFor } from "./photos";
 import type { CV } from "./cv";
 import juradoPhoto from "../assets/images/advisors/jose-luis-jurado-munoz.jpg";
+import navarroPhoto from "../assets/images/advisors/andres-navarro-cadavid.jpg";
 
 export const GENERAL_GROUP = {
   slug: "grupo-general",
@@ -114,18 +115,50 @@ export const advisors: Advisor[] = [
     unit: "comsoc",
     name: "Andrés Navarro Cadavid",
     role: "Asesor",
-    bio: "Ingeniero electrónico y doctor en Telecomunicaciones (Universitat Politècnica de València). Profesor titular de Icesi y director del grupo de investigación i2t. IEEE Senior Member, experto de la UIT en gestión del espectro y director regional de IEEE ComSoc para Latinoamérica (2022-2023).",
-    url: "https://la.regions.comsoc.org/biographies/andres-navarro-cadavid/",
+    slug: "andres-navarro-cadavid",
+    photo: navarroPhoto,
+    headline: "Coordinador del centro de investigación CENIT · Universidad Icesi",
+    bio: "Ingeniero electrónico y magíster en Gestión Tecnológica de la Universidad Pontificia Bolivariana, y doctor en Telecomunicaciones de la Universitat Politècnica de València. IEEE Senior Member, experto de la UIT en gestión del espectro y televisión digital, y director regional de IEEE ComSoc para Latinoamérica (2022-2023). Coordina el centro CENIT de tecnología en salud de Icesi y la Fundación Valle del Lili.",
+    url: "https://vtsociety.org/contact/andres-navarro-cadavid",
+    cv: {
+      experiencia: [
+        {
+          cargo: "Coordinador del centro de investigación CENIT",
+          lugar: "Universidad Icesi",
+          detalle: "Centro de tecnología en salud, conjunto entre el grupo de investigación Biomédica y la Fundación Valle del Lili.",
+        },
+        { cargo: "Chair del capítulo Colombia", lugar: "IEEE Vehicular Technology Society", periodo: "Actual" },
+        { cargo: "Chair del Andean Council", lugar: "IEEE" },
+        { cargo: "Director regional para Latinoamérica", lugar: "IEEE Communications Society", periodo: "2022 – 2023" },
+        { cargo: "Miembro correspondiente del Humanitarian Technologies Board", lugar: "IEEE", periodo: "2024" },
+        {
+          cargo: "Asesor del Comité de Gestión del Espectro",
+          lugar: "Agencia Nacional del Espectro (Colombia)",
+          detalle: "Como experto de la UIT ha asesorado a distintos gobiernos en televisión digital y gestión del espectro.",
+        },
+      ],
+      formacion: [
+        { titulo: "Doctorado en Telecomunicaciones", lugar: "Universitat Politècnica de València", periodo: "2003" },
+        { titulo: "Maestría en Gestión Tecnológica", lugar: "Universidad Pontificia Bolivariana", periodo: "1999" },
+        { titulo: "Ingeniería Electrónica", lugar: "Universidad Pontificia Bolivariana", periodo: "1993" },
+      ],
+      proyectos: [
+        { nombre: "COST CA20120 INTERACT", detalle: "y las acciones anteriores COST CA15104 IRACON, COST IC1004 y COST 2100" },
+      ],
+      reconocimientos: ["IEEE Senior Member desde 2014 (miembro desde 1995)", "Miembro de IEICE y EurAAP"],
+      habilidades: ["Gestión del espectro", "Planificación de radio móvil (5G y 6G)", "Propagación de radio", "m-Health"],
+    },
   },
   {
     unit: "cs",
+    slug: "norha-m-villegas",
     name: "Norha M. Villegas",
     role: "Asesora",
     bio: "Ingeniera de software de Icesi y doctora en Ciencias de la Computación (University of Victoria, Canadá). Fue decana de la Facultad Barberi de Ingeniería de Icesi y la primera mujer en Colombia en ser IEEE Senior Member. Hoy dirige el programa de Ingeniería de Software de la University of Victoria.",
     url: "https://www.uvic.ca/ecs/software/research/our-researchers/villegas-norha-m.php",
   },
-  { unit: "cis", name: "Milton Orlando Sarria-Paja", role: "Asesor" },
-  { unit: "wie", name: "Angela Villota", role: "Asesora" },
+  { unit: "cis", name: "Milton Orlando Sarria-Paja", role: "Asesor", slug: "milton-orlando-sarria-paja" },
+  { unit: "wie", name: "Angela Villota", role: "Asesora", slug: "angela-villota" },
 ];
 
 export interface BoardSeat {
