@@ -123,7 +123,7 @@ export const awards: Award[] = [
     recipients: ["Juan Diego Balanta Molina, presidente de la rama"],
     summary: "El presidente de la rama fue elegido el voluntario estudiantil ejemplar del país.",
     description:
-      "IEEE Sección Colombia otorgó a Juan Diego Balanta Molina el primer lugar del Premio Voluntario Estudiantil Ejemplar 2026, entregado en Bogotá.\n\nEl premio reconoce su trabajo como presidente: la reestructuración de la rama en capítulos y grupos de afinidad, la apertura del capítulo Computer Society, y eventos como TestLab, LegalHack, Ellas Transforman y el Bootcamp de Directivos IEEE Colombia 2026, del que Icesi fue sede para el suroccidente.",
+      "IEEE Sección Colombia otorgó a Juan Diego Balanta Molina el primer lugar del Premio Voluntario Estudiantil Ejemplar 2026, en reconocimiento a su destacada participación, liderazgo y compromiso voluntario en el desarrollo de iniciativas estudiantiles de la sección. El certificado se entregó el 4 de diciembre de 2026 en la Universidad de La Salle, en Bogotá.\n\nEl premio reconoce su trabajo como presidente: la reestructuración de la rama en capítulos y grupos de afinidad, la apertura del capítulo Computer Society, y eventos como TestLab, LegalHack, Ellas Transforman y el Bootcamp de Directivos IEEE Colombia 2026, del que Icesi fue sede para el suroccidente.",
   },
   {
     slug: "rnr-2026-mejor-pagina-web",
