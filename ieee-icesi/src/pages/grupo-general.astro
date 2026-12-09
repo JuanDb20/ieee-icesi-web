@@ -16,6 +16,13 @@ import fJunta from "../assets/gallery/grupo-general/junta-directiva.jpg";
 import fComunidad from "../assets/gallery/grupo-general/comunidad-y-alianzas.jpg";
 import fInnovacion from "../assets/gallery/grupo-general/innovacion-y-desarrollo.jpg";
 import fMarketing from "../assets/gallery/grupo-general/marketing-e-identidad.jpg";
+import { committeeThemes, juntaShoot, TRADEMARK_NOTE } from "../data/committeeThemes";
+const collages = [
+  { src: juntaShoot.collage, label: "Junta Directiva", game: juntaShoot.inspiredBy },
+  ...Object.values(committeeThemes)
+    .filter((t) => t.collage)
+    .map((t) => ({ src: t.collage!, label: t.title, game: t.inspiredBy!, href: `/comites/${t.slug}` })),
+];
 
 const shoot = [
   { src: fJunta, label: "Junta Directiva" },
@@ -88,6 +95,19 @@ const activeCommittees = committees
   <section class="gg-committees">
     <div class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
       <h2 class="gg-h2">Sesión de fotos 2026</h2>
+      <p class="gg-shoot-intro">Cada comité tomó la estética de un juego de la saga Grand Theft Auto.</p>
+      <div class="gg-collages">
+        {
+          collages.map((c) => (
+            <figure>
+              <Image src={c.src} alt={`${c.label}: inspirado en ${c.game}`} widths={[500, 900]} sizes="(max-width: 800px) 90vw, 40vw" />
+              <figcaption>
+                {c.label} · inspirado en {c.game}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
       <div class="gg-shoot">
         {
           shoot.map((f) => (
@@ -98,6 +118,7 @@ const activeCommittees = committees
           ))
         }
       </div>
+      <p class="gg-tm">{TRADEMARK_NOTE}</p>
     </div>
   </section>
 </Layout>
@@ -201,6 +222,39 @@ const activeCommittees = committees
     border-radius: 999px;
     font-size: 14px;
   }
+  .gg-shoot-intro {
+    margin-top: 6px;
+    color: var(--hero-text-muted);
+  }
+  .gg-collages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 860px;
+    margin: 18px 0 28px;
+  }
+  .gg-collages figure {
+    margin: 0;
+  }
+  .gg-collages :global(img) {
+    width: 100%;
+    border-radius: 10px;
+  }
+  .gg-collages figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .gg-tm {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  @media (max-width: 640px) {
+    .gg-collages {
+      grid-template-columns: 1fr;
+    }
+  }
   .gg-shoot {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,7 +276,40 @@ const activeCommittees = committees
     color: var(--hero-text-muted);
   }
   @media (max-width: 800px) {
-    .gg-shoot {
+    .gg-shoot-intro {
+    margin-top: 6px;
+    color: var(--hero-text-muted);
+  }
+  .gg-collages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 860px;
+    margin: 18px 0 28px;
+  }
+  .gg-collages figure {
+    margin: 0;
+  }
+  .gg-collages :global(img) {
+    width: 100%;
+    border-radius: 10px;
+  }
+  .gg-collages figcaption {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .gg-tm {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  @media (max-width: 640px) {
+    .gg-collages {
+      grid-template-columns: 1fr;
+    }
+  }
+  .gg-shoot {
       grid-template-columns: 1fr;
     }
   }
