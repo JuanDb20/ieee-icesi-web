@@ -249,6 +249,8 @@ export const team: TeamMember[] = [
   {
     id: "sara-lucia-diaz-puerta",
     name: "Sara Lucía Díaz Puerta",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/saraluciadiazpuerta/",
     role: "Miembro",
     chapters: ["comsoc"],
   },

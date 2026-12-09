@@ -67,6 +67,25 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "sara-lucia-diaz-puerta": {
+    areas: ["Desarrollo de software"],
+    resumen:
+      "Ingeniera de software con habilidades técnicas y blandas sólidas. Se adapta a distintos entornos de trabajo y se enfoca en entregar proyectos a tiempo y de forma organizada; como líder distribuye las tareas según las fortalezas de cada persona del equipo.",
+    experiencia: [
+      { cargo: "Software Engineer", lugar: "Truora Inc.", periodo: "2026 – hoy" },
+      {
+        cargo: "Monitora académica del Departamento de TIC y de Ingeniería de Software I",
+        lugar: "Universidad Icesi",
+        periodo: "2024 – 2026",
+        detalle: "Estrategias de estudio personalizadas, tutorías y retroalimentación de las actividades del curso.",
+      },
+      { cargo: "Monitora de Algoritmos y Programación I", lugar: "Universidad Icesi", periodo: "2023" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2027" }],
+    certificaciones: [{ nombre: "Scrum Foundation Professional Certification (SFPC)" }, { nombre: "10x Builders: Code" }],
+    habilidades: ["Scala", "Resolución de problemas", "Aprendizaje activo", "Liderazgo", "Scrum"],
+    actualizado: "2026-12",
+  },
   "miguel-correa": {
     areas: ["Energía y sostenibilidad"],
     resumen: "Estudiante de Ingeniería en Energía Inteligente y líder del Comité de Innovación y Desarrollo del Grupo General de la rama.",
