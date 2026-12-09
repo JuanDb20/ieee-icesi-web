@@ -28,6 +28,8 @@ export const AREAS = [
   "Ciencias de la vida",
   "Legal Tech",
   "Marketing y comunicación",
+  "Energía y sostenibilidad",
+  "Arte digital y multimedia",
 ] as const;
 
 export interface CV {
@@ -64,6 +66,83 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "david-esteban-dulce": {
+    areas: ["Desarrollo de software", "Datos e IA", "Nube y DevOps"],
+    resumen:
+      "Ingeniero de software con 4 años de experiencia llevando sistemas de la idea a los ingresos. Especializado en backend con Go y Java, ingeniería de IA e infraestructura en la nube. Hoy construye sistemas agénticos en Mercado Libre.",
+    experiencia: [
+      { cargo: "Software Engineer", lugar: "Mercado Libre", periodo: "2026 – hoy", detalle: "Reconstruyendo la búsqueda para la era de la IA." },
+      {
+        cargo: "Software Engineer",
+        lugar: "BIODITAL SAS",
+        periodo: "2024 – 2026",
+        detalle:
+          "ERP con IA y RAG; redujo un 86 % los costos de hosting y correo migrando a Cloudflare y Zoho Mail; infraestructura on-premise segura.",
+      },
+      {
+        cargo: "Software Engineer y cofundador",
+        lugar: "Startup pre-seed",
+        periodo: "2023 – 2024",
+        detalle: "Plataforma de alertas de emergencia: arquitectura móvil, APIs, tiempo real y CI/CD.",
+      },
+      {
+        cargo: "Desarrollador web y de software",
+        lugar: "Freelance",
+        periodo: "2023",
+        detalle: "Herramienta de gestión (inventario, ventas, logística y nómina) que redujo un 73 % los gastos anuales de TI de un cliente.",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería Telemática", lugar: "Universidad Icesi", periodo: "2022 – 2027" }],
+    proyectos: [{ nombre: "Sitio personal", url: "https://ddulce.app" }],
+    habilidades: ["Go", "Java", "Next.js", "Amazon ECS", "IA agéntica", "RAG", "Cloudflare", "CI/CD"],
+    actualizado: "2026-12",
+  },
+  "andres-felipe-rivas-ospina": {
+    areas: ["Desarrollo de software", "Datos e IA", "Energía y sostenibilidad"],
+    resumen:
+      "Estudiante de Ingeniería de Sistemas e Ingeniería en Energía Inteligente que trabaja donde se cruzan el software, los datos y el sector energético: aplicaciones full-stack, automatización con IA, medición inteligente y proyectos solares.",
+    experiencia: [
+      {
+        cargo: "Asistente de migración y optimización de reportes, Área de Calidad",
+        lugar: "Universidad Icesi",
+        periodo: "2026 – hoy",
+        detalle: "Migración de reportes institucionales de Argos a Jaspersoft y validación de consultas SQL sobre Banner.",
+      },
+      { cargo: "Asistente de multimedios, soporte técnico", lugar: "Universidad Icesi", periodo: "2026 – hoy" },
+      { cargo: "Monitor de Ingeniería de Software I y Lenguajes de Programación", lugar: "Universidad Icesi", periodo: "2025 – 2026" },
+      {
+        cargo: "Desarrollador de automatización de inventario y ventas",
+        lugar: "Sweet Vanessa",
+        periodo: "2025 – 2026",
+        detalle: "Sistema que detecta diferencias entre inventario esperado y contado, y redujo pérdidas.",
+      },
+    ],
+    formacion: [
+      { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2024 – 2030" },
+      { titulo: "Ingeniería en Energía Inteligente", lugar: "Universidad Icesi", periodo: "2024 – 2030" },
+    ],
+    proyectos: [
+      { nombre: "PRACE", detalle: "Protocolo andino de resiliencia ante crisis energéticas (interconexión Colombia–Ecuador)" },
+      { nombre: "Gateway Modbus RTU a UDP/IP", detalle: "Red RS-485 con varios medidores de energía y medidores AMI por DLMS/COSEM" },
+      { nombre: "Biblioteca comunitaria solar en Bahía Málaga", detalle: "Diseño fotovoltaico con PV*SOL, HOMER y PowerFactory" },
+      { nombre: "Repositorios", url: "https://github.com/MekiahxAndres" },
+    ],
+    habilidades: ["React", "TypeScript", "Node.js", "Spring Boot", "PostgreSQL", "Python", "MATLAB", "PowerFactory", "Scrum (Product Owner)"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "C1" },
+      { idioma: "Francés", nivel: "B1" },
+    ],
+    actualizado: "2026-12",
+  },
+  "andres-felipe-valencia": {
+    areas: ["Arte digital y multimedia", "Desarrollo de software"],
+    resumen:
+      "Creador multifacético: le apasiona explorar y conectar el arte digital, la música, la animación y el desarrollo web interactivo. Publica su trabajo como Vulpium (TWFoxcrack).",
+    proyectos: [{ nombre: "Vulpium: arte, código y música", detalle: "Su portafolio y hub de proyectos", url: "https://twfoxcrack.com" }],
+    habilidades: ["Dibujo digital", "Producción musical", "Animación y video", "Programación web", "Redes sociales"],
+    actualizado: "2026-12",
+  },
   "luis-felipe-cadena-cortes": {
     areas: ["Desarrollo de software", "Datos e IA", "Marketing y comunicación"],
     resumen:
