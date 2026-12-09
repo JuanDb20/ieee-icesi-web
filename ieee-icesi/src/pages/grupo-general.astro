@@ -9,6 +9,8 @@ import BoardSection from "../components/sections/BoardSection.astro";
 import { GENERAL_GROUP, generalBoard, advisorsOf } from "../data/structure";
 import { committees, team, belongsTo } from "../data/team";
 import { BRANCH } from "../data/branch";
+import ChapterBuild from "../components/chapters/ChapterBuild.astro";
+import { branchLogo } from "../data/icesiLogos";
 import { Image } from "astro:assets";
 import fJunta from "../assets/gallery/grupo-general/junta-directiva.jpg";
 import fComunidad from "../assets/gallery/grupo-general/comunidad-y-alianzas.jpg";
@@ -30,6 +32,9 @@ const activeCommittees = committees
 
 <Layout title={GENERAL_GROUP.name} description={GENERAL_GROUP.description}>
   <section class="gg-hero">
+    <div class="gg-build">
+      <ChapterBuild art="gateway" logo={branchLogo} accent="#00629b" accentDark="#5ab0e6" accent2="#00a3e0" />
+    </div>
     <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
       <a href="/estructura" class="gg-back">← Cómo está organizada la rama</a>
       <div class="mt-6 mb-4 border-l-[3px] border-ieee-blue pl-3">
@@ -47,8 +52,8 @@ const activeCommittees = committees
           en lo que necesiten.
         </li>
         <li>
-          <strong>Organizas los eventos de la rama.</strong> Desde sus comités salen los eventos que
-          reúnen a todos.
+          <strong>Eliges tu comité.</strong> Comunidad y Alianzas, Innovación y Desarrollo, o Marketing
+          e Identidad: ahí aportas según lo que te mueve.
         </li>
       </ul>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -98,6 +103,38 @@ const activeCommittees = committees
 </Layout>
 
 <style>
+  .gg-hero {
+    position: relative;
+  }
+  .gg-build {
+    position: absolute;
+    top: 50%;
+    right: max(24px, calc((100vw - 1280px) / 2 + 24px));
+    z-index: 1;
+    width: min(42%, 560px);
+    transform: translateY(-50%);
+  }
+  @media (min-width: 1024px) {
+    .gg-title,
+    .gg-lead,
+    .gg-points {
+      max-width: min(40rem, 50vw) !important;
+    }
+  }
+  @media (max-width: 1023px) {
+    .gg-hero {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .gg-build {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: min(100%, 460px);
+      margin: 0 auto 24px;
+      transform: none;
+    }
+  }
   .gg-hero,
   .gg-committees {
     background: var(--hero-bg);

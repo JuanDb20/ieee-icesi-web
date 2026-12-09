@@ -5,16 +5,33 @@
  */
 import { getImage } from "astro:assets";
 import type { Chapter } from "../../data/chapters";
-import { icesiLogos } from "../../data/icesiLogos";
+import { icesiLogos, type ThemedLogo } from "../../data/icesiLogos";
 
 interface Props {
-  chapter: Chapter;
+  /** Capítulo (toma tema, colores y logo de ahí)… */
+  chapter?: Chapter;
+  /** …o valores sueltos, p. ej. para el Grupo General. */
+  art?: string;
+  logo?: ThemedLogo;
+  accent?: string;
+  accentDark?: string;
+  accent2?: string;
+  label?: string;
   class?: string;
 }
-const { chapter, class: cls } = Astro.props;
-const logos = icesiLogos[chapter.slug];
-const light = logos ? await getImage({ src: logos.color, width: 1100, format: "webp" }) : null;
-const dark = logos ? await getImage({ src: logos.blanco, width: 1100, format: "webp" }) : null;
+const p = Astro.props;
+const cls = p.class;
+const art = p.art ?? p.chapter?.art;
+const accent = p.accent ?? p.chapter?.accent;
+const accentDark = p.accentDark ?? p.chapter?.accentDark;
+const accent2 = p.accent2 ?? p.chapter?.accent2;
+const label = p.label ?? (p.chapter ? `Logo de ${p.chapter.fullName} · Universidad Icesi` : "Universidad Icesi · IEEE Student Branch");
+const logos = p.logo ?? (p.chapter ? icesiLogos[p.chapter.slug] : undefined);
+// Los SVG se pasan tal cual (el canvas los dibuja nítidos); los PNG se optimizan.
+const toSrc = async (img: ImageMetadata) =>
+  img.format === "svg" ? { src: img.src } : await getImage({ src: img, width: 1100, format: "webp" });
+const light = logos ? await toSrc(logos.color) : null;
+const dark = logos ? await toSrc(logos.blanco) : null;
 ---
 
 {
@@ -22,14 +39,14 @@ const dark = logos ? await getImage({ src: logos.blanco, width: 1100, format: "w
     <canvas
       class:list={["chb", cls]}
       data-chapter-build
-      data-art={chapter.art}
+      data-art={art}
       data-logo={light.src}
       data-logo-dark={dark.src}
-      data-accent={chapter.accent}
-      data-accent-dark={chapter.accentDark}
-      data-accent2={chapter.accent2}
+      data-accent={accent}
+      data-accent-dark={accentDark}
+      data-accent2={accent2}
       role="img"
-      aria-label={`Logo de ${chapter.fullName} · Universidad Icesi`}
+      aria-label={label}
       title="Toca para verlo de nuevo"
     />
   )
