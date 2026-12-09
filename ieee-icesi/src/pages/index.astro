@@ -11,6 +11,7 @@ import EventsSection from "../components/sections/EventsSection.astro";
 import CommunityMosaic from "../components/CommunityMosaic.astro";
 import MembershipMerch from "../components/sections/MembershipMerch.astro";
 import RankingSection from "../components/sections/RankingSection.astro";
+import TalentTeaser from "../components/sections/TalentTeaser.astro";
 import InstagramFeed from "../components/sections/InstagramFeed.astro";
 import FeaturedEventBanner from "../components/FeaturedEventBanner.astro";
 import { events } from "../data/events";
@@ -34,6 +35,7 @@ const featured = events.find((e) => e.featured);
 >
   <Hero />
   <AboutUsVideo videoId="msCpKC7yhhU" />
+  <TalentTeaser />
   {
     featured && (
       <section class="mx-auto max-w-screen-xl px-6 pt-12 lg:px-12">
