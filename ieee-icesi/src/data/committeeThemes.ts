@@ -2,11 +2,14 @@
 // Cada comité del Grupo General tiene su página (/comites/<slug>) con la
 // estética de su sesión de fotos 2026 (inspirada en videojuegos de mundo
 // abierto): color de luz, tipografía y póster de portada.
-// Solo colores y fuentes libres (OFL); ningún logo ni marca de terceros.
+// Las piezas "Inspirado en" son las que la rama publicó en Instagram; se
+// muestran con fines educativos y con el crédito a la marca original.
 import junta from "../assets/committees/junta-directiva.jpg";
 import comunidad from "../assets/committees/comunidad-alianzas.jpg";
 import innovacion from "../assets/committees/innovacion-desarrollo.jpg";
 import marketing from "../assets/committees/marketing-identidad.jpg";
+import juntaCollage from "../assets/committees/junta-directiva-collage.jpg";
+import innovacionCollage from "../assets/committees/innovacion-desarrollo-collage.jpg";
 
 export interface CommitteeTheme {
   slug: string;
@@ -21,7 +24,15 @@ export interface CommitteeTheme {
   bg2: string; // segundo tono del degradado
   accent: string; // color de la luz
   ink: string; // color del contorno / sombra del título
+  /** Juego en el que se inspiró la sesión de fotos */
+  inspiredBy?: string;
+  /** Collage "Inspirado en" publicado en Instagram */
+  collage?: ImageMetadata;
 }
+
+/** Aviso de marca: la rama no está afiliada a Rockstar Games. */
+export const TRADEMARK_NOTE =
+  "Grand Theft Auto y sus logotipos son marcas de Take-Two Interactive / Rockstar Games. Sesión de fotos con fines educativos y sin ánimo de lucro, sin afiliación ni patrocinio.";
 
 export const committeeThemes: Record<string, CommitteeTheme> = {
   "comunidad-alianzas": {
@@ -49,6 +60,8 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     bg2: "#0b2a63",
     accent: "#3ea2ff",
     ink: "#000000",
+    inspiredBy: "Grand Theft Auto V",
+    collage: innovacionCollage,
   },
   "marketing-identidad": {
     slug: "marketing-identidad",
@@ -67,3 +80,7 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
 
 /** Póster de la junta del Grupo General (sesión 2026). */
 export const juntaPoster = junta;
+export const juntaShoot = {
+  inspiredBy: "Grand Theft Auto: Liberty City Stories",
+  collage: juntaCollage,
+};

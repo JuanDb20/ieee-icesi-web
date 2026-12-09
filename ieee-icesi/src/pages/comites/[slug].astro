@@ -7,7 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { committees, team, belongsTo, roleIn, personSlug } from "../../data/team";
 import { photoFor } from "../../data/photos";
-import { committeeThemes } from "../../data/committeeThemes";
+import { committeeThemes, TRADEMARK_NOTE } from "../../data/committeeThemes";
 import { initials } from "../../data/structure";
 
 export function getStaticPaths() {
@@ -83,6 +83,25 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
             ))
           }
         </div>
+
+        {
+          t.collage && (
+            <div class="cm-inspired">
+              <div class="cm-inspired-img">
+                <Image src={t.collage} alt={`Comité de ${t.title}: sesión de fotos inspirada en ${t.inspiredBy}`} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 38vw" />
+              </div>
+              <div>
+                <p class="cm-kicker">Sesión de fotos 2026</p>
+                <h2 class="cm-h2">Inspirado en {t.inspiredBy}</h2>
+                <p class="cm-lead">
+                  Para la sesión de fotos del Grupo General, cada comité tomó la estética de un juego de la saga. Esta página
+                  sigue esa misma línea: color, luz y tipografía.
+                </p>
+                <p class="cm-tm">{TRADEMARK_NOTE}</p>
+              </div>
+            </div>
+          )
+        }
 
         <div class="cm-others">
           <span>Otros comités:</span>
@@ -242,6 +261,31 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
   .cm-role {
     font-size: 14px;
     color: var(--ac);
+  }
+  .cm-inspired {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 40px;
+    align-items: center;
+    margin-top: 64px;
+  }
+  .cm-inspired-img :global(img) {
+    width: 100%;
+    border: 6px solid #0a0a0a;
+    border-radius: 6px;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+  }
+  .cm-tm {
+    margin-top: 16px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  @media (max-width: 900px) {
+    .cm-inspired {
+      grid-template-columns: 1fr;
+    }
   }
   .cm-others {
     display: flex;
