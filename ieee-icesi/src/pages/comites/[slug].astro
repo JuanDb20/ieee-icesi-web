@@ -120,6 +120,12 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
     font-display: swap;
   }
   @font-face {
+    font-family: "UnifrakturMaguntia";
+    src: url("/fonts/unifraktur-maguntia-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
     font-family: "Kaushan Script";
     src: url("/fonts/kaushan-script-400.woff2") format("woff2");
     font-weight: 400;
@@ -164,6 +170,14 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
     -webkit-text-stroke: 0.08em var(--ac);
     paint-order: stroke fill;
     text-shadow: 0 0.06em 0 var(--ink), 0 0 30px color-mix(in srgb, var(--ac) 70%, transparent);
+  }
+  .cm--gothic .cm-title {
+    font-family: "UnifrakturMaguntia", serif !important;
+    font-size: clamp(3.2rem, 7.5vw, 5.8rem);
+    line-height: 1.05;
+    -webkit-text-stroke: 0.07em #000;
+    paint-order: stroke fill;
+    text-shadow: 0 0.06em 0 #000, 0 0 36px color-mix(in srgb, var(--ac) 50%, transparent);
   }
   .cm-tagline {
     margin-top: 18px;
