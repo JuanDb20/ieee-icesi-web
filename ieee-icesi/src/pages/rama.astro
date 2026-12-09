@@ -8,6 +8,7 @@
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/ui/Button.astro";
 import BoardSection from "../components/sections/BoardSection.astro";
+import CareersSection from "../components/sections/CareersSection.astro";
 import ThemedLogo from "../components/ThemedLogo.astro";
 import { branchBoard, advisorsOf } from "../data/structure";
 import { chapters } from "../data/chapters";
@@ -76,6 +77,8 @@ const stats = [
     advisors={advisorsOf("rama")}
     intro="La forman el presidente, vicepresidente, secretario, tesorero y webmaster de la rama, junto con los presidentes de cada capítulo técnico y grupo de afinidad. Toca una foto para ver su perfil."
   />
+
+  <CareersSection />
 
   <section class="rm rm-units">
     <div class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
