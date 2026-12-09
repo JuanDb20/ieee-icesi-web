@@ -187,7 +187,7 @@ function isActiveLink(href: string) {
                 <li>
                   <a
                     href={link.href}
-                    class:list={["nav-link", { "nav-link--active": isActive }]}
+                    class:list={["nav-link", { "nav-link--active": isActive, "nav-link--talent": link.href === "/talento" }]}
                     aria-current={isActive ? "page" : undefined}
                   >
                     {link.label}
@@ -346,6 +346,21 @@ function isActiveLink(href: string) {
   }
 
   /* Fondo del menú móvil (solo en móvil) */
+  /* Talento: destacado con un punto cian (es la sección para reclutadores) */
+  .nav-link--talent {
+    position: relative;
+  }
+  .nav-link--talent::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00b5e2;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #00b5e2 25%, transparent);
+  }
   .nav-menu-mobile {
     background-color: var(--nav-bg);
   }

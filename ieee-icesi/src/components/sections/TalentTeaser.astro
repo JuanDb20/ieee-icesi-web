@@ -1,0 +1,193 @@
+---
+/**
+ * Llamado al directorio "Talento IEEE ICESI" (/talento) en la página de inicio.
+ * Muestra a algunos miembros con hoja de vida y las cifras del directorio.
+ */
+import { Image } from "astro:assets";
+import { team, personSlug } from "../../data/team";
+import { cvOf, AREAS } from "../../data/cv";
+import { photoFor, linkedinPhoto } from "../../data/photos";
+
+const withCv = team
+  .map((p) => ({ p, cv: cvOf(personSlug(p)), photo: linkedinPhoto(p) ?? photoFor(p) }))
+  .filter((x) => x.cv && x.photo);
+const featured = withCv.slice(0, 4);
+const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
+---
+
+<section class="tt">
+  <div class="mx-auto max-w-screen-xl px-6 py-10 lg:px-12">
+    <div class="tt-panel">
+      <div class="tt-copy">
+        <p class="tt-kicker">Para empresas y reclutadores</p>
+        <h2 class="tt-title">Talento IEEE ICESI</h2>
+        <p class="tt-lead">
+          Conoce a nuestros miembros: estudiantes de ingeniería, ciencias, negocios y humanidades que lideran capítulos, organizan eventos y
+          construyen proyectos. Filtra por carrera, área o habilidad y revisa su hoja de vida.
+        </p>
+        <ul class="tt-areas">
+          {areas.map((a) => (
+            <li><a href={`/talento?area=${encodeURIComponent(a)}`}>{a}</a></li>
+          ))}
+        </ul>
+        <div class="tt-ctas">
+          <a href="/talento" class="tt-btn">Explorar el directorio →</a>
+          <a href="/contact" class="tt-btn tt-btn--ghost">Publicar una oportunidad</a>
+        </div>
+      </div>
+      <a href="/talento" class="tt-cards" aria-label="Ver el directorio de talento">
+        {
+          featured.map((x, i) => (
+            <span class="tt-card" style={`--i:${i}`}>
+              <Image src={x.photo!} alt="" width={120} height={120} />
+              <span>
+                <b>{x.p.name.split(" ").slice(0, 2).join(" ")}</b>
+                <small>{x.p.career}</small>
+                <em>{x.cv!.areas?.[0]}</em>
+              </span>
+            </span>
+          ))
+        }
+        <span class="tt-more">{team.length} perfiles · {withCv.length} con hoja de vida</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tt {
+    background: var(--hero-bg);
+  }
+  .tt-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+    padding: clamp(28px, 4vw, 52px);
+    border-radius: 24px;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgba(0, 181, 226, 0.35), transparent 60%),
+      linear-gradient(135deg, #00629b 0%, #003a63 100%);
+    color: #fff;
+    overflow: hidden;
+  }
+  .tt-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9fe3ff;
+  }
+  .tt-title {
+    margin: 8px 0 0;
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    line-height: 1.05;
+    color: #fff;
+  }
+  .tt-lead {
+    max-width: 34rem;
+    margin-top: 14px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .tt-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tt-areas a {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    font-size: 13px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .tt-areas a:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+  .tt-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .tt-btn {
+    padding: 12px 22px;
+    border: 1.5px solid #fff;
+    border-radius: 999px;
+    background: #fff;
+    font-weight: 600;
+    color: #00629b;
+    text-decoration: none;
+  }
+  .tt-btn--ghost {
+    background: transparent;
+    color: #fff;
+  }
+  .tt-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .tt-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #12202c;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.6);
+    transform: translateX(calc(var(--i) * 14px));
+    transition: transform 0.3s;
+  }
+  .tt-cards:hover .tt-card {
+    transform: translateX(0);
+  }
+  .tt-card :global(img) {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .tt-card span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .tt-card b {
+    font-size: 15px;
+  }
+  .tt-card small {
+    font-size: 12.5px;
+    color: #5a6874;
+  }
+  .tt-card em {
+    margin-top: 2px;
+    font-size: 12px;
+    font-style: normal;
+    color: #00629b;
+  }
+  .tt-more {
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  @media (max-width: 900px) {
+    .tt-panel {
+      grid-template-columns: 1fr;
+    }
+    .tt-card {
+      transform: none;
+    }
+  }
+</style>
