@@ -434,6 +434,7 @@ export const team: TeamMember[] = [
   {
     id: "natalia-delgado",
     name: "Natalia Delgado",
+    career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Tesorera" }],
   },

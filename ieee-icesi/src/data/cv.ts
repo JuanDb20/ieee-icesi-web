@@ -49,6 +49,27 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "natalia-delgado": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas apasionada por la innovación tecnológica, con ganas de explorar la industria tech, movida por la curiosidad y el aprendizaje activo.",
+    experiencia: [
+      { cargo: "Líder del comité de comunicaciones", lugar: "IEEE WIE Icesi", periodo: "2025 – hoy" },
+      { cargo: "Practicante de finanzas", lugar: "Universidad Icesi", periodo: "2023 – 2024" },
+      { cargo: "Agente de servicio al cliente", lugar: "Alorica", periodo: "2023" },
+    ],
+    formacion: [
+      { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – 2028" },
+      { titulo: "Data Analytics", lugar: "Coderhouse", periodo: "2022" },
+      { titulo: "UX & UI Design", lugar: "Coderhouse", periodo: "2022" },
+    ],
+    certificaciones: [{ nombre: "Forward Program", emisor: "McKinsey.org" }],
+    habilidades: ["Microsoft Excel", "UX/UI", "Análisis de datos", "Servicio al cliente"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Profesional completo" },
+    ],
+    actualizado: "2026-12",
+  },
   "juan-diego-balanta-molina": {
     resumen:
       "Desarrollador de software enfocado en Legal Tech: tecnología que acerca la justicia y los servicios legales a las personas. Cree que el mayor potencial del derecho y la ingeniería de sistemas aparece cuando trabajan juntos al servicio de la sociedad. Investiga cómo la IA generativa afecta la forma en que los estudiantes aprenden a programar.",
