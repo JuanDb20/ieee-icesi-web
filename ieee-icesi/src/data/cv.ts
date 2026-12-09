@@ -26,6 +26,7 @@ export interface CV {
   certificaciones?: { nombre: string; emisor?: string; anio?: string }[];
   habilidades?: string[];
   idiomas?: { idioma: string; nivel: string }[];
+  reconocimientos?: string[];
   /** true si existe public/cv/<slug>.pdf */
   pdf?: boolean;
   /** Fecha de la última actualización, ej. "2026-12" */
@@ -47,12 +48,181 @@ EJEMPLO (copiar dentro de `cvs`):
   },
 */
 
-export const cvs: Record<string, CV> = {};
+export const cvs: Record<string, CV> = {
+  "laura-fernandez-arango": {
+    resumen:
+      "Estudiante de Ingeniería Industrial con formación en optimización de procesos, modelado cuantitativo y gestión de operaciones. Hace parte de un semillero de investigación en astrobiología y modelado computacional. Le interesan la cadena de suministro, la investigación de operaciones y el modelado de datos.",
+    experiencia: [
+      { cargo: "Vicepresidenta", lugar: "Rama Estudiantil IEEE Icesi", periodo: "2026 – hoy" },
+      {
+        cargo: "Monitora de Estadística Aplicada I y II, Optimización y Gestión Humana",
+        lugar: "Universidad Icesi",
+        periodo: "2026 – hoy",
+        detalle: "Monitorías académicas y de atracción y selección en gestión humana.",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería Industrial", lugar: "Universidad Icesi", periodo: "2024 – hoy" }],
+    proyectos: [
+      { nombre: "Optimización de inventarios", detalle: "Modelos EOQ" },
+      { nombre: "Programación de distribución", detalle: "Métodos de Vogel y MODI" },
+      { nombre: "Modelado estadístico y visualización de datos", detalle: "Regresión múltiple con Python" },
+    ],
+    habilidades: ["Optimización", "Investigación de operaciones", "Bases de datos", "Python", "Gestión del talento"],
+    actualizado: "2026-12",
+  },
+  "alejandro-osejo-ochoa": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas interesado en desarrollo de software, ciencia de datos, inteligencia artificial y arquitectura de sistemas. Le apasiona crear soluciones eficientes, seguras y escalables y aplicar metodologías ágiles. Ha recibido reconocimientos por excelencia académica en varios semestres.",
+    experiencia: [
+      { cargo: "Secretario", lugar: "Rama Estudiantil IEEE Icesi", periodo: "2026 – hoy" },
+      { cargo: "Monitor académico de multimedios", lugar: "Universidad Icesi" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2027" }],
+    certificaciones: [{ nombre: "Scrum Foundation" }, { nombre: "Introduction to MongoDB" }, { nombre: "Participación en ORALIA VIII" }],
+    habilidades: ["Java", "Python", "Spring Boot", "SQL", "PostgreSQL", "MongoDB", "Google Cloud", "Machine learning"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Profesional" },
+      { idioma: "Portugués", nivel: "Básico" },
+    ],
+    reconocimientos: ["Reconocimientos por excelencia académica en varios semestres"],
+    actualizado: "2026-12",
+  },
+  "alejandro-londono": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas con experiencia diseñando y construyendo aplicaciones web y móviles a la medida, automatización de procesos y prácticas DevOps con tecnologías modernas y escalables.",
+    experiencia: [
+      { cargo: "Tesorero", lugar: "Rama Estudiantil IEEE Icesi", periodo: "2026 – hoy" },
+      { cargo: "DevOps Engineer", lugar: "Enube", periodo: "2026 – hoy" },
+      { cargo: "Fundador", lugar: "Armonika", periodo: "2026 – hoy" },
+      { cargo: "Software Engineer", lugar: "Mercado y Pagos", periodo: "2024 – hoy" },
+      {
+        cargo: "Monitor de cursos",
+        lugar: "Universidad Icesi",
+        periodo: "2022 – 2026",
+        detalle:
+          "Computación en Internet III, Computación y Estructuras Discretas II, Algoritmos y Programación I, Matemáticas para ingeniería e Introducción a la Ingeniería de Sistemas.",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2026" }],
+    certificaciones: [{ nombre: "Asistente KCD Colombia", anio: "2025" }],
+    habilidades: ["Django", "Express.js", "NestJS", "Next.js", "GraphQL", "Automatización", "DevOps"],
+    reconocimientos: ["Cuadro de honor de Icesi en los semestres I, II, III, IV y V"],
+    actualizado: "2026-12",
+  },
+  "maria-juliana-marin-shek": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas enfocada en desarrollo web front-end y diseño de interfaces. Empezó su camino en ingeniería electrónica y hoy construye productos web con buenas prácticas, calidad y mantenibilidad. Le gusta liderar, enseñar y aprender en equipo.",
+    experiencia: [
+      {
+        cargo: "WebMaster (Web & Digital Experience Lead)",
+        lugar: "Rama Estudiantil IEEE Icesi",
+        periodo: "2025 – hoy",
+        detalle:
+          "Lidera el diseño y desarrollo del sitio oficial de la rama desde cero: arquitectura de información, UX/UI, front-end, rendimiento y accesibilidad.",
+      },
+    ],
+    formacion: [
+      { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – 2028" },
+      { titulo: "Certified Tech Developer", lugar: "Digital House", periodo: "2021 – 2024" },
+      { titulo: "Ingeniería Eléctrica y Electrónica", lugar: "Universidad del Valle", periodo: "2020 – 2023" },
+    ],
+    proyectos: [{ nombre: "Portafolio de diseño", url: "https://www.behance.net/mariajmarins" }],
+    certificaciones: [
+      { nombre: "IEEE Computer Society 80th Anniversary – Member" },
+      { nombre: "CRUD Operations in MongoDB" },
+      { nombre: "Python Essentials 1" },
+      { nombre: "Principiante en Programación y Business Agility", emisor: "Oracle Next Education" },
+      { nombre: "Inglés B1", emisor: "Michigan Master" },
+    ],
+    habilidades: ["Astro", "Tailwind CSS", "JavaScript", "Figma", "UI design", "Git", "Python", "Java", "Metodologías ágiles"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Profesional" },
+    ],
+    reconocimientos: ["2.º lugar en TADHack Colombia 2021"],
+    actualizado: "2026-12",
+  },
+  "samuel-barona": {
+    resumen:
+      "Estudiante de Ingeniería Telemática interesado en telecomunicaciones, redes, nube y DevOps: GPON, FTTH, Ansible, infraestructura como código, Kubernetes, AWS, Azure y GCP.",
+    experiencia: [
+      { cargo: "Presidente", lugar: "IEEE ComSoc Icesi", periodo: "2026 – hoy" },
+      { cargo: "Embajador IEEE Day", lugar: "IEEE", periodo: "2026 – hoy" },
+      { cargo: "Estudiante en prácticas", lugar: "Vortexbird", periodo: "2026 – hoy" },
+      { cargo: "Estudiante voluntario", lugar: "IEEE", periodo: "2024 – hoy" },
+    ],
+    formacion: [{ titulo: "Ingeniería Telemática", lugar: "Universidad Icesi", periodo: "2022 – 2027" }],
+    certificaciones: [
+      { nombre: "AWS Academy Graduate – Cloud Foundations", emisor: "AWS" },
+      { nombre: "AWS Academy Graduate – Cloud Architecting", emisor: "AWS" },
+      { nombre: "CCNA: Switching, Routing, and Wireless Essentials", emisor: "Cisco" },
+      { nombre: "Humanitarian Technology and Technology for Impact", emisor: "IEEE" },
+    ],
+    habilidades: ["Redes", "Telecomunicaciones", "Ansible", "Kubernetes", "AWS", "Azure", "GCP", "DevOps"],
+    actualizado: "2026-12",
+  },
+  "catalina-aguirre-arroyo": {
+    resumen:
+      "Estudiante de Biología que aplica métodos cuantitativos y computacionales para entender sistemas biológicos e industriales, desde la transmisión de enfermedades hasta procesos agrícolas y líneas de producción. Trabaja en la intersección entre biología, ciencia de datos y mejora de procesos.",
+    experiencia: [
+      { cargo: "Chairperson", lugar: "IEEE WIE Icesi", periodo: "2026 – hoy" },
+      { cargo: "Asistente de investigación de pregrado", lugar: "Universidad Icesi", periodo: "2025 – hoy" },
+      {
+        cargo: "Monitora de Microbiología Industrial y de Biología Celular y Molecular",
+        lugar: "Universidad Icesi",
+        periodo: "2025 – 2026",
+      },
+      {
+        cargo: "Pasante",
+        lugar: "Instituto de Investigación de Recursos Biológicos Alexander von Humboldt",
+        periodo: "2026",
+        detalle: "Estrategia de los canales de comunicación digital del SiB Colombia.",
+      },
+      { cargo: "Asistente de investigación de pregrado", lugar: "CIDEIM", periodo: "2025 – 2026" },
+    ],
+    formacion: [
+      {
+        titulo: "Biología (concentraciones en Conservación y Biología molecular / Biotecnología)",
+        lugar: "Universidad Icesi",
+        periodo: "2022 – 2027",
+      },
+    ],
+    certificaciones: [
+      { nombre: "Infectious Disease Transmission Models for Decision-Makers" },
+      { nombre: "Diagnóstico y manejo clínico del dengue" },
+      { nombre: "Foundations of GMP: Data Integrity and Computer System Validation" },
+      { nombre: "Tropical Parasitology: Protozoans, Worms, Vectors and Human Diseases" },
+      { nombre: "Code in Place", emisor: "PyLatino" },
+    ],
+    habilidades: ["Bioinformática", "Ciencia de datos", "R", "Python", "SQL", "Machine learning", "Lean Six Sigma", "Metodologías ágiles"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Nativo o bilingüe" },
+      { idioma: "Francés", nivel: "Básico" },
+    ],
+    actualizado: "2026-12",
+  },
+  "manuela-marin-millan": {
+    resumen:
+      "Estudiante de sexto semestre de Ingeniería de Sistemas interesada en desarrollo de software, automatización de procesos, inteligencia artificial y transformación digital. Ha desarrollado proyectos de software, bases de datos, desarrollo web y automatización.",
+    experiencia: [
+      { cargo: "Presidenta", lugar: "IEEE CIS Icesi", periodo: "2026 – hoy" },
+      { cargo: "Monitora personalizada de Ingeniería de Sistemas y monitora de Mercadeo", lugar: "Universidad Icesi", periodo: "2025 – hoy" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2024 – 2028" }],
+    habilidades: ["Desarrollo de software", "Bases de datos", "Desarrollo web", "Automatización de procesos"],
+    reconocimientos: ["Tres veces en el Cuadro de Honor de Icesi", "Beca Empresarial Tatiana María Mejía"],
+    actualizado: "2026-12",
+  },
+};
 
 export function cvOf(slug: string): CV | undefined {
   const cv = cvs[slug];
   if (!cv) return undefined;
   const has =
-    cv.resumen || cv.pdf || [cv.formacion, cv.experiencia, cv.proyectos, cv.certificaciones, cv.habilidades, cv.idiomas].some((l) => l?.length);
+    cv.resumen ||
+    cv.pdf ||
+    [cv.formacion, cv.experiencia, cv.proyectos, cv.certificaciones, cv.habilidades, cv.idiomas, cv.reconocimientos].some((l) => l?.length);
   return has ? cv : undefined;
 }

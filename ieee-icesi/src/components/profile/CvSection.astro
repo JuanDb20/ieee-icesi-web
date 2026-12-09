@@ -93,6 +93,21 @@ const hasTimeline = (cv.experiencia?.length ?? 0) + (cv.formacion?.length ?? 0) 
   }
 
   {
+    cv.reconocimientos?.length ? (
+      <>
+        <h3>Reconocimientos</h3>
+        <ul class="cv-list">
+          {cv.reconocimientos.map((r) => (
+            <li>
+              <span class="cv-t">{r}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null
+  }
+
+  {
     cv.certificaciones?.length ? (
       <>
         <h3>Certificaciones y cursos</h3>

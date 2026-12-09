@@ -113,6 +113,7 @@ const socials = [
       <div class="pf-body">
         <div class="pf-main">
           <!-- Sobre mí -->
+{(person.bio || !cv) && (
           <section class="pf-block">
             <h2>Sobre mí</h2>
             {
@@ -123,6 +124,7 @@ const socials = [
               )
             }
           </section>
+          )}
 
           <!-- Hoja de vida (src/data/cv.ts) -->
           {cv && <CvSection cv={cv} slug={slug} />}

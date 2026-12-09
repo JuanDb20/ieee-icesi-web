@@ -155,6 +155,7 @@ export const team: TeamMember[] = [
   {
     id: "vicepresidente-2026",
     name: "Laura Fernández Arango",
+    career: "Ingeniería Industrial",
     role: "Vicepresidenta",
     photo: vicePhoto,
     linkedin: "https://www.linkedin.com/in/laura-fernandez-2354823a7/",
@@ -164,6 +165,7 @@ export const team: TeamMember[] = [
   {
     id: "secretario-2026",
     name: "Alejandro Osejo Ochoa",
+    career: "Ingeniería de Sistemas",
     role: "Secretario",
     photo: secrePhoto,
     linkedin: "https://www.linkedin.com/in/aosejo/",
@@ -173,6 +175,7 @@ export const team: TeamMember[] = [
   {
     id: "tesorero-2026",
     name: "Alejandro Londoño",
+    career: "Ingeniería de Sistemas",
     role: "Tesorero",
     photo: treasPhoto,
     linkedin: "https://www.linkedin.com/in/alejandro-londo%C3%B1o-berm%C3%BAdez/",
@@ -182,6 +185,7 @@ export const team: TeamMember[] = [
   {
     id: "webmaster-2026",
     name: "Maria Juliana Marin Shek",
+    career: "Ingeniería de Sistemas",
     role: "WebMaster",
     photo: webPhoto,
     linkedin: "https://www.linkedin.com/in/maria-juliana-marin-shek/",
@@ -250,6 +254,7 @@ export const team: TeamMember[] = [
   {
     id: "manuela-marin-millan",
     name: "Manuela Marín Millán",
+    career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: [{ slug: "cis", role: "Presidenta" }],
   },
@@ -263,6 +268,7 @@ export const team: TeamMember[] = [
   {
     id: "samuel-barona",
     name: "Samuel Barona",
+    career: "Ingeniería Telemática",
     role: "Miembro",
     chapters: ["cs", { slug: "comsoc", role: "Presidente" }, "wie"],
   },
@@ -390,6 +396,7 @@ export const team: TeamMember[] = [
   {
     id: "catalina-aguirre-arroyo",
     name: "Catalina Aguirre Arroyo",
+    career: "Biología",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Presidenta" }],
   },
