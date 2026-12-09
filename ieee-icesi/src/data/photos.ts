@@ -12,9 +12,13 @@
 //     rama.jpg     → junta de la rama, Grupo General y Salón de Recuerdos
 //     cs.jpg, wie.jpg, comsoc.jpg, cis.jpg, pes.jpg, aes.jpg → en ese capítulo
 //     comunidad-alianzas.jpg, innovacion-desarrollo.jpg, marketing-identidad.jpg → en ese comité
+//     mini.jpg     → foto normal (sin editar) para las miniaturas cuando
+//                    perfil.jpg es un póster con texto
+//     poster-<comité>.jpg → póster de esa persona en la página de ese comité
 //   Formatos: .jpg .jpeg .png .webp. No hay que tocar ningún .ts.
 //
-// Si no hay foto para ese grupo se usa: perfil → la `photo` de team.ts → iniciales.
+// Miniaturas (photoFor): grupo → mini → perfil (póster) → `photo` de team.ts → iniciales.
+// Perfil y páginas de comité (posterFor): poster-<grupo> → grupo → perfil.
 // ============================================
 import type { ImageMetadata } from "astro";
 import { personSlug, type TeamMember } from "./team";
@@ -38,5 +42,12 @@ for (const [path, mod] of Object.entries(files)) {
  */
 export function photoFor(person: TeamMember, where = "perfil"): ImageMetadata | undefined {
   const mine = byPerson[personSlug(person)] ?? {};
-  return mine[where] ?? mine.perfil ?? person.photo;
+  return (where === "perfil" ? undefined : mine[where]) ?? mine.mini ?? mine.perfil ?? person.photo;
 }
+
+/** Foto grande (póster de Instagram) para el perfil y las páginas de comité. */
+export function posterFor(person: TeamMember, where = "perfil"): ImageMetadata | undefined {
+  const mine = byPerson[personSlug(person)] ?? {};
+  return mine[`poster-${where}`] ?? mine[where] ?? mine.perfil ?? mine.mini ?? person.photo;
+}
+

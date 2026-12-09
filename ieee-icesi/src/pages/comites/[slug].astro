@@ -6,7 +6,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import { committees, team, belongsTo, roleIn, personSlug } from "../../data/team";
-import { photoFor } from "../../data/photos";
+import { posterFor } from "../../data/photos";
 import { committeeThemes, TRADEMARK_NOTE } from "../../data/committeeThemes";
 import { initials } from "../../data/structure";
 
@@ -25,7 +25,7 @@ const rk = (r: string) => {
 };
 const members = team
   .filter((p) => belongsTo(p.committees, committee.slug))
-  .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: photoFor(p, committee.slug) }))
+  .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: posterFor(p, committee.slug) }))
   .sort((a, b) => rk(a.role) - rk(b.role) || a.p.name.localeCompare(b.p.name, "es"));
 const leaders = members.filter((m) => m.role !== "Miembro");
 const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
