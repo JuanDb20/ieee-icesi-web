@@ -49,6 +49,54 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "juan-diego-balanta-molina": {
+    resumen:
+      "Desarrollador de software enfocado en Legal Tech: tecnología que acerca la justicia y los servicios legales a las personas. Cree que el mayor potencial del derecho y la ingeniería de sistemas aparece cuando trabajan juntos al servicio de la sociedad. Investiga cómo la IA generativa afecta la forma en que los estudiantes aprenden a programar.",
+    experiencia: [
+      {
+        cargo: "Presidente",
+        lugar: "Rama Estudiantil IEEE Icesi",
+        periodo: "2026 – hoy",
+        detalle: "Lidera la junta directiva, la visión estratégica de la rama y su representación ante IEEE y la universidad. También preside el capítulo IEEE Computer Society.",
+      },
+      { cargo: "Embajador IEEE CS SYP TechX y líder del AWS Student Builder Group Icesi", lugar: "IEEE Computer Society · AWS", periodo: "2026 – hoy" },
+      {
+        cargo: "Software Developer Intern – Quality and Support",
+        lugar: "Seed Program, Universidad Icesi",
+        periodo: "2026 – hoy",
+        detalle: "Equipos Scrum: análisis de requerimientos, pruebas funcionales, corrección de errores, tickets y documentación.",
+      },
+      {
+        cargo: "Monitor académico",
+        lugar: "Universidad Icesi",
+        periodo: "2024 – 2026",
+        detalle: "Algoritmos y Programación I y II, Lógica y Argumentación, Matemáticas Aplicadas I y Álgebra y Funciones.",
+      },
+      { cargo: "Soporte de sistemas de información – Pruebas Saber 11", lugar: "Icfes (TK Logística)", periodo: "2025" },
+      { cargo: "Evaluador de datos para IA (UHRS)", lugar: "Microsoft", periodo: "2022 – 2024" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2024 – 2028" }],
+    proyectos: [
+      { nombre: "MiDerecho", detalle: "Herramienta con IA que acerca el acceso a la justicia a comunidades rurales" },
+      { nombre: "VIGÍA", detalle: "Plataforma de auditoría adversarial de sistemas de IA con trazabilidad jurídica" },
+    ],
+    reconocimientos: [
+      "1.er lugar – Premio Voluntario Estudiantil Ejemplar 2026, IEEE Sección Colombia",
+      "1.er lugar – Hackathon de Innovación Legal LINXCO 2026 (Asociación Cavelier del Derecho)",
+      "2.º lugar – Concurso Nacional de Legal Tech \"Germán Cavelier\" 2026",
+      "4.º lugar – Hackathon Legal Hurtado Gandini × Universidad Icesi 2026",
+      "Matrícula de honor en todos sus semestres en Icesi y beca de honor",
+    ],
+    certificaciones: [
+      { nombre: "Google Analytics Individual Qualification", emisor: "Google" },
+      { nombre: "Desarrollo Web: HTML y CSS" },
+      { nombre: "JavaScript Interactivo" },
+      { nombre: "Fundamentos de Python" },
+      { nombre: "Ciberseguridad en el Teletrabajo" },
+    ],
+    habilidades: ["Legal Tech", "Desarrollo de software", "Java", "Python", "QA y pruebas", "Scrum", "Liderazgo", "Planificación estratégica"],
+    actualizado: "2026-12",
+  },
   "laura-fernandez-arango": {
     resumen:
       "Estudiante de Ingeniería Industrial con formación en optimización de procesos, modelado cuantitativo y gestión de operaciones. Hace parte de un semillero de investigación en astrobiología y modelado computacional. Le interesan la cadena de suministro, la investigación de operaciones y el modelado de datos.",
