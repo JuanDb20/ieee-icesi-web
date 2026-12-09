@@ -300,8 +300,9 @@ export const team: TeamMember[] = [
   {
     id: "sara-sofia-bedoya",
     name: "Sara Sofía Bedoya",
+    career: "Ingeniería en Energía Inteligente",
     role: "Miembro",
-    chapters: ["pes"],
+    chapters: [{ slug: "pes", role: "Presidenta" }],
   },
   {
     id: "maria-camila-munoz",
