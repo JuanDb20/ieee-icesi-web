@@ -55,7 +55,9 @@ const items = (achievements[slug] ?? []).map((a) => ({ ...a, photos: achievement
 const history = directivesOf(person.name);
 
 const headline =
-  positions[0] ? `${positions[0].role} · ${positions[0].where}` : "Miembro y voluntario de IEEE Icesi";
+  positions[0] ? `${positions[0].role} · ${positions[0].where}` : person.volunteer === false
+      ? "Miembro de IEEE Icesi"
+      : "Miembro y voluntario de IEEE Icesi";
 const socials = [
   person.linkedin && { label: "LinkedIn", href: person.linkedin },
   person.instagram && { label: "Instagram", href: person.instagram },

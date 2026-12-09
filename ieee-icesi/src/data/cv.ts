@@ -67,6 +67,81 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "miguel-correa": {
+    areas: ["Energía y sostenibilidad"],
+    resumen: "Estudiante de Ingeniería en Energía Inteligente y líder del Comité de Innovación y Desarrollo del Grupo General de la rama.",
+    experiencia: [{ cargo: "Líder del Comité de Innovación y Desarrollo", lugar: "Rama Estudiantil IEEE Icesi", periodo: "2026 – hoy" }],
+    formacion: [{ titulo: "Ingeniería en Energía Inteligente", lugar: "Universidad Icesi", periodo: "2024 – 2029" }],
+    certificaciones: [{ nombre: "Introduction to Model Context Protocol", emisor: "Anthropic (Claude Academy)" }],
+    habilidades: ["Microsoft Office"],
+    actualizado: "2026-12",
+  },
+  "oscar-stiven-munoz-ramirez": {
+    areas: ["Datos e IA", "Desarrollo de software", "Nube y DevOps"],
+    resumen:
+      "Estudiante de Ingeniería de Sistemas que convierte datos complejos en software útil. Arquitectura cloud-native (GCP y AWS), ingeniería de datos e IA agéntica y desarrollo full-stack con Java, Python y SQL.",
+    experiencia: [
+      {
+        cargo: "Consultor de Inteligencia Artificial, Grupo de Investigación en IA",
+        lugar: "Universidad Icesi",
+        periodo: "2026",
+        detalle: "Lideró equipos estudiantiles en proyectos de datos e IA para Vatia, Grupo Coomeva y ACH Colombia.",
+      },
+      {
+        cargo: "Ingeniero de Inteligencia Artificial",
+        lugar: "Vatia y Coomeva",
+        periodo: "2026",
+        detalle:
+          "Modelo predictivo de retorno de afiliados (0,86 ROC-AUC) y MVP con FastAPI, React y un chatbot en n8n sobre WhatsApp y Telegram.",
+      },
+      { cargo: "Desarrollador freelance de datos y web", lugar: "Independiente", periodo: "2025 – 2026" },
+      { cargo: "Tutor de cálculo, estadística y programación", lugar: "Independiente", periodo: "2023 – 2026" },
+      { cargo: "Monitor de Matemáticas Aplicadas I y II", lugar: "Universidad Icesi", periodo: "2024" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi" }],
+    proyectos: [{ nombre: "Repositorios", url: "https://github.com/OscarMURA" }],
+    certificaciones: [
+      { nombre: "Google Cloud Data Analytics Certificate", emisor: "Google" },
+      { nombre: "Scrum Foundation Professional Certification (SFPC)" },
+      { nombre: "Tech Camp", emisor: "Perficient" },
+      { nombre: "Taller de Scrum", emisor: "Encora" },
+      { nombre: "Introduction to MongoDB" },
+    ],
+    habilidades: ["Java", "Python", "SQL", "FastAPI", "React", "Docker", "GCP", "AWS", "n8n", "Machine learning"],
+    actualizado: "2026-12",
+  },
+  "sara-castrillon-roldan": {
+    areas: ["Energía y sostenibilidad"],
+    resumen:
+      "Estudiante de quinto semestre de Ingeniería en Energía Inteligente con experiencia en análisis de problemas, simulación de sistemas de potencia (MATLAB/Simulink) y administración de plataformas de aprendizaje. Le interesan la física, la electrónica y la robótica aplicadas a los sistemas de energía. En WIE apoya el comité académico CREA y en PES el diseño visual y el merchandising.",
+    experiencia: [
+      { cargo: "Monitora de soporte LMS y maquetación web", lugar: "Universidad Icesi", periodo: "2026 – hoy", detalle: "Contenidos y maquetación en Moodle con HTML." },
+      {
+        cargo: "Monitora de apoyo institucional y académico",
+        lugar: "Universidad Icesi",
+        periodo: "2024 – hoy",
+        detalle: "Open House, Icesi Interactiva y representante del programa en las semanas de inducción.",
+      },
+      { cargo: "Monitora de apoyo operativo (SYRI)", lugar: "Universidad Icesi", periodo: "2025" },
+    ],
+    formacion: [{ titulo: "Ingeniería en Energía Inteligente", lugar: "Universidad Icesi", periodo: "2024 – 2029" }],
+    reconocimientos: [
+      "Distinción Andrés Bello a la excelencia académica (categoría departamental)",
+      "Mención de honor: mejor puntaje ICFES 2023 en Santiago de Cali",
+      "Beca Empresarial Ernesto de Lima Le Franc",
+    ],
+    certificaciones: [
+      { nombre: "Aplicaciones de nanociencia y nanotecnología en proyectos de CTI (144 h)" },
+      { nombre: "Aplicación de electrónica y robótica en proyectos de CTI (144 h)" },
+      { nombre: "I Simposio de Innovación e Investigación en Ciencias Básicas y Aplicadas" },
+    ],
+    habilidades: ["MATLAB/Simulink", "Python", "Modelos matemáticos", "HTML", "Moodle", "Trabajo en equipo"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Profesional completo" },
+    ],
+    actualizado: "2026-12",
+  },
   "juan-manuel-casanova": {
     areas: ["Datos e IA", "Desarrollo de software", "Energía y sostenibilidad"],
     resumen:

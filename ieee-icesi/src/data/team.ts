@@ -76,6 +76,8 @@ export interface TeamMember {
   instagram?: string; // URL completa
   github?: string; // URL completa
   website?: string; // URL completa
+  /** false = miembro IEEE que ya no participa como voluntario (p. ej. ya es profesional). */
+  volunteer?: boolean;
   /** ¿Tiene membresía IEEE activa? Solo muestra la insignia, nunca el número. */
   ieeeMember?: boolean;
 
@@ -228,6 +230,7 @@ export const team: TeamMember[] = [
   {
     id: "nicolas-javier-salazar-echeverry",
     name: "Nicolás Javier Salazar Echeverry",
+    volunteer: false,
     role: "Miembro",
     chapters: ["comsoc"],
   },
@@ -252,6 +255,9 @@ export const team: TeamMember[] = [
   {
     id: "oscar-stiven-munoz-ramirez",
     name: "Oscar Stiven Muñoz Ramírez",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/stivenmunoz/",
+    github: "https://github.com/OscarMURA",
     role: "Miembro",
     chapters: ["wie"],
   },
@@ -305,6 +311,7 @@ export const team: TeamMember[] = [
   {
     id: "nicolas-diaz-higuera",
     name: "Nicolás Díaz Higuera",
+    linkedin: "https://www.linkedin.com/in/nicolas-diaz-higuera-7248b3327/",
     role: "Miembro",
     chapters: ["pes"],
   },
@@ -339,6 +346,8 @@ export const team: TeamMember[] = [
   {
     id: "sara-castrillon-roldan",
     name: "Sara Castrillón Roldán",
+    career: "Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/saracroldan/",
     role: "Miembro",
     chapters: ["pes"],
   },
@@ -531,8 +540,10 @@ export const team: TeamMember[] = [
   {
     id: "miguel-correa",
     name: "Miguel Correa",
+    career: "Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/juan-miguel-correa-975a6a36a/",
     role: "Miembro",
-    committees: ["innovacion-desarrollo"],
+    committees: [{ slug: "innovacion-desarrollo", role: "Líder" }],
   },
   {
     id: "jeronimo-millan",
