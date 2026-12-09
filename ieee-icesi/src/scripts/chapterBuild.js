@@ -160,6 +160,43 @@ const THEMES = {
     };
   },
 
+  // Grupo General · la puerta de entrada: voluntarios que cruzan un portal
+  // y llegan a los tres comités
+  gateway() {
+    const P = [];
+    const g = 400; // suelo
+    P.push(seg(40, g, 520, g));
+    // portal con arco
+    P.push(seg(222, g, 222, 178), seg(338, g, 338, 178));
+    P.push(circle(280, 178, 58, 30, Math.PI, Math.PI * 2));
+    P.push(seg(206, g, 206, 170), seg(354, g, 354, 170));
+    P.push(circle(280, 170, 74, 34, Math.PI, Math.PI * 2));
+    // voluntarios que llegan
+    for (const [x, k] of [
+      [64, 1],
+      [118, 0.92],
+      [168, 0.84],
+    ]) {
+      const y = g - 4;
+      P.push(circle(x, y - 62 * k, 11 * k, 16)); // cabeza
+      P.push(circle(x, y - 22 * k, 24 * k, 18, Math.PI * 1.1, Math.PI * 1.9)); // hombros
+      P.push(seg(x - 14 * k, y - 26 * k, x - 12 * k, y), seg(x + 14 * k, y - 26 * k, x + 12 * k, y)); // cuerpo
+    }
+    // comités al otro lado
+    const nodes = [
+      [452, 196],
+      [494, 286],
+      [446, 360],
+    ];
+    for (const [x, y] of nodes) {
+      const d = Math.hypot(x - 338, y - 286);
+      P.push(seg(340, 286, x - ((x - 338) / d) * 22, y - ((y - 286) / d) * 22));
+      P.push(circle(x, y, 22, 24));
+      P.push(circle(x, y, 8, 12));
+    }
+    return { paths: P, key: (x) => (x - 40) / 480, enter: "grow", lineAlpha: 0.22 };
+  },
+
   // WIE · una red de mujeres que se conectan alrededor del símbolo ♀
   network() {
     const V = [VW / 2, 205]; // centro del símbolo de Venus
