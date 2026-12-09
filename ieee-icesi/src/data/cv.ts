@@ -67,6 +67,52 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "jose-david-rodriguez-pinilla": {
+    areas: ["Desarrollo de software", "Redes y telecomunicaciones"],
+    resumen:
+      "Estudiante de doble titulación en Ingeniería de Sistemas e Ingeniería Telemática, apasionado por el desarrollo de software, la arquitectura de sistemas y el Internet de las Cosas: de interfaces web y aplicaciones en Java y Spring Boot a sistemas IoT con ESP32, telemetría por MQTT y backends en Python y FastAPI. Hace parte del semillero de Astrobiología.",
+    experiencia: [
+      { cargo: "Cofundador y Lead Full Stack Developer", lugar: "Fuzyum Studios", periodo: "2026 – hoy" },
+      {
+        cargo: "Pasante de desarrollo front-end y web",
+        lugar: "Fundación Algo en Común",
+        periodo: "2026",
+        detalle: "Lideró el rediseño y desarrollo de la plataforma web institucional, con interfaces adaptables y soporte de los sitios.",
+      },
+    ],
+    formacion: [
+      { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2024 – 2029" },
+      { titulo: "Ingeniería Telemática", lugar: "Universidad Icesi", periodo: "2024 – 2029" },
+      { titulo: "Fundamentos de Programación", lugar: "Universidad Tecnológica de Pereira", periodo: "2021" },
+      { titulo: "Biotecnología", lugar: "SENA", periodo: "2020" },
+    ],
+    proyectos: [{ nombre: "Blog", url: "https://josed235.github.io/" }],
+    reconocimientos: [
+      "1.er puesto – Hackatón WIE × Loka «Innovando contra el dengue»",
+      "2.º puesto – Databridge Hack, edición GEO",
+    ],
+    certificaciones: [
+      { nombre: "SQL (Intermediate)" },
+      { nombre: "Telecomunicaciones Onramp" },
+      { nombre: "Reunión Nacional de Ramas IEEE 2026" },
+    ],
+    habilidades: ["React", "Next.js", "NestJS", "Node.js", "PostgreSQL", "Java", "Python", "IoT (ESP32, MQTT)", "Docker"],
+    actualizado: "2026-12",
+  },
+  "juan-david-maldonado": {
+    areas: ["Energía y sostenibilidad"],
+    resumen:
+      "Estudiante de Ingeniería en Energía Inteligente interesado en la transición energética y la infraestructura de medición avanzada (AMI).",
+    experiencia: [{ cargo: "Monitor de Diseño de Sistemas Energéticos", lugar: "Universidad Icesi", periodo: "2026 – hoy" }],
+    formacion: [{ titulo: "Ingeniería en Energía Inteligente", lugar: "Universidad Icesi", periodo: "2024 – hoy" }],
+    reconocimientos: ["Cuadro de Honor de Icesi en 2024-1, 2025-1, 2025-2 y 2026-1"],
+    habilidades: ["Infraestructura de medición avanzada (AMI)", "Sector energético", "Comunicación"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Intermedio" },
+    ],
+    actualizado: "2026-12",
+  },
   "jennifer-castro": {
     areas: ["Desarrollo de software"],
     resumen:

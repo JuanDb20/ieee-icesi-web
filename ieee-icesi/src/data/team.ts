@@ -266,6 +266,9 @@ export const team: TeamMember[] = [
   {
     id: "jose-david-rodriguez-pinilla",
     name: "José David Rodríguez Pinilla",
+    career: "Ingeniería de Sistemas e Ingeniería Telemática",
+    linkedin: "https://www.linkedin.com/in/jose-david-rodriguez-pinilla-b0752526b/",
+    website: "https://josed235.github.io/",
     role: "Miembro",
     chapters: ["aes", "cs", "comsoc"],
     committees: ["innovacion-desarrollo"],
@@ -307,6 +310,8 @@ export const team: TeamMember[] = [
   {
     id: "juan-david-maldonado",
     name: "Juan David Maldonado",
+    career: "Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/juan-david-maldonado-c%C3%B3rdoba-9b9289202/",
     role: "Miembro",
     chapters: ["pes"],
   },
