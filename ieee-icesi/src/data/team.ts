@@ -218,6 +218,9 @@ export const team: TeamMember[] = [
   {
     id: "david-esteban-dulce",
     name: "David Esteban Dulce",
+    career: "Ingeniería Telemática",
+    linkedin: "https://www.linkedin.com/in/david-dulce/",
+    website: "https://ddulce.app",
     role: "Miembro",
     chapters: ["comsoc", "wie"],
   },
@@ -388,6 +391,9 @@ export const team: TeamMember[] = [
   {
     id: "andres-felipe-rivas-ospina",
     name: "Andrés Felipe Rivas Ospina",
+    career: "Ingeniería de Sistemas e Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/andr%C3%A9s-felipe-rivas-ospina-104728380/",
+    github: "https://github.com/MekiahxAndres",
     role: "Miembro",
     chapters: ["cis"],
   },
@@ -486,6 +492,7 @@ export const team: TeamMember[] = [
   {
     id: "andres-felipe-valencia",
     name: "Andrés Felipe Valencia",
+    website: "https://twfoxcrack.com",
     role: "Miembro",
     committees: ["innovacion-desarrollo"],
   },
