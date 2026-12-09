@@ -1,11 +1,11 @@
 ---
 /** Tarjeta del Grupo General en /chapters: ocupa todo el ancho, encima de los capítulos. */
-import { GENERAL_GROUP, generalBoard } from "../../data/structure";
+import { GENERAL_GROUP, ggBoard } from "../../data/structure";
 import { committees, team, belongsTo } from "../../data/team";
 import ThemedLogo from "../ThemedLogo.astro";
-import { branchLogo } from "../../data/icesiLogos";
+import { generalLogo } from "../../data/icesiLogos";
 
-const board = generalBoard();
+const board = ggBoard();
 const active = committees.filter((c) => team.some((p) => belongsTo(p.committees, c.slug)));
 const list = (active.length ? active : committees).map((c) => c.name.replace(/^Comité de /, ""));
 const searchText = ["grupo general", GENERAL_GROUP.description, ...list, "eventos voluntarios"].join(" ").toLowerCase();
@@ -13,7 +13,7 @@ const searchText = ["grupo general", GENERAL_GROUP.description, ...list, "evento
 
 <a href="/grupo-general" class="gg-card" data-chapter data-slug="general" data-search={searchText} aria-label="Ver el Grupo General">
   <div class="gg-left">
-    <ThemedLogo logo={branchLogo} alt="" width={420} class="gg-logo" />
+    <ThemedLogo logo={generalLogo} alt="" width={420} class="gg-logo" />
     <h3 class="gg-name">Grupo General</h3>
     <p class="gg-tag">{GENERAL_GROUP.tagline}</p>
     <p class="gg-desc">{GENERAL_GROUP.description}</p>

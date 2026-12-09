@@ -4,6 +4,7 @@
 // abierto): color de luz, tipografía y póster de portada.
 // Las piezas "Inspirado en" son las que la rama publicó en Instagram; se
 // muestran con fines educativos y con el crédito a la marca original.
+import { GG_JUNTA } from "./structure";
 import junta from "../assets/committees/junta-directiva.jpg";
 import comunidad from "../assets/committees/comunidad-alianzas.jpg";
 import innovacion from "../assets/committees/innovacion-desarrollo.jpg";
@@ -56,12 +57,7 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     ink: "#000000",
     inspiredBy: "Grand Theft Auto: Liberty City Stories",
     collage: juntaCollage,
-    members: [
-      { slug: "juan-diego-balanta-molina", role: "Presidente" },
-      { slug: "valeria-valencia", role: "Líder de Comunidad y Alianzas" },
-      { slug: "luis-felipe-cadena-cortes", role: "Líder de Marketing e Identidad" },
-      { slug: "faiber-stiven-piedrahita", role: "Event Owner" },
-    ],
+    members: GG_JUNTA,
   },
   "comunidad-alianzas": {
     slug: "comunidad-alianzas",

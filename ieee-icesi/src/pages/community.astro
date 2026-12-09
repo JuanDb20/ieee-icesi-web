@@ -15,8 +15,8 @@ import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
 import ThemedLogo from "../components/ThemedLogo.astro";
-import { branchLogo, icesiLogos } from "../data/icesiLogos";
-import { unitBoard, branchBoard, generalBoard } from "../data/structure";
+import { branchLogo, generalLogo, icesiLogos } from "../data/icesiLogos";
+import { unitBoard, branchBoard, generalBoard, ggBoard, ggMembers } from "../data/structure";
 import { chapters } from "../data/chapters";
 
 // ── Construir las secciones a partir de las etiquetas ──
@@ -107,11 +107,19 @@ const sections = [
   ...boardSections,
   ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
   {
+    key: "general:all",
+    group: "",
+    title: "Grupo General",
+    subtitle: "Su junta y los integrantes de sus comités",
+    people: ggMembers().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
+  },
+  {
     key: "general:junta",
     group: "",
-    title: "Junta del Grupo General",
+    title: "Junta Directiva del Grupo General",
     subtitle: "Grupo General",
-    people: generalBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
+    href: "/comites/junta-directiva",
+    people: ggBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
   },
   ...committeeSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
   ...(generalMembers.length > 0
@@ -152,7 +160,7 @@ const orgGeneral = [
 const filterGroups = [
   { label: "IEEE ICESI", items: [{ key: "juntas", label: "Juntas directivas" }, { key: "all", label: "Todos" }] },
   { label: "Capítulos técnicos", items: orgTechnical },
-  { label: "Grupo General", items: orgGeneral.map((i) => ({ ...i, label: i.key.startsWith("committee:") ? `Comité de ${i.label}` : i.label })) },
+  { label: "Grupo General", items: [{ key: "general:all", label: "Todo el Grupo General" }, ...orgGeneral].map((i) => ({ ...i, label: i.key.startsWith("committee:") ? `Comité de ${i.label}` : i.label })) },
   { label: "Grupos de afinidad", items: orgAffinity },
 ];
 
@@ -247,7 +255,9 @@ function avatarGradient(id: string) {
             ))}
           </div>
           <div class="cm-org-col cm-org-general">
-            <p class="cm-org-label">Grupo General</p>
+            <button class="cm-chip cm-org-unit cm-org-gg" data-filter="general:all" aria-label="Grupo General: todos sus integrantes">
+              <ThemedLogo logo={generalLogo} alt="" width={360} class="cm-org-logo" />
+            </button>
             <p class="cm-org-hint">La puerta de entrada a IEEE ICESI. Se organiza en comités.</p>
             <div class="cm-org-committees">
               {orgGeneral.map((u) => (
@@ -515,6 +525,7 @@ function avatarGradient(id: string) {
     text-align: center;
   }
   .cm-org-general .cm-org-label { color: var(--hero-text); font-weight: 500; }
+  .cm-org-gg { --u: #231f20; width: min(100%, 300px); margin: 0 auto 6px; }
   .cm-org-hint { font-size: 13px; text-align: center; color: var(--hero-text-muted); margin: -2px 0 4px; }
   .cm-org-committees { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   .cm-org-unit {

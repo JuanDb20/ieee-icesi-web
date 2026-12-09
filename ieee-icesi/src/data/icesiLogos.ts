@@ -16,6 +16,8 @@ import wieColor from "../assets/brand/icesi/wie-color.png";
 import wieBlanco from "../assets/brand/icesi/wie-blanco.png";
 import branchColor from "../assets/brand/logoColor.svg";
 import branchBlanco from "../assets/brand/logoWhite.svg";
+import ggBlack from "../assets/brand/grupoGeneralBlack.svg";
+import ggWhite from "../assets/brand/grupoGeneralWhite.svg";
 
 export interface ThemedLogo {
   color: ImageMetadata;
@@ -23,6 +25,8 @@ export interface ThemedLogo {
 }
 
 export const branchLogo: ThemedLogo = { color: branchColor, blanco: branchBlanco };
+/** Logo del Grupo General: el de la rama en negro con "Grupo General" debajo. */
+export const generalLogo: ThemedLogo = { color: ggBlack, blanco: ggWhite };
 
 export const icesiLogos: Record<string, ThemedLogo> = {
   pes: { color: pesColor, blanco: pesBlanco },

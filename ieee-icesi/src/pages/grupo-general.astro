@@ -6,11 +6,11 @@
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/ui/Button.astro";
 import BoardSection from "../components/sections/BoardSection.astro";
-import { GENERAL_GROUP, generalBoard, advisorsOf } from "../data/structure";
+import { GENERAL_GROUP, ggBoard, advisorsOf } from "../data/structure";
 import { committees, team, belongsTo } from "../data/team";
 import { BRANCH } from "../data/branch";
 import ChapterBuild from "../components/chapters/ChapterBuild.astro";
-import { branchLogo } from "../data/icesiLogos";
+import { generalLogo } from "../data/icesiLogos";
 import { Image } from "astro:assets";
 import { committeeThemes } from "../data/committeeThemes";
 
@@ -19,7 +19,7 @@ const shoot = [
   ...Object.values(committeeThemes).map((t) => ({ src: t.cover, label: t.title, href: `/comites/${t.slug}` })),
 ];
 
-const board = generalBoard();
+const board = ggBoard();
 const activeCommittees = committees
   .map((c) => ({ ...c, people: team.filter((p) => belongsTo(p.committees, c.slug)).length }))
   .filter((c) => c.people > 0);
@@ -28,7 +28,7 @@ const activeCommittees = committees
 <Layout title={GENERAL_GROUP.name} description={GENERAL_GROUP.description}>
   <section class="gg-hero">
     <div class="gg-build">
-      <ChapterBuild art="gateway" logo={branchLogo} accent="#00629b" accentDark="#5ab0e6" accent2="#00a3e0" />
+      <ChapterBuild art="gateway" logo={generalLogo} accent="#00629b" accentDark="#5ab0e6" accent2="#00a3e0" />
     </div>
     <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
       <a href="/estructura" class="gg-back">← Cómo está organizada la rama</a>
@@ -61,7 +61,7 @@ const activeCommittees = committees
   <BoardSection
     seats={board}
     advisors={advisorsOf("rama")}
-    intro="La junta del Grupo General es la misma de la rama: presidente, vicepresidente, secretario, tesorero y webmaster."
+    intro="La junta del Grupo General: el presidente, los líderes de cada comité y el Event Owner."
   />
 
   {
