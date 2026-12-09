@@ -4,7 +4,6 @@
 // abierto): color de luz, tipografía y póster de portada.
 // Las piezas "Inspirado en" son las que la rama publicó en Instagram; se
 // muestran con fines educativos y con el crédito a la marca original.
-import { GG_JUNTA } from "./structure";
 import junta from "../assets/committees/junta-directiva.jpg";
 import comunidad from "../assets/committees/comunidad-alianzas.jpg";
 import innovacion from "../assets/committees/innovacion-desarrollo.jpg";
@@ -25,8 +24,8 @@ export interface CommitteeTheme {
   type: "bold" | "script" | "gothic" | "stamp";
   /** Texto sobre el título (por defecto "Grupo General · Comité") */
   kicker?: string;
-  /** Integrantes fijos (para la junta, que no es un comité de team.ts) */
-  members?: { slug: string; role: string }[];
+  /** true = la página muestra la Junta Directiva del Grupo General (structure.ts → ggBoard) */
+  board?: boolean;
   bg: string; // fondo oscuro principal
   bg2: string; // segundo tono del degradado
   accent: string; // color de la luz
@@ -57,7 +56,7 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     ink: "#000000",
     inspiredBy: "Grand Theft Auto: Liberty City Stories",
     collage: juntaCollage,
-    members: GG_JUNTA,
+    board: true,
   },
   "comunidad-alianzas": {
     slug: "comunidad-alianzas",

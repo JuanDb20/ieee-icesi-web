@@ -21,7 +21,7 @@
 // los consejeros/asesores (profesores) y las reglas para armar juntas.
 // ============================================
 import type { ImageMetadata } from "astro";
-import { team, roleIn, belongsTo, personSlug, type TeamMember } from "./team";
+import { team, committees, roleIn, belongsTo, personSlug, type TeamMember } from "./team";
 import { chapters } from "./chapters";
 import { photoFor } from "./photos";
 import type { CV } from "./cv";
@@ -151,19 +151,19 @@ const seat = (person: TeamMember, role: string, unit: string): BoardSeat => ({
   href: `/community/${personSlug(person)}`,
 });
 
-/** Junta Directiva del Grupo General (sesión de fotos 2026). */
-export const GG_JUNTA: { slug: string; role: string }[] = [
-  { slug: "juan-diego-balanta-molina", role: "Presidente" },
-  { slug: "valeria-valencia", role: "Líder de Comunidad y Alianzas" },
-  { slug: "luis-felipe-cadena-cortes", role: "Líder de Marketing e Identidad" },
-  { slug: "faiber-stiven-piedrahita", role: "Event Owner" },
-];
-
-/** Junta del Grupo General: presidente, líderes de comité y Event Owner. */
+/**
+ * Junta Directiva del Grupo General: los cargos de la rama (presidente,
+ * vicepresidente, secretario, tesorero y webmaster) más los líderes de comité.
+ */
 export function ggBoard(): BoardSeat[] {
-  return GG_JUNTA.map((j) => ({ j, p: team.find((t) => personSlug(t) === j.slug) }))
-    .filter((x) => x.p)
-    .map(({ j, p }) => seat(p!, j.role, "rama"));
+  const officers = generalBoard();
+  const inBoard = new Set(officers.map((s) => personSlug(s.person)));
+  const leaders = committees.flatMap((c) =>
+    team
+      .filter((p) => !inBoard.has(personSlug(p)) && roleIn(p.committees, c.slug).toLowerCase().startsWith("líder"))
+      .map((p) => seat(p, `Líder de ${c.name.replace(/^Comité de /, "")}`, "rama")),
+  );
+  return [...officers, ...leaders];
 }
 
 /** Todo el Grupo General: su junta y quienes están en algún comité. */
