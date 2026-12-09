@@ -81,7 +81,7 @@ export interface BoardSeat {
   href: string; // perfil
 }
 
-const ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster"];
+const ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster", "líder", "lider", "event"];
 const rank = (role: string) => {
   const i = ORDER.findIndex((k) => role.toLowerCase().startsWith(k));
   return i === -1 ? ORDER.length : i;

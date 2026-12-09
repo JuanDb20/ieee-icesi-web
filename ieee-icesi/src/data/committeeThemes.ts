@@ -1,0 +1,69 @@
+// src/data/committeeThemes.ts
+// Cada comité del Grupo General tiene su página (/comites/<slug>) con la
+// estética de su sesión de fotos 2026 (inspirada en videojuegos de mundo
+// abierto): color de luz, tipografía y póster de portada.
+// Solo colores y fuentes libres (OFL); ningún logo ni marca de terceros.
+import junta from "../assets/committees/junta-directiva.jpg";
+import comunidad from "../assets/committees/comunidad-alianzas.jpg";
+import innovacion from "../assets/committees/innovacion-desarrollo.jpg";
+import marketing from "../assets/committees/marketing-identidad.jpg";
+
+export interface CommitteeTheme {
+  slug: string;
+  /** Nombre corto para el título grande */
+  title: string;
+  tagline: string;
+  description: string;
+  cover: ImageMetadata;
+  /** "bold" = letras gruesas con contorno; "script" = letra manuscrita neón */
+  type: "bold" | "script";
+  bg: string; // fondo oscuro principal
+  bg2: string; // segundo tono del degradado
+  accent: string; // color de la luz
+  ink: string; // color del contorno / sombra del título
+}
+
+export const committeeThemes: Record<string, CommitteeTheme> = {
+  "comunidad-alianzas": {
+    slug: "comunidad-alianzas",
+    title: "Comunidad y Alianzas",
+    tagline: "El comité que abre puertas.",
+    description:
+      "Cuida las relaciones de la rama: con otras ramas y universidades, con aliados y con la comunidad. Aquí se tejen las alianzas que hacen posibles los proyectos.",
+    cover: comunidad,
+    type: "bold",
+    bg: "#04170d",
+    bg2: "#0a3a22",
+    accent: "#35e07f",
+    ink: "#000000",
+  },
+  "innovacion-desarrollo": {
+    slug: "innovacion-desarrollo",
+    title: "Innovación y Desarrollo",
+    tagline: "Donde las ideas se vuelven proyectos.",
+    description:
+      "Propone, diseña y saca adelante los proyectos de la rama: ideas que se convierten en prototipos, retos y soluciones.",
+    cover: innovacion,
+    type: "bold",
+    bg: "#030b1f",
+    bg2: "#0b2a63",
+    accent: "#3ea2ff",
+    ink: "#000000",
+  },
+  "marketing-identidad": {
+    slug: "marketing-identidad",
+    title: "Marketing e Identidad",
+    tagline: "La cara y la voz de la rama.",
+    description:
+      "Cuida la imagen de IEEE Icesi: redes sociales, piezas gráficas, fotografía y la identidad visual con la que nos reconocen.",
+    cover: marketing,
+    type: "script",
+    bg: "#16031a",
+    bg2: "#4a0b47",
+    accent: "#ff3d9e",
+    ink: "#c4126f",
+  },
+};
+
+/** Póster de la junta del Grupo General (sesión 2026). */
+export const juntaPoster = junta;
