@@ -331,7 +331,7 @@ export const team: TeamMember[] = [
     id: "faiber-stiven-piedrahita",
     name: "Faiber Stiven Piedrahíta",
     role: "Miembro",
-    committees: [{ slug: "comunidad-alianzas", role: "Líder" }],
+    committees: [{ slug: "comunidad-alianzas", role: "Event Owner" }],
   },
   {
     id: "maria-del-mar-villada",
@@ -476,6 +476,12 @@ export const team: TeamMember[] = [
   {
     id: "edisson-david-ramirez-guevara",
     name: "Edisson David Ramírez Guevara",
+    role: "Miembro",
+    committees: ["innovacion-desarrollo"],
+  },
+  {
+    id: "miguel-correa",
+    name: "Miguel Correa",
     role: "Miembro",
     committees: ["innovacion-desarrollo"],
   },

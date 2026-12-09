@@ -48,6 +48,7 @@ const committeeSections = committees
     key: `committee:${co.slug}`,
     title: co.name,
     subtitle: "Grupo General",
+    href: `/comites/${co.slug}`,
     people: team
       .filter((p) => belongsTo(p.committees, co.slug))
       .map((p) => ({ ...p, displayRole: roleIn(p.committees, co.slug), displayPhoto: photoFor(p, co.slug) })),
@@ -63,7 +64,7 @@ const generalMembers = team
   .sort((a, b) => a.name.localeCompare(b.name, "es"));
 
 // Cargos primero (presidente, vice, secretario, tesorero, webmaster), luego miembros
-const ROLE_ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster"];
+const ROLE_ORDER = ["presiden", "vicepresiden", "secretari", "tesorer", "webmaster", "líder", "lider", "event"];
 const roleRank = (r: string) => {
   const i = ROLE_ORDER.findIndex((k) => r.toLowerCase().startsWith(k));
   return i === -1 ? (r === "Miembro" ? 99 : ROLE_ORDER.length) : i;
@@ -279,6 +280,7 @@ function avatarGradient(id: string) {
               <div>
                 <h2 class="cm-group-title">{section.title}</h2>
                 {section.subtitle && <p class="cm-group-sub">{section.subtitle}</p>}
+                {section.href && <a class="cm-group-link" href={section.href}>Ver página del comité →</a>}
               </div>
               <span class="cm-count">{section.people.length}</span>
             </div>
@@ -370,6 +372,13 @@ function avatarGradient(id: string) {
     position: absolute;
     inset: 0;
     z-index: 1;
+  }
+  .cm-group-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-underline-offset: 3px;
   }
   .cm-linkedin {
     z-index: 2;

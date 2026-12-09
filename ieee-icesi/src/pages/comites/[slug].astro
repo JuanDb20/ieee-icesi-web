@@ -1,0 +1,260 @@
+---
+/**
+ * /comites/<slug> — Página de cada comité del Grupo General, con la estética
+ * de su sesión de fotos 2026 (ver src/data/committeeThemes.ts).
+ */
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { committees, team, belongsTo, roleIn, personSlug } from "../../data/team";
+import { photoFor } from "../../data/photos";
+import { committeeThemes } from "../../data/committeeThemes";
+import { initials } from "../../data/structure";
+
+export function getStaticPaths() {
+  return committees
+    .filter((c) => committeeThemes[c.slug])
+    .map((c) => ({ params: { slug: c.slug }, props: { committee: c } }));
+}
+
+const { committee } = Astro.props;
+const t = committeeThemes[committee.slug];
+const ORDER = ["líder", "lider", "event"];
+const rk = (r: string) => {
+  const i = ORDER.findIndex((k) => r.toLowerCase().startsWith(k));
+  return r === "Miembro" ? 99 : i === -1 ? 50 : i;
+};
+const members = team
+  .filter((p) => belongsTo(p.committees, committee.slug))
+  .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: photoFor(p, committee.slug) }))
+  .sort((a, b) => rk(a.role) - rk(b.role) || a.p.name.localeCompare(b.p.name, "es"));
+const leaders = members.filter((m) => m.role !== "Miembro");
+const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
+---
+
+<Layout title={committee.name} description={`${committee.name} del Grupo General de IEEE Icesi. ${t.description}`}>
+  <div
+    class:list={["cm", `cm--${t.type}`]}
+    style={`--bg:${t.bg};--bg2:${t.bg2};--ac:${t.accent};--ink:${t.ink}`}
+  >
+    <section class="cm-hero">
+      <div class="mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr] lg:px-12">
+        <div>
+          <a href="/grupo-general" class="cm-back">← Grupo General</a>
+          <p class="cm-kicker">Grupo General · Comité</p>
+          <h1 class="cm-title">{t.title}</h1>
+          <p class="cm-tagline">{t.tagline}</p>
+          <p class="cm-lead">{t.description}</p>
+          {
+            leaders.length > 0 && (
+              <p class="cm-leaders">
+                {leaders.map((l, i) => (
+                  <>
+                    {i > 0 && " · "}
+                    <span>{l.role}:</span> <a href={`/community/${personSlug(l.p)}`}>{l.p.name}</a>
+                  </>
+                ))}
+              </p>
+            )
+          }
+        </div>
+        <div class="cm-poster">
+          <Image src={t.cover} alt={`Comité de ${t.title}, sesión de fotos 2026`} widths={[600, 1000]} sizes="(max-width: 1024px) 90vw, 40vw" />
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-team">
+      <div class="mx-auto max-w-screen-xl px-6 pb-20 lg:px-12">
+        <h2 class="cm-h2">El equipo <span>{members.length}</span></h2>
+        <div class="cm-grid">
+          {
+            members.map((m) => (
+              <a href={`/community/${personSlug(m.p)}`} class="cm-card">
+                <div class="cm-photo">
+                  {m.photo ? (
+                    <Image src={m.photo} alt={m.p.name} widths={[360, 600]} sizes="(max-width: 640px) 50vw, 25vw" />
+                  ) : (
+                    <span class="cm-initials">{initials(m.p.name)}</span>
+                  )}
+                </div>
+                <p class="cm-name">{m.p.name}</p>
+                <p class="cm-role">{m.role}</p>
+              </a>
+            ))
+          }
+        </div>
+
+        <div class="cm-others">
+          <span>Otros comités:</span>
+          {others.map((o) => <a href={`/comites/${o.slug}`}>{o.title}</a>)}
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  @font-face {
+    font-family: "Bowlby One";
+    src: url("/fonts/bowlby-one-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Kaushan Script";
+    src: url("/fonts/kaushan-script-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  .cm {
+    color: #fff;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 30%, color-mix(in srgb, var(--ac) 22%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 60%);
+  }
+  .cm-back {
+    font-size: 14px;
+    color: color-mix(in srgb, #fff 75%, var(--ac));
+    text-decoration: none;
+  }
+  .cm-kicker {
+    margin: 26px 0 10px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ac);
+  }
+  /* Título: letras gruesas con contorno negro (bold) o manuscrita neón (script) */
+  .cm-title {
+    margin: 0;
+    line-height: 0.98;
+    color: #fff;
+  }
+  .cm--bold .cm-title {
+    font-family: "Bowlby One", var(--font-sans), sans-serif !important;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    text-transform: uppercase;
+    letter-spacing: 0.01em !important;
+    -webkit-text-stroke: 0.06em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 0.08em 0 var(--ink), 0 0 40px color-mix(in srgb, var(--ac) 45%, transparent);
+  }
+  .cm--script .cm-title {
+    font-family: "Kaushan Script", cursive !important;
+    font-size: clamp(3rem, 7vw, 5.4rem);
+    -webkit-text-stroke: 0.08em var(--ac);
+    paint-order: stroke fill;
+    text-shadow: 0 0.06em 0 var(--ink), 0 0 30px color-mix(in srgb, var(--ac) 70%, transparent);
+  }
+  .cm-tagline {
+    margin-top: 18px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ac);
+  }
+  .cm-lead {
+    max-width: 36rem;
+    margin-top: 10px;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .cm-leaders {
+    margin-top: 18px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .cm-leaders span {
+    color: var(--ac);
+  }
+  .cm-leaders a {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+  .cm-poster {
+    justify-self: center;
+    width: min(100%, 420px);
+    transform: rotate(2deg);
+  }
+  .cm-poster :global(img) {
+    width: 100%;
+    border: 6px solid #0a0a0a;
+    border-radius: 6px;
+    box-shadow:
+      0 30px 60px -20px rgba(0, 0, 0, 0.8),
+      0 0 0 1px color-mix(in srgb, var(--ac) 40%, transparent);
+  }
+  .cm-h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    font-size: 2rem;
+    color: #fff;
+  }
+  .cm-h2 span {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ac) 25%, transparent);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ac);
+  }
+  .cm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 22px;
+  }
+  .cm-card {
+    color: #fff;
+    text-decoration: none;
+  }
+  .cm-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 4px solid #0a0a0a;
+    border-radius: 6px;
+    background: #111;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
+  }
+  .cm-card:hover .cm-photo {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 0 0 2px var(--ac), 0 18px 40px -18px color-mix(in srgb, var(--ac) 70%, transparent);
+  }
+  .cm-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cm-initials {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 2.4rem;
+    color: var(--ac);
+  }
+  .cm-name {
+    margin-top: 10px;
+    font-weight: 500;
+  }
+  .cm-role {
+    font-size: 14px;
+    color: var(--ac);
+  }
+  .cm-others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .cm-others a {
+    color: #fff;
+    text-underline-offset: 3px;
+  }
+</style>
