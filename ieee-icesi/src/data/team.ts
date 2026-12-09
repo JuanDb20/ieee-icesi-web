@@ -524,6 +524,8 @@ export const team: TeamMember[] = [
   {
     id: "valeria-piza",
     name: "Valeria Piza",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/valeria-piza-saavedra/",
     role: "Miembro",
     committees: ["comunidad-alianzas"],
   },
