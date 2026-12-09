@@ -20,8 +20,8 @@ export interface CommitteeTheme {
   tagline: string;
   description: string;
   cover: ImageMetadata;
-  /** "bold" = letras gruesas con contorno; "script" = letra manuscrita neón */
-  type: "bold" | "script";
+  /** "bold" = letras gruesas con contorno; "script" = manuscrita neón; "gothic" = letra gótica */
+  type: "bold" | "script" | "gothic";
   bg: string; // fondo oscuro principal
   bg2: string; // segundo tono del degradado
   accent: string; // color de la luz
@@ -44,7 +44,7 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     description:
       "Cuida las relaciones de la rama: con otras ramas y universidades, con aliados y con la comunidad. Aquí se tejen las alianzas que hacen posibles los proyectos.",
     cover: comunidad,
-    type: "bold",
+    type: "gothic",
     bg: "#04170d",
     bg2: "#0a3a22",
     accent: "#35e07f",
