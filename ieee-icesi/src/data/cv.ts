@@ -49,11 +49,56 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "luis-felipe-cadena-cortes": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas que apunta al diseño y la arquitectura de soluciones de software potenciadas por IA. Construye esa base con desarrollo full-stack (Next.js, TypeScript, Python y Java), bases de datos relacionales, Docker, CI/CD e integración de APIs de modelos de lenguaje.",
+    experiencia: [
+      {
+        cargo: "Líder de Marketing e Identidad",
+        lugar: "Rama Estudiantil IEEE Icesi",
+        periodo: "2026 – hoy",
+        detalle:
+          "Dirige la estrategia de contenidos, la identidad visual de la rama y las campañas de difusión de sus eventos, y coordina al comité de Marketing e Identidad.",
+      },
+      {
+        cargo: "Delegado del Consejo Estudiantil, Comité de Comunicaciones y Mercadeo",
+        lugar: "Universidad Icesi",
+        periodo: "2025 – hoy",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – hoy" }],
+    certificaciones: [
+      { nombre: "Scrum Fundamentals Certified" },
+      { nombre: "Soft Skills Certification", emisor: "Franco Pisso" },
+      { nombre: "English Proficiency Accreditation (Level 3 & 4)", emisor: "CLLC" },
+      { nombre: "Miembro de IEEE Technology and Engineering Management Society" },
+    ],
+    habilidades: ["Next.js", "TypeScript", "Python", "Java", "Docker", "CI/CD", "Community management", "Gestión de proyectos"],
+    idiomas: [{ idioma: "Inglés", nivel: "Profesional" }],
+    actualizado: "2026-12",
+  },
+  "faiber-stiven-piedrahita": {
+    resumen:
+      "Estudiante de Ingeniería de Sistemas con ganas de aprender y crecer en el mundo de la tecnología. Con una base sólida en programación, busca desarrollar soluciones innovadoras y seguir avanzando en desarrollo de software y resolución de problemas.",
+    experiencia: [
+      { cargo: "Event Owner, Comité de Comunidad y Alianzas", lugar: "Rama Estudiantil IEEE Icesi", periodo: "2026 – hoy" },
+      {
+        cargo: "Estudiante voluntario",
+        lugar: "World Athletics",
+        periodo: "2022",
+        detalle: "Logística del evento, horarios de voluntarios, montaje de escenarios y protocolos de seguridad.",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2023 – 2028" }],
+    habilidades: ["Scrum", "Metodologías ágiles", "Deep learning"],
+    actualizado: "2026-12",
+  },
   "natalia-delgado": {
     resumen:
       "Estudiante de Ingeniería de Sistemas apasionada por la innovación tecnológica, con ganas de explorar la industria tech, movida por la curiosidad y el aprendizaje activo.",
     experiencia: [
-      { cargo: "Líder del comité de comunicaciones", lugar: "IEEE WIE Icesi", periodo: "2025 – hoy" },
+      { cargo: "Tesorera", lugar: "IEEE WIE Icesi", periodo: "Actual" },
+      { cargo: "Líder del comité de comunicaciones", lugar: "IEEE WIE Icesi", periodo: "Desde 2025" },
       { cargo: "Practicante de finanzas", lugar: "Universidad Icesi", periodo: "2023 – 2024" },
       { cargo: "Agente de servicio al cliente", lugar: "Alorica", periodo: "2023" },
     ],

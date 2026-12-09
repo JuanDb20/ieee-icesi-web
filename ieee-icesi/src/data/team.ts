@@ -336,6 +336,7 @@ export const team: TeamMember[] = [
   {
     id: "faiber-stiven-piedrahita",
     name: "Faiber Stiven Piedrahíta",
+    career: "Ingeniería de Sistemas",
     role: "Miembro",
     committees: [{ slug: "comunidad-alianzas", role: "Event Owner" }],
   },
@@ -415,6 +416,7 @@ export const team: TeamMember[] = [
   {
     id: "luis-felipe-cadena-cortes",
     name: "Luis Felipe Cadena Cortés",
+    career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: ["cs", "wie"],
     committees: [{ slug: "marketing-identidad", role: "Líder" }],
