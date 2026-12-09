@@ -153,16 +153,20 @@ const seat = (person: TeamMember, role: string, unit: string): BoardSeat => ({
 
 /**
  * Junta Directiva del Grupo General: los cargos de la rama (presidente,
- * vicepresidente, secretario, tesorero y webmaster) más los líderes de comité.
+ * vicepresidente, secretario, tesorero y webmaster) más los líderes de comité
+ * y el Event Owner.
  */
 export function ggBoard(): BoardSeat[] {
   const officers = generalBoard();
   const inBoard = new Set(officers.map((s) => personSlug(s.person)));
   const leaders = committees.flatMap((c) =>
     team
-      .filter((p) => !inBoard.has(personSlug(p)) && roleIn(p.committees, c.slug).toLowerCase().startsWith("líder"))
-      .map((p) => seat(p, `Líder de ${c.name.replace(/^Comité de /, "")}`, "rama")),
-  );
+      .filter((p) => !inBoard.has(personSlug(p)) && /^(líder|lider|event owner)/i.test(roleIn(p.committees, c.slug)))
+      .map((p) => {
+        const r = roleIn(p.committees, c.slug);
+        return seat(p, /^l[ií]der/i.test(r) ? `Líder de ${c.name.replace(/^Comité de /, "")}` : r, "rama");
+      }),
+  ).sort((x, y) => Number(/^event/i.test(x.role)) - Number(/^event/i.test(y.role)));
   return [...officers, ...leaders];
 }
 
