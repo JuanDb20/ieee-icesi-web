@@ -105,7 +105,7 @@ function isActiveLink(href: string) {
       <button
         id="menu-toggle"
         type="button"
-        class="nav-toggle-btn inline-flex h-10 w-10 items-center justify-center rounded-lg p-2 md:hidden"
+        class="nav-toggle-btn inline-flex h-10 w-10 items-center justify-center rounded-lg p-2 xl:hidden"
         aria-controls="navbar-menu"
         aria-expanded="false"
       >
@@ -126,7 +126,7 @@ function isActiveLink(href: string) {
       </button>
 
       <!-- Zona derecha: toggle de tema + CTA (desktop) -->
-      <div class="hidden items-center gap-3 md:order-2 md:flex">
+      <div class="hidden items-center gap-3 xl:order-2 xl:flex">
         <!-- Toggle de tema (la "lunita") -->
         <button
           id="theme-toggle"
@@ -174,11 +174,11 @@ function isActiveLink(href: string) {
 
       <!-- Menú de links -->
       <div
-        class="hidden w-full items-center justify-between md:order-1 md:flex md:w-auto"
+        class="hidden w-full items-center justify-between xl:order-1 xl:flex xl:w-auto"
         id="navbar-menu"
       >
         <ul
-          class="nav-menu-mobile mt-4 flex flex-col gap-1 rounded-lg p-4 font-medium md:mt-0 md:flex-row md:gap-2 md:bg-transparent md:p-0"
+          class="nav-menu-mobile mt-4 flex flex-col gap-1 rounded-lg p-4 font-medium xl:mt-0 xl:flex-row xl:gap-2 xl:bg-transparent xl:p-0"
         >
           {
             navLinks.map((link) => {
@@ -197,7 +197,7 @@ function isActiveLink(href: string) {
             })
           }
           <!-- CTA móvil -->
-          <li class="md:hidden">
+          <li class="xl:hidden">
             <a href="/join-us" class="nav-link">Únete ya</a>
           </li>
         </ul>
@@ -338,7 +338,7 @@ function isActiveLink(href: string) {
   }
 
   /* En desktop, el padding vertical alinea el borde con el nav */
-  @media (min-width: 768px) {
+  @media (min-width: 1280px) {
     .nav-link {
       padding-top: 1rem;
       padding-bottom: 0.8rem;
@@ -364,7 +364,17 @@ function isActiveLink(href: string) {
   .nav-menu-mobile {
     background-color: var(--nav-bg);
   }
-  @media (min-width: 768px) {
+  /* En el menú móvil el punto de Talento va junto a la palabra */
+  @media (max-width: 1279px) {
+    .nav-link--talent::after {
+      position: relative;
+      display: inline-block;
+      top: -0.5em;
+      right: auto;
+      margin-left: 6px;
+    }
+  }
+  @media (min-width: 1280px) {
     .nav-menu-mobile {
       background-color: transparent;
     }
