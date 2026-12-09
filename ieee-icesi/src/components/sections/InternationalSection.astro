@@ -1,0 +1,143 @@
+---
+/**
+ * Experiencia internacional — la delegación de la rama en la SBRM 2026
+ * (Reunión Regional de Ramas de IEEE Región 9) en Guadalajara, México.
+ * Reemplaza en la página de inicio al video "What is IEEE?".
+ */
+import { Image } from "astro:assets";
+import main from "../../assets/events/sbrm-2026-guadalajara/00.jpg";
+import side1 from "../../assets/events/sbrm-2026-guadalajara/04.jpg";
+import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
+---
+
+<section class="intl">
+  <div class="mx-auto grid max-w-screen-xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.15fr_1fr] lg:px-12 lg:py-24">
+    <a href="/events/sbrm-2026-guadalajara" class="intl-photos" aria-label="Ver la SBRM 2026 en Guadalajara">
+      <Image src={main} alt="Delegación de la rama IEEE Icesi con la bandera de Colombia en la SBRM 2026" widths={[700, 1100]} sizes="(max-width: 1024px) 90vw, 45vw" class="intl-main" />
+      <Image src={side1} alt="Visita a Intel Guadalajara durante la SBRM 2026" widths={[400, 700]} sizes="(max-width: 1024px) 45vw, 20vw" class="intl-side intl-side-1" />
+      <Image src={side2} alt="Ramas de Latinoamérica reunidas en la SBRM 2026" widths={[400, 700]} sizes="(max-width: 1024px) 45vw, 20vw" class="intl-side intl-side-2" />
+      <span class="intl-tag">Guadalajara · México</span>
+    </a>
+
+    <div>
+      <div class="mb-3 border-l-[3px] pl-3" style="border-color:var(--brand-accent)">
+        <span class="text-xs font-medium tracking-[1.5px] uppercase" style="color:var(--brand-accent)">Experiencia internacional</span>
+      </div>
+      <h2 class="intl-title">De Cali a Guadalajara.</h2>
+      <p class="intl-lead">
+        En octubre de 2026 la rama viajó a la <b>SBRM 2026</b>, la Reunión Regional de Ramas Estudiantiles de IEEE Región 9:
+        el encuentro de líderes estudiantiles de Latinoamérica y el Caribe. Representamos a Colombia en la feria de países,
+        nos formamos en liderazgo, visitamos Intel Guadalajara y volvimos con contactos en toda la región.
+      </p>
+      <ul class="intl-facts">
+        <li><b>IEEE Región 9</b><span>Latinoamérica y el Caribe</span></li>
+        <li><b>29–31 oct.</b><span>Universidad de Guadalajara</span></li>
+      </ul>
+      <div class="intl-ctas">
+        <a href="/events/sbrm-2026-guadalajara" class="intl-btn">Ver la experiencia →</a>
+        <a href="/join-us" class="intl-btn intl-btn--ghost">Quiero vivirlo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .intl {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .intl-photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    aspect-ratio: 16 / 10;
+  }
+  .intl-photos :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s ease;
+  }
+  .intl-photos:hover :global(img) {
+    transform: scale(1.015);
+  }
+  .intl-photos :global(.intl-main) {
+    grid-row: 1 / 3;
+  }
+  .intl-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.65);
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .intl-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+  }
+  .intl-lead {
+    margin-top: 14px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--hero-text-muted);
+  }
+  .intl-lead b {
+    color: var(--hero-text);
+    font-weight: 600;
+  }
+  .intl-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .intl-facts li {
+    display: flex;
+    flex-direction: column;
+  }
+  .intl-facts b {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--brand-accent);
+  }
+  .intl-facts span {
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+  .intl-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .intl-btn {
+    padding: 11px 22px;
+    border: 1.5px solid var(--brand-accent);
+    border-radius: 999px;
+    background: var(--brand-accent);
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+  }
+  .intl-btn--ghost {
+    background: transparent;
+    color: var(--brand-accent);
+  }
+  @media (max-width: 640px) {
+    .intl-photos {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

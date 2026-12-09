@@ -2,7 +2,7 @@
 // src/pages/index.astro
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import AboutUsVideo from "../components/sections/AboutUsVideoCard.astro";
+import InternationalSection from "../components/sections/InternationalSection.astro";
 import CareersSection from "../components/sections/CareersSection.astro";
 import StatsGrid from "../components/sections/StatsGrid.astro";
 import Slider from "../components/Slider.astro";
@@ -34,7 +34,7 @@ const featured = events.find((e) => e.featured);
   description="Rama Estudiantil IEEE de la Universidad Icesi: capítulos técnicos, eventos, talleres y proyectos para estudiantes de ingeniería en Cali."
 >
   <Hero />
-  <AboutUsVideo videoId="msCpKC7yhhU" />
+  <InternationalSection />
   <TalentTeaser />
   {
     featured && (
