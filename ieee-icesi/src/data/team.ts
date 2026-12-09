@@ -334,6 +334,8 @@ export const team: TeamMember[] = [
   {
     id: "gabriela-mosquera-morales",
     name: "Gabriela Mosquera Morales",
+    career: "Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/gabriela-mosquera-3870443b9/",
     role: "Miembro",
     chapters: ["pes"],
     committees: ["innovacion-desarrollo"],
@@ -361,6 +363,9 @@ export const team: TeamMember[] = [
   {
     id: "esteban-gaviria-zambrano",
     name: "Esteban Gaviria Zambrano",
+    career: "Ingeniería de Sistemas e Ingeniería Telemática",
+    linkedin: "https://www.linkedin.com/in/esteban-gaviria-zambrano/",
+    website: "https://estebangzam.github.io/ai",
     role: "Miembro",
     chapters: ["cs"],
   },
@@ -385,6 +390,8 @@ export const team: TeamMember[] = [
   {
     id: "fredy-alejandro-cifuentes-perez",
     name: "Fredy Alejandro Cifuentes Pérez",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/fredy-alejandro-cifuentes-/",
     role: "Miembro",
     chapters: ["cis"],
   },
@@ -420,6 +427,9 @@ export const team: TeamMember[] = [
   {
     id: "isabella-cuervo-vargas",
     name: "Isabella Cuervo Vargas",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/isabella-cuervo-vargas-software-engineer-ai/",
+    website: "https://himalayas.app/@isabellacuervovargas",
     role: "Miembro",
     chapters: ["cs", "wie"],
   },
