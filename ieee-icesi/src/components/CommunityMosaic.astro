@@ -25,21 +25,47 @@ import Button from "./ui/Button.astro";
 // En cada visita el mosaico muestra 10 al azar (ver el script de abajo),
 // así la sección cambia y no se ve siempre igual.
 import { getImage } from "astro:assets";
+// Solo fotos de eventos y de varios miembros juntos (nada de retratos
+// individuales, diplomas ni piezas gráficas). Para sumar una, agrégala aquí.
 const pool = import.meta.glob<{ default: ImageMetadata }>(
   [
-    "../assets/community/*.{jpg,jpeg,png,webp}",
-    "../assets/gallery/grupo-general/*.{jpg,jpeg,png,webp}",
+    "../assets/awards/lidera-2026-conecta-comunidad/01-con-la-subseccion-suroccidente.jpg",
+    "../assets/awards/lidera-2026-conecta-comunidad/02-premiacion.jpg",
+    "../assets/events/bootcamp-directivos-2026/01-sesion.jpg",
+    "../assets/events/reunion-cs-suroccidente/01-foto-grupal.jpg",
+    "../assets/events/rnr-bucaramanga/images (2).jpg",
+    "../assets/events/sbrm-2026-guadalajara/00.jpg",
+    "../assets/events/sbrm-2026-guadalajara/01.jpg",
+    "../assets/events/sbrm-2026-guadalajara/02.jpg",
+    "../assets/events/sbrm-2026-guadalajara/04.jpg",
+    "../assets/events/sbrm-2026-guadalajara/05.jpg",
+    "../assets/events/sbrm-2026-guadalajara/07.jpg",
+    "../assets/events/sbrm-2026-guadalajara/08.jpg",
+    "../assets/events/sbrm-2026-guadalajara/09.jpg",
+    "../assets/events/sbrm-2026-guadalajara/10.jpg",
+    "../assets/events/sbrm-2026-guadalajara/12.jpg",
+    "../assets/events/sbrm-2026-guadalajara/16.jpg",
+    "../assets/events/sbrm-2026-guadalajara/17.jpg",
+    "../assets/events/sbrm-2026-guadalajara/18.jpg",
+    "../assets/events/sbrm-2026-guadalajara/20.jpg",
+    "../assets/gallery/foto1.jpg",
+    "../assets/gallery/foto2.jpg",
+    "../assets/gallery/foto3.jpg",
+    "../assets/gallery/foto5.jpg",
+    "../assets/gallery/foto6.jpg",
+    "../assets/gallery/grupo-general/comunidad-y-alianzas.jpg",
+    "../assets/gallery/grupo-general/junta-directiva.jpg",
+    "../assets/gallery/grupo-general/marketing-e-identidad.jpg",
     "../assets/gallery/rama-icesi-2026.jpg",
-    "../assets/events/sbrm-2026-guadalajara/0[0-5].jpg",
-    "../assets/awards/lidera-2026-conecta-comunidad/0[12]-*.jpg",
-    "../assets/images/members/*/{perfil,mini}.jpg",
+    "../assets/community/02.jpg",
+    "../assets/community/03.jpg",
+    "../assets/community/05.jpg",
+    "../assets/community/06.jpg",
+    "../assets/community/07.jpg",
+    "../assets/community/08.jpg",
   ],
   { eager: true },
 );
-// De cada miembro, la foto normal (mini) si existe; el póster con texto no.
-for (const k of Object.keys(pool)) {
-  if (k.endsWith("/perfil.jpg") && pool[k.replace("/perfil.jpg", "/mini.jpg")]) delete pool[k];
-}
 const photos = Object.entries(pool)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, mod]) => mod.default);
