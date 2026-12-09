@@ -27,6 +27,8 @@ import { photoFor } from "./photos";
 import type { CV } from "./cv";
 import juradoPhoto from "../assets/images/advisors/jose-luis-jurado-munoz.jpg";
 import navarroPhoto from "../assets/images/advisors/andres-navarro-cadavid.jpg";
+import villegasPhoto from "../assets/images/advisors/norha-m-villegas.jpg";
+import sarriaPhoto from "../assets/images/advisors/milton-orlando-sarria-paja.jpg";
 
 export const GENERAL_GROUP = {
   slug: "grupo-general",
@@ -156,8 +158,75 @@ export const advisors: Advisor[] = [
     role: "Asesora",
     bio: "Ingeniera de software de Icesi y doctora en Ciencias de la Computación (University of Victoria, Canadá). Fue decana de la Facultad Barberi de Ingeniería de Icesi y la primera mujer en Colombia en ser IEEE Senior Member. Hoy dirige el programa de Ingeniería de Software de la University of Victoria.",
     url: "https://www.uvic.ca/ecs/software/research/our-researchers/villegas-norha-m.php",
+    photo: villegasPhoto,
+    headline: "Directora del programa de Ingeniería de Software · University of Victoria (Canadá)",
+    cv: {
+      experiencia: [
+        { cargo: "Directora del programa de Ingeniería de Software", lugar: "University of Victoria, Canadá", periodo: "Actual" },
+        { cargo: "Decana de la Facultad Barberi de Ingeniería, Diseño y Ciencias Aplicadas", lugar: "Universidad Icesi" },
+        {
+          cargo: "Directora del programa de Ingeniería de Sistemas",
+          lugar: "Universidad Icesi",
+          detalle: "Durante 9 años, en los que lo posicionó entre los mejores del país.",
+        },
+        { cargo: "Profesora asociada, Departamento de Computación y Sistemas Inteligentes", lugar: "Universidad Icesi" },
+      ],
+      formacion: [
+        { titulo: "Doctorado en Ciencias de la Computación", lugar: "University of Victoria, Canadá" },
+        { titulo: "Ingeniería de Software", lugar: "Universidad Icesi" },
+      ],
+      proyectos: [
+        {
+          nombre: "Mitigating Uncertainty Interactions in GenAI-based Adaptive Systems",
+          detalle: "Artículo en ACSOS 2026",
+          url: "https://conf.researchr.org/profile/conf/norhamvillegas",
+        },
+      ],
+      reconocimientos: [
+        "Primera mujer en Colombia en ser IEEE Senior Member",
+        "Women that Build – Global Digital Leader 2022, Globant",
+      ],
+      habilidades: ["Ingeniería de software", "Gemelos digitales", "Sistemas autoadaptativos", "Educación STEM"],
+    },
   },
-  { unit: "cis", name: "Milton Orlando Sarria-Paja", role: "Asesor", slug: "milton-orlando-sarria-paja" },
+  {
+    unit: "cis",
+    name: "Milton Orlando Sarria-Paja",
+    role: "Asesor",
+    slug: "milton-orlando-sarria-paja",
+    photo: sarriaPhoto,
+    headline: "Profesor · Universidad Icesi",
+    bio: "Ingeniero electrónico y magíster en Automatización Industrial de la Universidad Nacional de Colombia, y doctor en Telecomunicaciones del INRS (Montreal, Canadá). Se especializa en procesamiento de señales, reconocimiento de patrones y aprendizaje automático aplicados a la salud, la rehabilitación, el procesamiento de voz y la bioacústica. Su producción científica suma más de 560 citas en Google Scholar.",
+    url: "https://www.linkedin.com/in/miltonsarriapaja/",
+    cv: {
+      experiencia: [
+        { cargo: "Profesor", lugar: "Universidad Icesi", periodo: "2024 – hoy" },
+        { cargo: "Profesor", lugar: "Universidad Santiago de Cali", periodo: "2017 – 2023" },
+        {
+          cargo: "Investigador doctoral",
+          lugar: "INRS – Institut national de la recherche scientifique (Montreal)",
+          periodo: "2012 – 2017",
+          detalle: "Investigación sobre el análisis y las aplicaciones de la voz susurrada.",
+        },
+        { cargo: "Pasantía de investigación", lugar: "Honda Research Institute Europe (Alemania)", periodo: "2015 – 2016" },
+        { cargo: "Investigador y docente", lugar: "Instituto Tecnológico Metropolitano (Medellín)", periodo: "2009 – 2011" },
+        { cargo: "Docente", lugar: "Universidad Autónoma de Manizales", periodo: "2007 – 2009" },
+        { cargo: "Joven investigador y docente", lugar: "Universidad Nacional de Colombia (Manizales)", periodo: "2007 – 2009" },
+      ],
+      formacion: [
+        { titulo: "Doctorado en Telecomunicaciones", lugar: "INRS, Canadá", periodo: "2012 – 2017" },
+        { titulo: "Maestría en Ingeniería – Automatización Industrial", lugar: "Universidad Nacional de Colombia", periodo: "2006 – 2009" },
+        { titulo: "Ingeniería Electrónica", lugar: "Universidad Nacional de Colombia", periodo: "2001 – 2006" },
+      ],
+      proyectos: [{ nombre: "Sitio personal", url: "https://miltonsp.com/" }],
+      habilidades: ["Ciencia de datos", "IA aplicada", "Machine learning", "Deep learning", "Procesamiento de señales", "Aplicaciones biomédicas"],
+      idiomas: [
+        { idioma: "Español", nivel: "Nativo" },
+        { idioma: "Inglés", nivel: "Profesional" },
+        { idioma: "Francés", nivel: "Básico" },
+      ],
+    },
+  },
   { unit: "wie", name: "Angela Villota", role: "Asesora", slug: "angela-villota" },
 ];
 
