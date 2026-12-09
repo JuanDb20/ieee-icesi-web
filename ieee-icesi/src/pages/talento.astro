@@ -35,7 +35,9 @@ const people = team.map((p) => {
     ? `${p.role} de la rama`
     : groups.find((g) => g.role !== "Miembro")
       ? `${groups.find((g) => g.role !== "Miembro")!.role} · ${groups.find((g) => g.role !== "Miembro")!.label}`
-      : "Miembro y voluntario";
+      : p.volunteer === false
+        ? "Miembro IEEE"
+        : "Miembro y voluntario";
   const grad = cv?.formacion?.[0]?.periodo?.match(/(20\d\d)\s*$/)?.[1];
   const english = cv?.idiomas?.find((i) => /ingl/i.test(i.idioma))?.nivel;
   const fac = facultyOf(p.career);
