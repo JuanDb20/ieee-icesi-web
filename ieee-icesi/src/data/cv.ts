@@ -17,6 +17,19 @@
 //   3. PDF opcional: guarda el archivo como public/cv/<slug>.pdf y pon pdf: true.
 // ============================================
 
+/** Áreas del directorio de talento (/talento). */
+export const AREAS = [
+  "Desarrollo de software",
+  "Datos e IA",
+  "Nube y DevOps",
+  "Redes y telecomunicaciones",
+  "Diseño UX/UI",
+  "Operaciones y procesos",
+  "Ciencias de la vida",
+  "Legal Tech",
+  "Marketing y comunicación",
+] as const;
+
 export interface CV {
   /** 2–3 líneas: perfil profesional */
   resumen?: string;
@@ -27,6 +40,8 @@ export interface CV {
   habilidades?: string[];
   idiomas?: { idioma: string; nivel: string }[];
   reconocimientos?: string[];
+  /** Áreas de interés para el directorio de talento (ver AREAS) */
+  areas?: string[];
   /** true si existe public/cv/<slug>.pdf */
   pdf?: boolean;
   /** Fecha de la última actualización, ej. "2026-12" */
@@ -50,6 +65,7 @@ EJEMPLO (copiar dentro de `cvs`):
 
 export const cvs: Record<string, CV> = {
   "luis-felipe-cadena-cortes": {
+    areas: ["Desarrollo de software", "Datos e IA", "Marketing y comunicación"],
     resumen:
       "Estudiante de Ingeniería de Sistemas que apunta al diseño y la arquitectura de soluciones de software potenciadas por IA. Construye esa base con desarrollo full-stack (Next.js, TypeScript, Python y Java), bases de datos relacionales, Docker, CI/CD e integración de APIs de modelos de lenguaje.",
     experiencia: [
@@ -78,6 +94,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "faiber-stiven-piedrahita": {
+    areas: ["Desarrollo de software", "Datos e IA"],
     resumen:
       "Estudiante de Ingeniería de Sistemas con ganas de aprender y crecer en el mundo de la tecnología. Con una base sólida en programación, busca desarrollar soluciones innovadoras y seguir avanzando en desarrollo de software y resolución de problemas.",
     experiencia: [
@@ -94,6 +111,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "natalia-delgado": {
+    areas: ["Datos e IA", "Diseño UX/UI"],
     resumen:
       "Estudiante de Ingeniería de Sistemas apasionada por la innovación tecnológica, con ganas de explorar la industria tech, movida por la curiosidad y el aprendizaje activo.",
     experiencia: [
@@ -116,6 +134,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "juan-diego-balanta-molina": {
+    areas: ["Desarrollo de software", "Legal Tech", "Datos e IA"],
     resumen:
       "Desarrollador de software enfocado en Legal Tech: tecnología que acerca la justicia y los servicios legales a las personas. Cree que el mayor potencial del derecho y la ingeniería de sistemas aparece cuando trabajan juntos al servicio de la sociedad. Investiga cómo la IA generativa afecta la forma en que los estudiantes aprenden a programar.",
     experiencia: [
@@ -164,6 +183,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "laura-fernandez-arango": {
+    areas: ["Operaciones y procesos", "Datos e IA"],
     resumen:
       "Estudiante de Ingeniería Industrial con formación en optimización de procesos, modelado cuantitativo y gestión de operaciones. Hace parte de un semillero de investigación en astrobiología y modelado computacional. Le interesan la cadena de suministro, la investigación de operaciones y el modelado de datos.",
     experiencia: [
@@ -185,6 +205,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "alejandro-osejo-ochoa": {
+    areas: ["Desarrollo de software", "Datos e IA", "Nube y DevOps"],
     resumen:
       "Estudiante de Ingeniería de Sistemas interesado en desarrollo de software, ciencia de datos, inteligencia artificial y arquitectura de sistemas. Le apasiona crear soluciones eficientes, seguras y escalables y aplicar metodologías ágiles. Ha recibido reconocimientos por excelencia académica en varios semestres.",
     experiencia: [
@@ -203,6 +224,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "alejandro-londono": {
+    areas: ["Desarrollo de software", "Nube y DevOps"],
     resumen:
       "Estudiante de Ingeniería de Sistemas con experiencia diseñando y construyendo aplicaciones web y móviles a la medida, automatización de procesos y prácticas DevOps con tecnologías modernas y escalables.",
     experiencia: [
@@ -225,6 +247,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "maria-juliana-marin-shek": {
+    areas: ["Desarrollo de software", "Diseño UX/UI"],
     resumen:
       "Estudiante de Ingeniería de Sistemas enfocada en desarrollo web front-end y diseño de interfaces. Empezó su camino en ingeniería electrónica y hoy construye productos web con buenas prácticas, calidad y mantenibilidad. Le gusta liderar, enseñar y aprender en equipo.",
     experiencia: [
@@ -258,6 +281,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "samuel-barona": {
+    areas: ["Redes y telecomunicaciones", "Nube y DevOps"],
     resumen:
       "Estudiante de Ingeniería Telemática interesado en telecomunicaciones, redes, nube y DevOps: GPON, FTTH, Ansible, infraestructura como código, Kubernetes, AWS, Azure y GCP.",
     experiencia: [
@@ -277,6 +301,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "catalina-aguirre-arroyo": {
+    areas: ["Ciencias de la vida", "Datos e IA", "Operaciones y procesos"],
     resumen:
       "Estudiante de Biología que aplica métodos cuantitativos y computacionales para entender sistemas biológicos e industriales, desde la transmisión de enfermedades hasta procesos agrícolas y líneas de producción. Trabaja en la intersección entre biología, ciencia de datos y mejora de procesos.",
     experiencia: [
@@ -318,6 +343,7 @@ export const cvs: Record<string, CV> = {
     actualizado: "2026-12",
   },
   "manuela-marin-millan": {
+    areas: ["Desarrollo de software", "Datos e IA"],
     resumen:
       "Estudiante de sexto semestre de Ingeniería de Sistemas interesada en desarrollo de software, automatización de procesos, inteligencia artificial y transformación digital. Ha desarrollado proyectos de software, bases de datos, desarrollo web y automatización.",
     experiencia: [
