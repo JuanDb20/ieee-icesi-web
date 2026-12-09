@@ -67,6 +67,20 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "jennifer-castro": {
+    areas: ["Desarrollo de software"],
+    resumen:
+      "Estudiante de octavo semestre de Ingeniería de Sistemas en la Universidad Icesi, interesada en la divulgación científica y la exploración espacial. Hace parte de los capítulos AESS, CIS y WIE.",
+    experiencia: [
+      {
+        cargo: "Conferencista",
+        lugar: "IEEE AESS Icesi × Programa de Biología",
+        detalle: "Charla \"Lugares de estacionamiento en el sistema solar: Puntos de Lagrange\".",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "8.º semestre" }],
+    actualizado: "2026-12",
+  },
   "esteban-gaviria-zambrano": {
     areas: ["Datos e IA", "Desarrollo de software", "Nube y DevOps"],
     resumen:

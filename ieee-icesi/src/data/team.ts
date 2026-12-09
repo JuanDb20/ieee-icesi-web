@@ -212,6 +212,7 @@ export const team: TeamMember[] = [
   {
     id: "jennifer-castro",
     name: "Jennifer Castro",
+    career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: ["aes", "cis", "wie"],
   },
