@@ -15,6 +15,7 @@
 //     mini.jpg     → foto normal (sin editar) para las miniaturas cuando
 //                    perfil.jpg es un póster con texto
 //     poster-<comité>.jpg → póster de esa persona en la página de ese comité
+//     linkedin.jpg → foto profesional para las tarjetas de /community
 //   Formatos: .jpg .jpeg .png .webp. No hay que tocar ningún .ts.
 //
 // Miniaturas (photoFor): grupo → mini → perfil (póster) → `photo` de team.ts → iniciales.
@@ -51,3 +52,8 @@ export function posterFor(person: TeamMember, where = "perfil"): ImageMetadata |
   return mine[`poster-${where}`] ?? mine[where] ?? mine.perfil ?? mine.mini ?? person.photo;
 }
 
+
+/** Foto profesional (LinkedIn) para las tarjetas de /community, si la hay. */
+export function linkedinPhoto(person: Pick<TeamMember, "name">): ImageMetadata | undefined {
+  return byPerson[personSlug(person)]?.linkedin;
+}

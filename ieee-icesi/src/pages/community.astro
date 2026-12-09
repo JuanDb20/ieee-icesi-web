@@ -13,7 +13,7 @@ import Layout from "../layouts/Layout.astro";
 import AndySection from "../components/sections/AndySection.astro";
 import { Image } from "astro:assets";
 import { team, committees, belongsTo, roleIn, membershipSlug, personSlug } from "../data/team";
-import { photoFor } from "../data/photos";
+import { photoFor, linkedinPhoto } from "../data/photos";
 import ThemedLogo from "../components/ThemedLogo.astro";
 import { branchLogo, generalLogo, icesiLogos } from "../data/icesiLogos";
 import { unitBoard, branchBoard, generalBoard, ggBoard, ggMembers } from "../data/structure";
@@ -103,7 +103,7 @@ const splitBoard = <T extends { displayRole: string }>(section: { group: string;
 };
 
 // Todas las secciones en orden: juntas → capítulos → comités → resto
-const sections = [
+const rawSections = [
   ...boardSections,
   ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
   {
@@ -134,6 +134,12 @@ const sections = [
       ]
     : []),
 ];
+// En las tarjetas de Comunidad va la foto profesional (LinkedIn) de quien la tenga;
+// las fotos de la sesión 2026 quedan para las páginas de cada comité.
+const sections = rawSections.map((sec) => ({
+  ...sec,
+  people: sec.people.map((p) => ({ ...p, displayPhoto: linkedinPhoto(p) ?? p.displayPhoto })),
+}));
 
 // ── Organigrama de navegación ──
 // IEEE ICESI (juntas) → capítulos técnicos | Grupo General (con sus comités) | grupos de afinidad
