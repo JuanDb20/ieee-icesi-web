@@ -8,6 +8,7 @@ import { Image } from "astro:assets";
 import { committees, team, belongsTo, roleIn, personSlug, findPerson } from "../../data/team";
 import { posterFor } from "../../data/photos";
 import { committeeThemes, TRADEMARK_NOTE } from "../../data/committeeThemes";
+import { ggBoard } from "../../data/structure";
 import { initials } from "../../data/structure";
 
 export function getStaticPaths() {
@@ -24,16 +25,13 @@ const rk = (r: string) => {
   const i = ORDER.findIndex((k) => r.toLowerCase().startsWith(k));
   return r === "Miembro" ? 99 : i === -1 ? 50 : i;
 };
-const members = t.members
-  ? t.members
-      .map((m) => ({ p: findPerson(m.slug)!, role: m.role }))
-      .filter((m) => m.p)
-      .map((m) => ({ ...m, photo: posterFor(m.p, committee.slug) }))
+const members = t.board
+  ? ggBoard().map((s) => ({ p: s.person, role: s.role, photo: posterFor(s.person, committee.slug) }))
   : team
       .filter((p) => belongsTo(p.committees, committee.slug))
       .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: posterFor(p, committee.slug) }))
       .sort((a, b) => rk(a.role) - rk(b.role) || a.p.name.localeCompare(b.p.name, "es"));
-const leaders = t.members ? [] : members.filter((m) => m.role !== "Miembro");
+const leaders = t.board ? [] : members.filter((m) => m.role !== "Miembro");
 const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
 ---
 
