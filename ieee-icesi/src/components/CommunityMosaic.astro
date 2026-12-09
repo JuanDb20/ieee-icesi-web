@@ -21,15 +21,27 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import Button from "./ui/Button.astro";
 
-// Carga automática de las fotos de la comunidad
-const modules = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/community/*.{jpg,jpeg,png,webp}",
+// Pool de fotos: comunidad, sesión del Grupo General 2026, SBRM, Lidera…
+// En cada visita el mosaico muestra 10 al azar (ver el script de abajo),
+// así la sección cambia y no se ve siempre igual.
+import { getImage } from "astro:assets";
+const pool = import.meta.glob<{ default: ImageMetadata }>(
+  [
+    "../assets/community/*.{jpg,jpeg,png,webp}",
+    "../assets/gallery/grupo-general/*.{jpg,jpeg,png,webp}",
+    "../assets/gallery/rama-icesi-2026.jpg",
+    "../assets/events/sbrm-2026-guadalajara/0[0-5].jpg",
+    "../assets/awards/lidera-2026-conecta-comunidad/0[12]-*.jpg",
+    "../assets/images/members/*/perfil.jpg",
+  ],
   { eager: true },
 );
-
-const photos = Object.entries(modules)
+const photos = Object.entries(pool)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, mod]) => mod.default);
+const poolSrcs = await Promise.all(
+  photos.map(async (p) => (await getImage({ src: p, width: 400, height: 400, fit: "cover", format: "webp" })).src),
+);
 
 // 10 posiciones del mosaico. Cada una: ubicación, ancho, rotación (rot),
 // y retraso de la animación (delay) para que no floten todas a la vez.
@@ -46,28 +58,21 @@ const positions = [
   { style: "bottom:4%; right:2%;", w: 168, rot: -5, delay: "0.7s" },
 ];
 
-const tiles = photos.slice(0, positions.length).map((photo, i) => ({
-  photo,
-  ...positions[i],
-}));
+// Selección inicial estable (se ve sin JS); el script la baraja al cargar.
+const step = Math.max(1, Math.floor(poolSrcs.length / positions.length));
+const tiles = positions.map((pos, i) => ({ src: poolSrcs[(i * step) % poolSrcs.length], ...pos }));
 ---
 
 <section class="community-section">
   <!-- Mosaico de polaroids (oculto en móvil) -->
-  <div class="community-mosaic" aria-hidden="true">
+  <div class="community-mosaic" aria-hidden="true" data-pool={JSON.stringify(poolSrcs)}>
     {
       tiles.map((tile) => (
         <div
           class="polaroid"
           style={`${tile.style} width:${tile.w}px; --rot:${tile.rot}deg; --delay:${tile.delay};`}
         >
-          <Image
-            src={tile.photo}
-            alt=""
-            width={tile.w * 2}
-            loading="lazy"
-            decoding="async"
-          />
+          <img src={tile.src} alt="" width={tile.w} height={tile.w} loading="lazy" decoding="async" data-mosaic-img />
         </div>
       ))
     }
@@ -86,6 +91,20 @@ const tiles = photos.slice(0, positions.length).map((photo, i) => ({
   </div>
 </section>
 
+<script>
+  // Baraja el pool y llena las 10 polaroids con fotos distintas en cada visita.
+  document.querySelectorAll<HTMLElement>(".community-mosaic[data-pool]").forEach((box) => {
+    const pool: string[] = JSON.parse(box.dataset.pool || "[]");
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    box.querySelectorAll<HTMLImageElement>("[data-mosaic-img]").forEach((img, i) => {
+      if (pool[i]) img.src = pool[i];
+    });
+  });
+</script>
+
 <style>
   .community-section {
     position: relative;
@@ -96,23 +115,6 @@ const tiles = photos.slice(0, positions.length).map((photo, i) => ({
     min-height: 560px;
   }
 
-  /* Glow radial central: halo azul suave detrás del texto */
-  .community-section::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 800px;
-    height: 500px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(
-      ellipse at center,
-      color-mix(in srgb, var(--color-ieee-blue) 14%, transparent),
-      transparent 65%
-    );
-    pointer-events: none;
-    z-index: 0;
-  }
 
   .community-mosaic {
     position: absolute;

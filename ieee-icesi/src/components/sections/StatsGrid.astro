@@ -1,258 +1,152 @@
 ---
 /**
- * STATS GRID — IEEE ICESI ("Nuestra familia")
- * Estadísticas con conteo animado + tarjetas con acento de color.
- * UN SOLO componente que respeta el tema (claro/oscuro) vía variables --hero-*.
- * Fusiona las versiones clara y oscura en una.
- * By: Majumashe - WebMaster 2026
+ * STATS — "La rama en números"
+ * Versión editorial: cifras grandes en Caslon, separadas por líneas finas,
+ * con una nota corta debajo de cada una. Sin tarjetas, iconos ni degradados.
+ * Las cifras salen de los datos (branch.ts, events.ts, awards.ts, chapters.ts, team.ts).
  */
-
 import { BRANCH } from "../../data/branch";
 import { events } from "../../data/events";
 import { awards } from "../../data/awards";
+import { chapters } from "../../data/chapters";
+import { committees } from "../../data/team";
 
 const year = new Date().getFullYear();
 const eventsThisYear = events.filter((e) => e.date.startsWith(String(year))).length;
+const units = chapters.length + 1; // capítulos y grupos + Grupo General
 
 const stats = [
-  { to: BRANCH.volunteers, label: "Voluntarios", accent: "var(--color-ieee-blue)", icon: "users" },
-  { to: BRANCH.ieeeMembers, label: "Miembros IEEE", accent: "var(--color-ieee-blue)", icon: "users" },
-  { to: eventsThisYear, label: `Eventos en ${year}`, accent: "var(--color-teal)", icon: "coffee" },
-  { to: 4, label: "Proyectos", accent: "var(--color-ieee-blue)", icon: "code" },
-  { to: 11, label: "Comités y grupos", accent: "var(--color-teal)", icon: "groups" },
-  { to: awards.length, label: "Reconocimientos", accent: "var(--color-warning)", icon: "trophy", float: true },
+  { to: BRANCH.volunteers, label: "Voluntarios", note: "con y sin membresía IEEE" },
+  { to: BRANCH.ieeeMembers, label: "Miembros IEEE", note: "con membresía activa" },
+  { to: eventsThisYear, label: `Eventos en ${year}`, note: "charlas, talleres y congresos" },
+  { to: units, label: "Grupos", note: `Grupo General, ${chapters.length} capítulos y grupos de afinidad` },
+  { to: committees.length, label: "Comités", note: "dentro del Grupo General" },
+  { to: awards.length, label: "Reconocimientos", note: `de IEEE Colombia y la Universidad Icesi`, href: "/awards" },
 ];
-
-const icons: Record<string, string> = {
-  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-  code: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-  coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
-  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
-  groups: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
-};
 ---
 
-<section class="nf relative overflow-hidden px-6 py-20 lg:px-14" data-nf>
-  <!-- Glow radial -->
-  <div
-    class="pointer-events-none absolute -top-44 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full"
-    style="background:radial-gradient(ellipse at center, color-mix(in srgb, var(--color-ieee-blue) 20%, transparent), transparent 60%)"
-  >
-  </div>
-  <!-- Grilla decorativa -->
-  <div class="nf-grid pointer-events-none absolute inset-0"></div>
-
-  <header class="relative z-10 mx-auto mb-16 max-w-[1080px]">
-    <!-- Kicker editorial: línea lateral + versalitas (estándar del sitio) -->
-    <div class="mb-4 border-l-[3px] border-ieee-blue pl-3">
-      <span
-        class="text-xs font-medium tracking-[1.5px] text-ieee-blue uppercase"
-      >
-        La comunidad
-      </span>
+<section class="st" data-nf>
+  <div class="mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
+    <div class="st-head">
+      <div class="mb-3 border-l-[3px] pl-3" style="border-color:var(--brand-accent)">
+        <span class="text-xs font-medium tracking-[1.5px] uppercase" style="color:var(--brand-accent)">Nuestra familia</span>
+      </div>
+      <h2 class="st-title">La rama en números</h2>
     </div>
-    <h2 class="nf-title m-0 text-3xl font-bold tracking-tight lg:text-4xl">
-      Nuestra familia
-    </h2>
-    <p class="nf-sub mt-3 max-w-lg text-lg leading-relaxed">
-      Un vistazo rápido de lo que hemos construido juntos.
-    </p>
-  </header>
 
-  <div
-    class="relative z-10 mx-auto grid max-w-[1080px] grid-cols-1 gap-[22px] sm:grid-cols-2 lg:grid-cols-3"
-  >
-    {
-      stats.map((s, i) => (
-        <article
-          class="nf-card relative overflow-hidden rounded-[22px] border p-[34px_30px_30px]"
-          style={`--accent:${s.accent}; animation-delay:${0.05 + i * 0.07}s`}
-        >
-          <span class="nf-line absolute inset-x-[30px] top-0 h-0.5 opacity-75" />
-          <div
-            class={`nf-icon mb-[22px] inline-flex h-[60px] w-[60px] items-center justify-center rounded-2xl${s.float ? " nf-float" : ""}`}
-          >
-            <svg
-              width="30"
-              height="30"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              set:html={icons[s.icon]}
-            />
-          </div>
-          <div class="nf-num text-[54px] leading-none font-black tracking-[-0.03em]">
-            <span data-count data-to={s.to}>
-              0
-            </span>
-          </div>
-          <div class="nf-label mt-2.5 text-[15px] font-semibold tracking-[0.04em]">
-            {s.label}
-          </div>
-        </article>
-      ))
-    }
+    <div class="st-grid">
+      {
+        stats.map((s) => {
+          const Tag = s.href ? "a" : "div";
+          return (
+            <Tag class="st-item" href={s.href}>
+              <p class="st-num">
+                <span data-count data-to={s.to}>
+                  {s.to}
+                </span>
+              </p>
+              <p class="st-label">{s.label}</p>
+              <p class="st-note">{s.note}</p>
+            </Tag>
+          );
+        })
+      }
+    </div>
   </div>
 </section>
 
+<script>
+  // Conteo suave al entrar en pantalla (respeta reduced-motion).
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-nf] [data-count]").forEach((el) => {
+    const to = Number(el.dataset.to || 0);
+    if (reduce || !("IntersectionObserver" in window)) return;
+    el.textContent = "0";
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const step = (now: number) => {
+          const k = Math.min(1, (now - t0) / 1100);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+  });
+</script>
+
 <style>
-  /* Fondo y textos siguen el tema */
-  .nf {
-    background-color: var(--hero-bg);
-    color: var(--hero-text);
-    transition: background-color 0.3s ease;
-  }
-  .nf-title {
+  .st {
+    background: var(--hero-bg);
     color: var(--hero-text);
   }
-  .nf-sub {
+  .st-head {
+    margin-bottom: 36px;
+  }
+  .st-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+  }
+  .st-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 18%, transparent);
+  }
+  .st-item {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 30px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    color: inherit;
+    text-decoration: none;
+  }
+  .st-item:not(:nth-child(3n + 1)) {
+    padding-left: 28px;
+    border-left: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  a.st-item:hover .st-label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .st-num {
+    order: 1;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 6vw, 4.8rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .st-label {
+    order: 2;
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .st-note {
+    order: 3;
+    margin: 4px 0 0;
+    font-size: 14px;
     color: var(--hero-text-muted);
   }
-  .nf-num {
-    color: var(--hero-text);
-  }
-  .nf-label {
-    color: var(--hero-text-muted);
-  }
-
-  /* Grilla decorativa: la línea se adapta al texto del tema */
-  .nf-grid {
-    background-image:
-      linear-gradient(
-        color-mix(in srgb, var(--hero-text) 4%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--hero-text) 4%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 54px 54px;
-    background-position: center 200px;
-    -webkit-mask-image: radial-gradient(
-      ellipse 90% 60% at 50% 70%,
-      #000 10%,
-      transparent 95%
-    );
-    mask-image: radial-gradient(
-      ellipse 90% 60% at 50% 70%,
-      #000 10%,
-      transparent 95%
-    );
-  }
-
-  /* Tarjetas: fondo y borde derivan del acento + tema */
-  .nf-card {
-    opacity: 0;
-    background: linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--accent) 10%, var(--hero-bg)),
-      var(--hero-bg)
-    );
-    border-color: color-mix(in srgb, var(--hero-text) 10%, transparent);
-    animation: nf-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    transition:
-      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-      border-color 0.35s,
-      box-shadow 0.35s;
-  }
-  .nf-card:hover {
-    transform: translateY(-6px);
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    box-shadow: 0 24px 50px -26px var(--accent);
-  }
-
-  .nf-line {
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  }
-  .nf-icon {
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
-  }
-  .nf-float {
-    animation: nf-float 3.4s ease-in-out infinite;
-  }
-
-  @keyframes nf-rise {
-    from {
-      opacity: 0;
-      transform: translateY(22px);
+  @media (max-width: 760px) {
+    .st-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    to {
-      opacity: 1;
-      transform: translateY(0);
+    .st-item,
+    .st-item:not(:nth-child(3n + 1)) {
+      padding: 22px 16px 24px 0;
+      border-left: 0;
     }
-  }
-  @keyframes nf-float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-6px);
-    }
-  }
-
-  /* Respeta a quien pide menos movimiento */
-  @media (prefers-reduced-motion: reduce) {
-    .nf-card {
-      opacity: 1;
-      animation: none;
-    }
-    .nf-float {
-      animation: none;
-    }
-    .nf-card:hover {
-      transform: none;
+    .st-item:nth-child(2n) {
+      padding-left: 16px;
+      border-left: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
     }
   }
 </style>
-
-<script>
-  const root = document.querySelector("[data-nf]");
-  if (root) {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const els = [...root.querySelectorAll<HTMLElement>("[data-count]")];
-
-    const run = (el: HTMLElement) => {
-      const to = Number(el.dataset.to);
-      if (reduceMotion) {
-        el.textContent = String(to);
-        return;
-      }
-      const dur = 1400;
-      const start = performance.now();
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / dur);
-        const e = 1 - Math.pow(1 - p, 3);
-        el.textContent = String(Math.round(to * e));
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = String(to);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (ents) => {
-          ents.forEach((en) => {
-            if (en.isIntersecting) {
-              run(en.target as HTMLElement);
-              io.unobserve(en.target);
-            }
-          });
-        },
-        { threshold: 0.4 },
-      );
-      els.forEach((el) => io.observe(el));
-    } else {
-      els.forEach(run);
-    }
-  }
-</script>
