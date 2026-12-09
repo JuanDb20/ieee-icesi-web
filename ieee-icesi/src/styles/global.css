@@ -201,3 +201,11 @@ h3,
 h4 {
   font-weight: 400 !important;
 }
+
+
+/* Nunca scroll horizontal en móvil: si algún elemento decorativo se sale,
+   el navegador no "aleja" la página ni la muestra como escritorio. */
+html,
+body {
+  overflow-x: clip;
+}
