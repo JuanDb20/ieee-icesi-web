@@ -9,6 +9,8 @@ import comunidad from "../assets/committees/comunidad-alianzas.jpg";
 import innovacion from "../assets/committees/innovacion-desarrollo.jpg";
 import marketing from "../assets/committees/marketing-identidad.jpg";
 import juntaCollage from "../assets/committees/junta-directiva-collage.jpg";
+import comunidadCollage from "../assets/committees/comunidad-alianzas-collage.jpg";
+import marketingCollage from "../assets/committees/marketing-identidad-collage.jpg";
 import innovacionCollage from "../assets/committees/innovacion-desarrollo-collage.jpg";
 
 export interface CommitteeTheme {
@@ -47,6 +49,8 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     bg2: "#0a3a22",
     accent: "#35e07f",
     ink: "#000000",
+    inspiredBy: "Grand Theft Auto: San Andreas",
+    collage: comunidadCollage,
   },
   "innovacion-desarrollo": {
     slug: "innovacion-desarrollo",
@@ -75,6 +79,8 @@ export const committeeThemes: Record<string, CommitteeTheme> = {
     bg2: "#4a0b47",
     accent: "#ff3d9e",
     ink: "#c4126f",
+    inspiredBy: "Grand Theft Auto: Vice City",
+    collage: marketingCollage,
   },
 };
 
