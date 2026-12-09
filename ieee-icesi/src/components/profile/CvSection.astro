@@ -1,0 +1,254 @@
+---
+/**
+ * Sección "Hoja de vida" del perfil de un miembro (datos en src/data/cv.ts).
+ */
+import type { CV } from "../../data/cv";
+
+interface Props {
+  cv: CV;
+  slug: string;
+}
+const { cv, slug } = Astro.props;
+const fmtDate = (s?: string) => {
+  if (!s) return "";
+  const [y, m] = s.split("-").map(Number);
+  return m ? new Date(y, m - 1, 1).toLocaleDateString("es-CO", { month: "long", year: "numeric" }) : String(y);
+};
+const hasTimeline = (cv.experiencia?.length ?? 0) + (cv.formacion?.length ?? 0) > 0;
+---
+
+<section class="pf-block cv" id="hoja-de-vida">
+  <div class="cv-head">
+    <h2>Hoja de vida</h2>
+    {
+      cv.pdf && (
+        <a class="cv-pdf" href={`/cv/${slug}.pdf`} target="_blank" rel="noopener">
+          Descargar PDF ↓
+        </a>
+      )
+    }
+  </div>
+  {cv.resumen && <p class="cv-resumen">{cv.resumen}</p>}
+
+  {
+    hasTimeline && (
+      <div class="cv-cols">
+        {cv.experiencia?.length ? (
+          <div>
+            <h3>Experiencia</h3>
+            <ol class="cv-tl">
+              {cv.experiencia.map((e) => (
+                <li>
+                  <p class="cv-t">{e.cargo}</p>
+                  <p class="cv-s">
+                    {e.lugar}
+                    {e.periodo && <span> · {e.periodo}</span>}
+                  </p>
+                  {e.detalle && <p class="cv-d">{e.detalle}</p>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+        {cv.formacion?.length ? (
+          <div>
+            <h3>Formación</h3>
+            <ol class="cv-tl">
+              {cv.formacion.map((f) => (
+                <li>
+                  <p class="cv-t">{f.titulo}</p>
+                  <p class="cv-s">
+                    {f.lugar}
+                    {f.periodo && <span> · {f.periodo}</span>}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
+  {
+    cv.proyectos?.length ? (
+      <>
+        <h3>Proyectos</h3>
+        <ul class="cv-list">
+          {cv.proyectos.map((p) => (
+            <li>
+              {p.url ? (
+                <a href={p.url} target="_blank" rel="noopener" class="cv-t">
+                  {p.nombre} ↗
+                </a>
+              ) : (
+                <span class="cv-t">{p.nombre}</span>
+              )}
+              {p.detalle && <span class="cv-s"> — {p.detalle}</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null
+  }
+
+  {
+    cv.certificaciones?.length ? (
+      <>
+        <h3>Certificaciones y cursos</h3>
+        <ul class="cv-list">
+          {cv.certificaciones.map((c) => (
+            <li>
+              <span class="cv-t">{c.nombre}</span>
+              {(c.emisor || c.anio) && <span class="cv-s"> — {[c.emisor, c.anio].filter(Boolean).join(", ")}</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null
+  }
+
+  {
+    (cv.habilidades?.length || cv.idiomas?.length) && (
+      <div class="cv-cols">
+        {cv.habilidades?.length ? (
+          <div>
+            <h3>Habilidades</h3>
+            <ul class="cv-tags">
+              {cv.habilidades.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        {cv.idiomas?.length ? (
+          <div>
+            <h3>Idiomas</h3>
+            <ul class="cv-list">
+              {cv.idiomas.map((i) => (
+                <li>
+                  <span class="cv-t">{i.idioma}</span> <span class="cv-s">— {i.nivel}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
+  {cv.actualizado && <p class="cv-upd">Actualizado: {fmtDate(cv.actualizado)}</p>}
+</section>
+
+<style>
+  .cv {
+    margin-top: 40px;
+  }
+  .cv h2 {
+    margin-bottom: 14px;
+    font-size: 1.9rem;
+  }
+  .cv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cv-pdf {
+    padding: 6px 14px;
+    border: 1px solid var(--brand-accent);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .cv-pdf:hover {
+    background: var(--brand-accent);
+    color: #fff;
+  }
+  .cv-resumen {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .cv h3 {
+    margin: 26px 0 10px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+  }
+  .cv-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 32px;
+  }
+  .cv-tl {
+    margin: 0;
+    padding: 0 0 0 16px;
+    list-style: none;
+    border-left: 2px solid color-mix(in srgb, var(--brand-accent) 35%, transparent);
+  }
+  .cv-tl li {
+    position: relative;
+  }
+  .cv-tl li + li {
+    margin-top: 14px;
+  }
+  .cv-tl li::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: -21px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+  }
+  .cv-t {
+    font-weight: 500;
+    color: var(--hero-text);
+  }
+  a.cv-t {
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .cv-s,
+  .cv-d {
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .cv-d {
+    margin-top: 2px;
+  }
+  .cv-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv-list li + li {
+    margin-top: 8px;
+  }
+  .cv-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cv-tags li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+    font-size: 14px;
+  }
+  .cv-upd {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+</style>

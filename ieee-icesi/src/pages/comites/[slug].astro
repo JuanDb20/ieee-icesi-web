@@ -5,15 +5,16 @@
  */
 import Layout from "../../layouts/Layout.astro";
 import { Image } from "astro:assets";
-import { committees, team, belongsTo, roleIn, personSlug } from "../../data/team";
+import { committees, team, belongsTo, roleIn, personSlug, findPerson } from "../../data/team";
 import { posterFor } from "../../data/photos";
 import { committeeThemes, TRADEMARK_NOTE } from "../../data/committeeThemes";
 import { initials } from "../../data/structure";
 
 export function getStaticPaths() {
-  return committees
-    .filter((c) => committeeThemes[c.slug])
-    .map((c) => ({ params: { slug: c.slug }, props: { committee: c } }));
+  return Object.values(committeeThemes).map((t) => ({
+    params: { slug: t.slug },
+    props: { committee: committees.find((c) => c.slug === t.slug) ?? { slug: t.slug, name: t.title } },
+  }));
 }
 
 const { committee } = Astro.props;
@@ -23,15 +24,20 @@ const rk = (r: string) => {
   const i = ORDER.findIndex((k) => r.toLowerCase().startsWith(k));
   return r === "Miembro" ? 99 : i === -1 ? 50 : i;
 };
-const members = team
-  .filter((p) => belongsTo(p.committees, committee.slug))
-  .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: posterFor(p, committee.slug) }))
-  .sort((a, b) => rk(a.role) - rk(b.role) || a.p.name.localeCompare(b.p.name, "es"));
-const leaders = members.filter((m) => m.role !== "Miembro");
+const members = t.members
+  ? t.members
+      .map((m) => ({ p: findPerson(m.slug)!, role: m.role }))
+      .filter((m) => m.p)
+      .map((m) => ({ ...m, photo: posterFor(m.p, committee.slug) }))
+  : team
+      .filter((p) => belongsTo(p.committees, committee.slug))
+      .map((p) => ({ p, role: roleIn(p.committees, committee.slug), photo: posterFor(p, committee.slug) }))
+      .sort((a, b) => rk(a.role) - rk(b.role) || a.p.name.localeCompare(b.p.name, "es"));
+const leaders = t.members ? [] : members.filter((m) => m.role !== "Miembro");
 const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
 ---
 
-<Layout title={committee.name} description={`${committee.name} del Grupo General de IEEE Icesi. ${t.description}`}>
+<Layout title={t.slug === "junta-directiva" ? "Junta Directiva del Grupo General" : committee.name} description={`${t.title} del Grupo General de IEEE Icesi. ${t.description}`}>
   <div
     class:list={["cm", `cm--${t.type}`]}
     style={`--bg:${t.bg};--bg2:${t.bg2};--ac:${t.accent};--ink:${t.ink}`}
@@ -40,7 +46,7 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
       <div class="mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.2fr_1fr] lg:px-12">
         <div>
           <a href="/grupo-general" class="cm-back">← Grupo General</a>
-          <p class="cm-kicker">Grupo General · Comité</p>
+          <p class="cm-kicker">{t.kicker ?? "Grupo General · Comité"}</p>
           <h1 class="cm-title">{t.title}</h1>
           <p class="cm-tagline">{t.tagline}</p>
           <p class="cm-lead">{t.description}</p>
@@ -58,7 +64,7 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
           }
         </div>
         <div class="cm-poster">
-          <Image src={t.cover} alt={`Comité de ${t.title}, sesión de fotos 2026`} widths={[600, 1000]} sizes="(max-width: 1024px) 90vw, 40vw" />
+          <Image src={t.cover} alt={`${t.title}, sesión de fotos 2026`} widths={[600, 1000]} sizes="(max-width: 1024px) 90vw, 40vw" />
         </div>
       </div>
     </section>
@@ -88,7 +94,7 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
           t.collage && (
             <div class="cm-inspired">
               <div class="cm-inspired-img">
-                <Image src={t.collage} alt={`Comité de ${t.title}: sesión de fotos inspirada en ${t.inspiredBy}`} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 38vw" />
+                <Image src={t.collage} alt={`${t.title}: sesión de fotos inspirada en ${t.inspiredBy}`} widths={[500, 900]} sizes="(max-width: 900px) 90vw, 38vw" />
               </div>
               <div>
                 <p class="cm-kicker">Sesión de fotos 2026</p>
@@ -104,7 +110,7 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
         }
 
         <div class="cm-others">
-          <span>Otros comités:</span>
+          <span>También en el Grupo General:</span>
           {others.map((o) => <a href={`/comites/${o.slug}`}>{o.title}</a>)}
         </div>
       </div>
@@ -170,6 +176,19 @@ const others = Object.values(committeeThemes).filter((o) => o.slug !== t.slug);
     -webkit-text-stroke: 0.08em var(--ac);
     paint-order: stroke fill;
     text-shadow: 0 0.06em 0 var(--ink), 0 0 30px color-mix(in srgb, var(--ac) 70%, transparent);
+  }
+  .cm--stamp .cm-title {
+    display: inline-block;
+    padding: 0.08em 0.25em 0.12em;
+    border-top: 0.07em solid var(--ac);
+    border-bottom: 0.07em solid var(--ac);
+    background: #000;
+    font-family: "Bowlby One", var(--font-sans), sans-serif !important;
+    font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+    letter-spacing: 0.01em !important;
+    color: var(--ac);
+    transform: rotate(-2deg);
+    box-shadow: 0.08em 0.1em 0 rgba(0, 0, 0, 0.6);
   }
   .cm--gothic .cm-title {
     font-family: "UnifrakturMaguntia", serif !important;

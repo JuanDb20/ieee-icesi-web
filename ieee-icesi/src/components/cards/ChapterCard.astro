@@ -13,7 +13,8 @@
  */
 
 import type { Chapter } from "../../data/chapters";
-import ChapterArt from "../chapters/ChapterArt.astro";
+import ThemedLogo from "../ThemedLogo.astro";
+import { icesiLogos } from "../../data/icesiLogos";
 
 interface Props {
   chapter: Chapter;
@@ -40,12 +41,15 @@ const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.
   data-search={searchText}
   aria-label={`Ver el capítulo ${chapter.name} — ${chapter.fullName}`}
 >
-  <!-- Ilustración: la escena técnica del capítulo -->
+  <!-- Logo oficial del capítulo en Icesi (versión blanca en modo oscuro) -->
   <div class="ch-art">
-    <ChapterArt art={chapter.art} animated />
-    <span class="ch-logo">
-      <img src={chapter.logo.src} alt="" loading="lazy" decoding="async" />
-    </span>
+    {
+      icesiLogos[chapter.slug] ? (
+        <ThemedLogo logo={icesiLogos[chapter.slug]} alt={`Logo de ${chapter.fullName} Icesi`} width={560} class="ch-mark" />
+      ) : (
+        <img src={chapter.logo.src} alt="" class="ch-mark" loading="lazy" decoding="async" />
+      )
+    }
   </div>
 
   <div class="ch-body">
@@ -128,29 +132,21 @@ const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.
     border-bottom: 1px solid color-mix(in srgb, var(--card-color) 22%, transparent);
     overflow: hidden;
   }
-  .ch-art :global(svg.chapter-art) {
+  .ch-art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    padding: 12% 14%;
+  }
+  .ch-art :global(.ch-mark) {
+    width: 100%;
+    height: 100%;
     transition: transform 0.45s ease;
   }
-  .ch-card:hover .ch-art :global(svg.chapter-art) {
-    transform: scale(1.06);
+  .ch-card:hover .ch-art :global(.ch-mark) {
+    transform: scale(1.05);
   }
 
-  /* Logo oficial sobre pastilla blanca (los SVG de marca son oscuros) */
-  .ch-logo {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    display: flex;
-    align-items: center;
-    padding: 6px 9px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
-  }
-  .ch-logo img {
-    height: 20px;
-    width: auto;
-  }
 
   /* ===== Cuerpo ===== */
   .ch-body {
@@ -233,7 +229,7 @@ const searchText = [chapter.name, chapter.fullName, chapter.tagline, ...chapter.
   @media (prefers-reduced-motion: reduce) {
     .ch-card,
     .ch-card:hover,
-    .ch-card:hover .ch-art :global(svg.chapter-art),
+    .ch-card:hover .ch-art :global(.ch-mark),
     .ch-card:hover .ch-cta svg {
       transform: none;
     }

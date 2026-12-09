@@ -21,7 +21,11 @@ export interface CommitteeTheme {
   description: string;
   cover: ImageMetadata;
   /** "bold" = letras gruesas con contorno; "script" = manuscrita neón; "gothic" = letra gótica */
-  type: "bold" | "script" | "gothic";
+  type: "bold" | "script" | "gothic" | "stamp";
+  /** Texto sobre el título (por defecto "Grupo General · Comité") */
+  kicker?: string;
+  /** Integrantes fijos (para la junta, que no es un comité de team.ts) */
+  members?: { slug: string; role: string }[];
   bg: string; // fondo oscuro principal
   bg2: string; // segundo tono del degradado
   accent: string; // color de la luz
@@ -37,6 +41,28 @@ export const TRADEMARK_NOTE =
   "Grand Theft Auto y sus logotipos son marcas de Take-Two Interactive / Rockstar Games. Sesión de fotos con fines educativos y sin ánimo de lucro, sin afiliación ni patrocinio.";
 
 export const committeeThemes: Record<string, CommitteeTheme> = {
+  "junta-directiva": {
+    slug: "junta-directiva",
+    title: "Junta Directiva",
+    kicker: "Grupo General · Junta",
+    tagline: "Quienes mueven el Grupo General.",
+    description:
+      "Coordina el Grupo General: conecta a los comités, acompaña a los voluntarios y se asegura de que cada proyecto tenga quién lo saque adelante.",
+    cover: junta,
+    type: "stamp",
+    bg: "#120203",
+    bg2: "#4a0a0e",
+    accent: "#e0323c",
+    ink: "#000000",
+    inspiredBy: "Grand Theft Auto: Liberty City Stories",
+    collage: juntaCollage,
+    members: [
+      { slug: "juan-diego-balanta-molina", role: "Presidente" },
+      { slug: "valeria-valencia", role: "Líder de Comunidad y Alianzas" },
+      { slug: "luis-felipe-cadena-cortes", role: "Líder de Marketing e Identidad" },
+      { slug: "faiber-stiven-piedrahita", role: "Event Owner" },
+    ],
+  },
   "comunidad-alianzas": {
     slug: "comunidad-alianzas",
     title: "Comunidad y Alianzas",
