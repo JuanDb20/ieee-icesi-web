@@ -1,0 +1,175 @@
+---
+/**
+ * "Una rama, muchas carreras" — la diversidad de carreras de la rama.
+ * Datos en src/data/careers.ts. Mismo lenguaje editorial que StatsGrid.
+ */
+import { careers, peopleIn } from "../../data/careers";
+import { photoFor } from "../../data/photos";
+
+const rows = careers.map((c) => {
+  const people = peopleIn(c);
+  return { ...c, count: people.length, faces: people.slice(0, 5).map((p) => ({ name: p.name, photo: photoFor(p) })) };
+});
+// Las caras y conteos aparecen solo cuando todas las carreras tienen a alguien
+// registrado en team.ts (campo `career`); antes se verían incompletos.
+const showPeople = rows.every((r) => r.count > 0);
+---
+
+<section class="cr">
+  <div class="mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
+    <div class="cr-head">
+      <div>
+        <div class="mb-3 border-l-[3px] pl-3" style="border-color:var(--brand-accent)">
+          <span class="text-xs font-medium tracking-[1.5px] uppercase" style="color:var(--brand-accent)">Nuestra diversidad</span>
+        </div>
+        <h2 class="cr-title">Una rama, muchas carreras.</h2>
+      </div>
+      <p class="cr-lead">
+        IEEE no es solo para ingenieros. En la rama trabajan juntos estudiantes de distintas carreras, y esa mezcla es
+        la que hace que un proyecto técnico también se comunique bien, se organice bien y llegue a más gente.
+      </p>
+    </div>
+
+    <ol class:list={["cr-list", showPeople && "cr-list--people"]}>
+      {
+        rows.map((c, i) => (
+          <li class="cr-row">
+            <span class="cr-n">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="cr-name">{c.name}</h3>
+            <p class="cr-note">{c.note}</p>
+            {showPeople && <span class="cr-side">
+              {c.faces.length > 0 && (
+                <span class="cr-faces">
+                  {c.faces.map((f) => (
+                    <span class="cr-face" title={f.name}>
+                      {f.photo ? <img src={f.photo.src} alt="" loading="lazy" /> : f.name[0]}
+                    </span>
+                  ))}
+                </span>
+              )}
+              <span class="cr-count">{c.count}</span>
+            </span>}
+          </li>
+        ))
+      }
+    </ol>
+    <p class="cr-foot">¿Tu carrera no está en la lista? <a href="/join-us">También tienes lugar aquí →</a></p>
+  </div>
+</section>
+
+<style>
+  .cr {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .cr-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px 48px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .cr-title {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.1;
+  }
+  .cr-lead {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--hero-text-muted);
+  }
+  .cr-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 18%, transparent);
+  }
+  .cr-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 8px 24px;
+    align-items: baseline;
+    padding: 22px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    transition: padding-left 0.25s ease;
+  }
+  .cr-list--people .cr-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 1.2fr) 9rem;
+  }
+  .cr-row:hover {
+    padding-left: 10px;
+  }
+  .cr-n {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand-accent);
+  }
+  .cr-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.15;
+  }
+  .cr-note {
+    margin: 0;
+    font-size: 15px;
+    color: var(--hero-text-muted);
+  }
+  .cr-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: center;
+  }
+  .cr-faces {
+    display: flex;
+  }
+  .cr-face {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    width: 30px;
+    height: 30px;
+    margin-left: -8px;
+    border: 2px solid var(--hero-bg);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--brand-accent) 20%, transparent);
+    font-size: 12px;
+  }
+  .cr-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cr-count {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+  }
+  .cr-foot {
+    margin-top: 22px;
+    font-size: 15px;
+    color: var(--hero-text-muted);
+  }
+  .cr-foot a {
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  @media (max-width: 860px) {
+    .cr-head {
+      grid-template-columns: 1fr;
+    }
+    .cr-row {
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    }
+    .cr-note {
+      grid-column: 2 / 4;
+    }
+    .cr-side {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+</style>
