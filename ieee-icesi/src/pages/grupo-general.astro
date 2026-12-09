@@ -12,11 +12,10 @@ import { BRANCH } from "../data/branch";
 import ChapterBuild from "../components/chapters/ChapterBuild.astro";
 import { branchLogo } from "../data/icesiLogos";
 import { Image } from "astro:assets";
-import { committeeThemes, juntaPoster } from "../data/committeeThemes";
+import { committeeThemes } from "../data/committeeThemes";
 
 // Pósters de la sesión de fotos 2026: nombre del comité con sus miembros.
 const shoot = [
-  { src: juntaPoster, label: "Junta Directiva", href: undefined as string | undefined },
   ...Object.values(committeeThemes).map((t) => ({ src: t.cover, label: t.title, href: `/comites/${t.slug}` })),
 ];
 
@@ -88,7 +87,7 @@ const activeCommittees = committees
         {
           shoot.map((f) => (
             <figure>
-              <a href={f.href ?? "/rama"}>
+              <a href={f.href}>
                 <Image src={f.src} alt={`Grupo General · ${f.label}`} widths={[400, 700]} sizes="(max-width: 800px) 50vw, 25vw" />
               </a>
               <figcaption>{f.label}</figcaption>
