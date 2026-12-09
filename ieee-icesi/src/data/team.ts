@@ -298,6 +298,7 @@ export const team: TeamMember[] = [
   {
     id: "maria-camila-munoz",
     name: "María Camila Muñoz",
+    career: "Ingeniería en Energía Inteligente",
     role: "Miembro",
     chapters: ["pes"],
   },
@@ -318,6 +319,8 @@ export const team: TeamMember[] = [
   {
     id: "luis-zambrano",
     name: "Luis Zambrano",
+    career: "Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/luis-miguel-zambrano-22910927b/",
     role: "Miembro",
     chapters: ["pes"],
   },
@@ -359,6 +362,7 @@ export const team: TeamMember[] = [
   {
     id: "maria-del-mar-villada",
     name: "María del Mar Villada",
+    career: "Ingeniería en Energía Inteligente",
     role: "Miembro",
     committees: ["innovacion-desarrollo"],
   },
@@ -392,6 +396,8 @@ export const team: TeamMember[] = [
   {
     id: "juan-manuel-casanova",
     name: "Juan Manuel Casanova",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/juan-manuel-casanova/",
     role: "Miembro",
     chapters: ["cis"],
   },
@@ -453,6 +459,8 @@ export const team: TeamMember[] = [
   {
     id: "melissa-dayana-mora-ballesteros",
     name: "Melissa Dayana Mora Ballesteros",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/melissa-mora-ballesteros/",
     role: "Miembro",
     chapters: ["wie"],
   },
@@ -541,12 +549,16 @@ export const team: TeamMember[] = [
   {
     id: "krystal-angely-giraldo",
     name: "Krystal Angely Giraldo",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/krystal-angely-giraldo-ramirez-98a162208/",
     role: "Miembro",
     committees: ["marketing-identidad"],
   },
   {
     id: "maria-jose-gomez",
     name: "María José Gómez",
+    career: "Ingeniería de Sistemas",
+    linkedin: "https://www.linkedin.com/in/mar%C3%ADa-jose-g%C3%B3mez-vargas-a56b5033a/",
     role: "Miembro",
     committees: ["marketing-identidad"],
   },

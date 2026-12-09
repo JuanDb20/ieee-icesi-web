@@ -67,6 +67,80 @@ EJEMPLO (copiar dentro de `cvs`):
 */
 
 export const cvs: Record<string, CV> = {
+  "juan-manuel-casanova": {
+    areas: ["Datos e IA", "Desarrollo de software", "Energía y sostenibilidad"],
+    resumen:
+      "Estudiante de Ingeniería de Sistemas enfocado en AI Engineering: pipelines de datos (Python, Apache Airflow, Databricks, SQL), MLOps y automatización con LLMs. En su proyecto de grado entrena y despliega modelos predictivos para el mercado mayorista de energía colombiano (XM). Nadador universitario (ASCUN).",
+    experiencia: [
+      { cargo: "Monitor del Centro de Talento", lugar: "Universidad Icesi", periodo: "2026" },
+      { cargo: "Monitor de Pensamiento Computacional", lugar: "Universidad Icesi", periodo: "2026" },
+      {
+        cargo: "Monitor de Ingeniería de Sistemas",
+        lugar: "Universidad Icesi",
+        periodo: "2024 – 2026",
+        detalle: "Algoritmos, programación en Java, bases de datos y estructuras de datos.",
+      },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2027" }],
+    proyectos: [{ nombre: "Modelos predictivos para el mercado eléctrico mayorista (XM)", detalle: "Proyecto de grado" }],
+    certificaciones: [
+      { nombre: "Google Cloud Data Analytics Certificate", emisor: "Google" },
+      { nombre: "SQL sobre Databricks" },
+      { nombre: "Introduction to MongoDB" },
+      { nombre: "Qversity 2026" },
+      { nombre: "EF SET English Certificate (C1)", emisor: "EF" },
+    ],
+    habilidades: ["Python", "Apache Airflow", "dbt", "Databricks", "SQL", "MLOps", "LLMs", "Scrum"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "C1" },
+      { idioma: "Portugués", nivel: "Básico" },
+      { idioma: "Alemán", nivel: "Básico" },
+    ],
+    actualizado: "2026-12",
+  },
+  "krystal-angely-giraldo": {
+    areas: ["Desarrollo de software", "Diseño UX/UI", "Marketing y comunicación"],
+    resumen:
+      "Estudiante de Ingeniería de Sistemas que une desarrollo de software, diseño UX/UI y estrategia digital, con más de 5 años manejando la presencia digital de una boutique de alta costura.",
+    experiencia: [
+      {
+        cargo: "Asistente de gestión de bases de datos",
+        lugar: "Universidad Icesi",
+        periodo: "2026 – hoy",
+        detalle: "Limpieza y estructura de bases de mercadeo y cargue en Salesforce Marketing Cloud; aumentó un 75 % la eficiencia del procesamiento.",
+      },
+      { cargo: "Community Manager", lugar: "Jazmín Ramírez Alta Costura", periodo: "2020 – hoy" },
+    ],
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2024 – hoy" }],
+    certificaciones: [
+      { nombre: "Speed Up Data Analytics with GPUs" },
+      { nombre: "Learn HTML, CSS, JavaScript y Responsive Design" },
+    ],
+    habilidades: ["Python", "Análisis de datos", "UX/UI", "Salesforce Marketing Cloud", "Estrategia digital"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "Profesional completo" },
+      { idioma: "Francés", nivel: "Básico" },
+    ],
+    actualizado: "2026-12",
+  },
+  "luis-zambrano": {
+    areas: ["Energía y sostenibilidad"],
+    resumen: "Estudiante de Ingeniería en Energía Inteligente interesado en infraestructura de medición avanzada (AMI) y mercados energéticos.",
+    experiencia: [{ cargo: "Monitor de Energía Global", lugar: "Universidad Icesi", periodo: "2026 – hoy" }],
+    formacion: [{ titulo: "Ingeniería en Energía Inteligente", lugar: "Universidad Icesi", periodo: "2024 – hoy" }],
+    habilidades: ["Smart grid", "Respuesta a la demanda", "AMI"],
+    actualizado: "2026-12",
+  },
+  "melissa-dayana-mora-ballesteros": {
+    areas: ["Desarrollo de software"],
+    resumen: "Estudiante de Ingeniería de Sistemas con bases en SQL, Python, Java y Git/GitHub.",
+    formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2021 – 2027" }],
+    certificaciones: [{ nombre: "Curso profesional de Git y GitHub" }],
+    habilidades: ["SQL", "Python", "Java", "Git", "GitHub"],
+    actualizado: "2026-12",
+  },
   "jose-david-rodriguez-pinilla": {
     areas: ["Desarrollo de software", "Redes y telecomunicaciones"],
     resumen:
