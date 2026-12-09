@@ -45,15 +45,22 @@ const { title = "Junta directiva", kicker = "Quién lo lidera", intro, seats, ad
           <div class="bs-adv-list">
             {advisors.map((a) => (
               <div class="bs-adv">
-                <PersonTile name={a.name} role={a.role} photo={a.photo} size="sm" />
+                <PersonTile name={a.name} role={a.role} photo={a.photo} size="sm" href={a.slug ? `/consejeros/${a.slug}` : undefined} />
                 {a.bio && (
                   <p class="bs-adv-bio">
                     {a.bio}
-                    {a.url && (
+                    {a.slug ? (
                       <>
                         {" "}
-                        <a href={a.url} target="_blank" rel="noopener">Ver perfil ↗</a>
+                        <a href={`/consejeros/${a.slug}`}>Ver perfil →</a>
                       </>
+                    ) : (
+                      a.url && (
+                        <>
+                          {" "}
+                          <a href={a.url} target="_blank" rel="noopener">Ver perfil ↗</a>
+                        </>
+                      )
                     )}
                   </p>
                 )}
