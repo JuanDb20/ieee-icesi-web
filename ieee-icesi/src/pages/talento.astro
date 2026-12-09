@@ -1,0 +1,515 @@
+---
+/**
+ * /talento — Talento IEEE ICESI: directorio de los miembros pensado para
+ * reclutadores. Filtros por carrera, área de interés, grupo, año de grado,
+ * idioma y hoja de vida. Datos: team.ts, cv.ts, careers.ts, chapters.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import { Image } from "astro:assets";
+import { team, personSlug, membershipSlug, roleIn, committees } from "../data/team";
+import { chapters } from "../data/chapters";
+import { cvOf, AREAS } from "../data/cv";
+import { faculties } from "../data/careers";
+import { photoFor, linkedinPhoto } from "../data/photos";
+import { initials, avatarColors } from "../data/structure";
+
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const facultyOf = (career?: string) =>
+  career ? faculties.find((f) => f.careers.some((c) => c.match.some((m) => norm(career).includes(norm(m))))) : undefined;
+const shortFaculty = (name: string) =>
+  name.includes("Barberi") ? "Ingeniería, Diseño y Ciencias Aplicadas" : name.includes("Negocios") ? "Negocios y Economía" : "Ciencias Humanas";
+
+const people = team.map((p) => {
+  const slug = personSlug(p);
+  const cv = cvOf(slug);
+  const groups: { key: string; label: string; role: string }[] = [];
+  for (const m of p.chapters ?? []) {
+    const ch = chapters.find((c) => c.slug === membershipSlug(m));
+    if (ch) groups.push({ key: `chapter:${ch.slug}`, label: ch.name, role: roleIn(p.chapters, ch.slug) });
+  }
+  for (const m of p.committees ?? []) {
+    const co = committees.find((c) => c.slug === membershipSlug(m));
+    if (co) groups.push({ key: `committee:${co.slug}`, label: co.name.replace(/^Comité de /, ""), role: roleIn(p.committees, co.slug) });
+  }
+  const headline = p.board
+    ? `${p.role} de la rama`
+    : groups.find((g) => g.role !== "Miembro")
+      ? `${groups.find((g) => g.role !== "Miembro")!.role} · ${groups.find((g) => g.role !== "Miembro")!.label}`
+      : "Miembro y voluntario";
+  const grad = cv?.formacion?.[0]?.periodo?.match(/(20\d\d)\s*$/)?.[1];
+  const english = cv?.idiomas?.find((i) => /ingl/i.test(i.idioma))?.nivel;
+  const fac = facultyOf(p.career);
+  const text = norm(
+    [p.name, p.career, headline, cv?.resumen, ...(cv?.habilidades ?? []), ...(cv?.areas ?? []), ...(cv?.proyectos ?? []).map((x) => `${x.nombre} ${x.detalle ?? ""}`), ...(cv?.certificaciones ?? []).map((c) => c.nombre), ...groups.map((g) => g.label)]
+      .filter(Boolean)
+      .join(" "),
+  );
+  return {
+    p,
+    slug,
+    cv,
+    photo: linkedinPhoto(p) ?? photoFor(p),
+    headline,
+    groups,
+    grad,
+    english,
+    fac,
+    text,
+  };
+});
+// Primero quienes tienen hoja de vida, luego los cargos y luego el nombre.
+people.sort((a, b) => Number(!!b.cv) - Number(!!a.cv) || Number(!!b.p.board) - Number(!!a.p.board) || a.p.name.localeCompare(b.p.name, "es"));
+
+const careerOptions = [...new Set(people.map((x) => x.p.career).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, "es"));
+const areaOptions = AREAS.filter((a) => people.some((x) => x.cv?.areas?.includes(a)));
+const groupOptions = [
+  ...chapters.filter((c) => people.some((x) => x.groups.some((g) => g.key === `chapter:${c.slug}`))).map((c) => ({ key: `chapter:${c.slug}`, label: c.name })),
+  ...committees.filter((c) => people.some((x) => x.groups.some((g) => g.key === `committee:${c.slug}`))).map((c) => ({ key: `committee:${c.slug}`, label: c.name.replace(/^Comité de /, "") })),
+];
+const gradOptions = [...new Set(people.map((x) => x.grad).filter(Boolean) as string[])].sort();
+const withCv = people.filter((x) => x.cv).length;
+---
+
+<Layout title="Talento IEEE ICESI" description="Directorio de talento de la Rama Estudiantil IEEE Universidad Icesi: perfiles, hojas de vida y habilidades de sus miembros, con filtros para reclutadores.">
+  <section class="tl">
+    <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
+      <header class="tl-head">
+        <div class="tl-brand">
+          <span class="tl-brand-1">Talento</span>
+          <span class="tl-brand-2">IEEE ICESI</span>
+        </div>
+        <div>
+          <h1 class="tl-title">Directorio de talento</h1>
+          <p class="tl-lead">
+            Los miembros de la Rama Estudiantil IEEE Universidad Icesi: estudiantes de varias carreras que, además de estudiar,
+            lideran capítulos, organizan eventos y construyen proyectos. Filtra por carrera, área o habilidad y entra a su
+            hoja de vida.
+          </p>
+        </div>
+      </header>
+
+      <form class="tl-filters" id="tl-filters" onsubmit="return false" aria-label="Filtros del directorio">
+        <label class="tl-f tl-f-search">
+          <span>Buscar por palabra clave</span>
+          <input type="search" name="q" placeholder="Ej.: Python, redes, Legal Tech" autocomplete="off" />
+        </label>
+        <label class="tl-f">
+          <span>Carrera</span>
+          <select name="career">
+            <option value="">Todas</option>
+            {careerOptions.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </label>
+        <label class="tl-f">
+          <span>Área de interés</span>
+          <select name="area">
+            <option value="">Todas</option>
+            {areaOptions.map((a) => <option value={a}>{a}</option>)}
+          </select>
+        </label>
+        <label class="tl-f">
+          <span>Capítulo o comité</span>
+          <select name="group">
+            <option value="">Todos</option>
+            {groupOptions.map((g) => <option value={g.key}>{g.label}</option>)}
+          </select>
+        </label>
+        <label class="tl-f">
+          <span>Año de grado</span>
+          <select name="grad">
+            <option value="">Cualquiera</option>
+            {gradOptions.map((g) => <option value={g}>{g}</option>)}
+          </select>
+        </label>
+        <div class="tl-checks">
+          <label><input type="checkbox" name="cv" /> Con hoja de vida</label>
+          <label><input type="checkbox" name="en" /> Habla inglés</label>
+          <label><input type="checkbox" name="lead" /> Con cargo de liderazgo</label>
+        </div>
+      </form>
+
+      <p class="tl-count" aria-live="polite"><b id="tl-n">{people.length}</b> perfiles · {withCv} con hoja de vida</p>
+
+      <div class="tl-grid" id="tl-grid">
+        {
+          people.map((x) => {
+            const [a, b] = avatarColors(x.p.name);
+            const lead = !!x.p.board || x.groups.some((g) => g.role !== "Miembro");
+            return (
+              <article
+                class="tl-card"
+                data-text={x.text}
+                data-career={x.p.career ?? ""}
+                data-areas={(x.cv?.areas ?? []).join("|")}
+                data-groups={x.groups.map((g) => g.key).join("|")}
+                data-grad={x.grad ?? ""}
+                data-cv={x.cv ? "1" : ""}
+                data-en={x.english ? "1" : ""}
+                data-lead={lead ? "1" : ""}
+              >
+                <a href={`/community/${x.slug}`} class="tl-photo" tabindex="-1" aria-hidden="true">
+                  {x.photo ? (
+                    <Image src={x.photo} alt="" width={320} height={320} loading="lazy" />
+                  ) : (
+                    <span class="tl-avatar" style={`--a:${a};--b:${b}`}>{initials(x.p.name)}</span>
+                  )}
+                </a>
+                <div class="tl-body">
+                  <h2 class="tl-name">
+                    <a href={`/community/${x.slug}`}>{x.p.name}</a>
+                  </h2>
+                  <p class="tl-role">{x.headline}</p>
+                  <p class="tl-meta">
+                    {x.p.career ?? "Universidad Icesi"}
+                    {x.fac && <span> · {shortFaculty(x.fac.name)}</span>}
+                    {x.grad && <span> · Grado {x.grad}</span>}
+                  </p>
+                  {x.cv?.areas?.length ? (
+                    <ul class="tl-areas">
+                      {x.cv.areas.map((ar) => (
+                        <li>{ar}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {x.cv?.habilidades?.length ? (
+                    <p class="tl-skills">{x.cv.habilidades.slice(0, 6).join(" · ")}</p>
+                  ) : null}
+                  {x.cv?.reconocimientos?.[0] && <p class="tl-award">🏆 {x.cv.reconocimientos[0]}</p>}
+                  <div class="tl-actions">
+                    <a href={`/community/${x.slug}${x.cv ? "#hoja-de-vida" : ""}`} class="tl-btn">
+                      {x.cv ? "Ver hoja de vida" : "Ver perfil"}
+                    </a>
+                    {x.p.linkedin && (
+                      <a href={x.p.linkedin} class="tl-btn tl-btn--ghost" target="_blank" rel="noopener">
+                        LinkedIn ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+      <p class="tl-empty" id="tl-empty" hidden>Ningún perfil coincide con esos filtros. Prueba quitando alguno.</p>
+
+      <aside class="tl-note">
+        <p>
+          <b>¿Eres reclutador o representas una empresa?</b> Escríbenos para publicar una oferta de práctica o empleo entre
+          nuestros miembros, o para organizar una charla o un reto con la rama.
+        </p>
+        <a href="/contact" class="tl-btn">Contactar a la rama</a>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById("tl-filters") as HTMLFormElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>(".tl-card")];
+  const n = document.getElementById("tl-n");
+  const empty = document.getElementById("tl-empty");
+  const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+  function apply() {
+    if (!form) return;
+    const f = new FormData(form);
+    const q = norm(String(f.get("q") ?? ""));
+    const career = String(f.get("career") ?? "");
+    const area = String(f.get("area") ?? "");
+    const group = String(f.get("group") ?? "");
+    const grad = String(f.get("grad") ?? "");
+    const needCv = f.has("cv"), needEn = f.has("en"), needLead = f.has("lead");
+    let shown = 0;
+    for (const c of cards) {
+      const d = c.dataset;
+      const ok =
+        (!q || q.split(/\s+/).every((w) => (d.text ?? "").includes(w))) &&
+        (!career || d.career === career) &&
+        (!area || (d.areas ?? "").split("|").includes(area)) &&
+        (!group || (d.groups ?? "").split("|").includes(group)) &&
+        (!grad || d.grad === grad) &&
+        (!needCv || d.cv === "1") &&
+        (!needEn || d.en === "1") &&
+        (!needLead || d.lead === "1");
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    if (n) n.textContent = String(shown);
+    if (empty) empty.hidden = shown > 0;
+    // Los filtros quedan en la URL para compartir una búsqueda
+    const params = new URLSearchParams();
+    for (const [k, v] of f.entries()) if (v) params.set(k, String(v));
+    history.replaceState(null, "", params.toString() ? `?${params}` : location.pathname);
+  }
+
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    for (const [k, v] of params) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | HTMLSelectElement | null;
+      if (!el) continue;
+      if (el instanceof HTMLInputElement && el.type === "checkbox") el.checked = true;
+      else el.value = v;
+    }
+    form.addEventListener("input", apply);
+    form.addEventListener("change", apply);
+    apply();
+  }
+</script>
+
+<style>
+  .tl {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .tl-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px 44px;
+    align-items: center;
+    max-width: 62rem;
+    margin: 0 auto 40px;
+  }
+  .tl-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 0.88;
+    color: var(--brand-accent);
+  }
+  .tl-brand-1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 7vw, 5rem);
+  }
+  .tl-brand-2 {
+    font-size: clamp(1.4rem, 3vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .tl-title {
+    margin: 0;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    color: var(--brand-accent);
+  }
+  .tl-lead {
+    margin-top: 8px;
+    max-width: 38rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--hero-text-muted);
+  }
+  .tl-filters {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+  }
+  .tl-f {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .tl-f input,
+  .tl-f select {
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 14%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--hero-bg) 70%, #fff);
+    box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.18);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--hero-text);
+  }
+  :global([data-theme="dark"]) .tl-f input,
+  :global([data-theme="dark"]) .tl-f select {
+    background: color-mix(in srgb, var(--hero-bg) 85%, #fff);
+  }
+  .tl-checks {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: 10px 22px;
+    font-size: 14px;
+  }
+  .tl-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .tl-checks input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--brand-accent);
+  }
+  .tl-count {
+    margin: 26px 0 14px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .tl-count b {
+    color: var(--hero-text);
+  }
+  .tl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .tl-card {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--hero-bg) 60%, #fff);
+    box-shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.4);
+  }
+  :global([data-theme="dark"]) .tl-card {
+    background: color-mix(in srgb, var(--hero-bg) 92%, #fff);
+  }
+  .tl-card[hidden] {
+    display: none;
+  }
+  .tl-photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.5);
+  }
+  .tl-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tl-avatar {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    color: #fff;
+    font-size: 2.4rem;
+  }
+  .tl-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .tl-name {
+    margin: 0;
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+  .tl-name a {
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .tl-role {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .tl-meta {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+  .tl-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tl-areas li {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--brand-accent) 12%, transparent);
+    font-size: 12.5px;
+  }
+  .tl-skills {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--hero-text-muted);
+  }
+  .tl-award {
+    margin-top: 8px;
+    font-size: 13.5px;
+  }
+  .tl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+  .tl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border: 1.5px solid var(--brand-accent);
+    border-radius: 999px;
+    background: var(--brand-accent);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+  }
+  .tl-btn--ghost {
+    background: transparent;
+    color: var(--brand-accent);
+  }
+  .tl-empty {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--hero-text-muted);
+  }
+  .tl-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding: 22px 26px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--brand-accent) 8%, transparent);
+  }
+  .tl-note p {
+    max-width: 44rem;
+    margin: 0;
+    font-size: 15px;
+  }
+  @media (max-width: 1024px) {
+    .tl-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tl-f-search {
+      grid-column: 1 / -1;
+    }
+    .tl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .tl-head {
+      grid-template-columns: 1fr;
+    }
+    .tl-brand {
+      align-items: flex-start;
+    }
+    .tl-card {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      padding: 16px;
+    }
+  }
+</style>

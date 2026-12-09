@@ -254,6 +254,7 @@ export const team: TeamMember[] = [
   {
     id: "manuela-marin-millan",
     name: "Manuela Marín Millán",
+    linkedin: "https://www.linkedin.com/in/manuela-marin-millan-174a36390/",
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: [{ slug: "cis", role: "Presidenta" }],
@@ -268,6 +269,7 @@ export const team: TeamMember[] = [
   {
     id: "samuel-barona",
     name: "Samuel Barona",
+    linkedin: "https://www.linkedin.com/in/samuel-barona-network-cloud/",
     career: "Ingeniería Telemática",
     role: "Miembro",
     chapters: ["cs", { slug: "comsoc", role: "Presidente" }, "wie"],
@@ -336,6 +338,7 @@ export const team: TeamMember[] = [
   {
     id: "faiber-stiven-piedrahita",
     name: "Faiber Stiven Piedrahíta",
+    linkedin: "https://www.linkedin.com/in/faiber-piedrahita-113911231/",
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     committees: [{ slug: "comunidad-alianzas", role: "Event Owner" }],
@@ -397,6 +400,7 @@ export const team: TeamMember[] = [
   {
     id: "catalina-aguirre-arroyo",
     name: "Catalina Aguirre Arroyo",
+    linkedin: "https://www.linkedin.com/in/catalinaaguirrearroyo/",
     career: "Biología",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Presidenta" }],
@@ -416,6 +420,7 @@ export const team: TeamMember[] = [
   {
     id: "luis-felipe-cadena-cortes",
     name: "Luis Felipe Cadena Cortés",
+    linkedin: "https://www.linkedin.com/in/luis-felipe-cadena-cortes/",
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: ["cs", "wie"],
@@ -436,6 +441,7 @@ export const team: TeamMember[] = [
   {
     id: "natalia-delgado",
     name: "Natalia Delgado",
+    linkedin: "https://www.linkedin.com/in/nataliadelgadoarenas/",
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Tesorera" }],
