@@ -39,7 +39,8 @@
 import type { ImageMetadata } from "astro";
 
 // ── Fotos de la junta directiva (src/assets/images/members) ──
-import presiPhoto from "../assets/images/members/presi.jpeg";
+// Foto de la sesión del Grupo General 2026 (la editada anterior: members/presi.jpeg)
+import presiPhoto from "../assets/images/members/juan-diego-balanta-molina/perfil.jpg";
 import vicePhoto from "../assets/images/members/vice.png";
 import secrePhoto from "../assets/images/members/secre.png";
 import treasPhoto from "../assets/images/members/treas.png";
@@ -330,7 +331,7 @@ export const team: TeamMember[] = [
     id: "faiber-stiven-piedrahita",
     name: "Faiber Stiven Piedrahíta",
     role: "Miembro",
-    committees: ["comunidad-alianzas"],
+    committees: [{ slug: "comunidad-alianzas", role: "Líder" }],
   },
   {
     id: "maria-del-mar-villada",
@@ -409,7 +410,7 @@ export const team: TeamMember[] = [
     name: "Luis Felipe Cadena Cortés",
     role: "Miembro",
     chapters: ["cs", "wie"],
-    committees: ["marketing-identidad"],
+    committees: [{ slug: "marketing-identidad", role: "Líder" }],
   },
   {
     id: "melissa-dayana-mora-ballesteros",
@@ -434,7 +435,7 @@ export const team: TeamMember[] = [
     id: "valeria-valencia",
     name: "Valeria Valencia",
     role: "Miembro",
-    committees: ["comunidad-alianzas"],
+    committees: [{ slug: "comunidad-alianzas", role: "Líder" }],
   },
   {
     id: "ivan-quintero",
@@ -491,14 +492,14 @@ export const team: TeamMember[] = [
     committees: ["marketing-identidad"],
   },
   {
-    id: "krystal-angely",
-    name: "Krystal Angely",
+    id: "krystal-angely-giraldo",
+    name: "Krystal Angely Giraldo",
     role: "Miembro",
     committees: ["marketing-identidad"],
   },
   {
-    id: "majo-gomez",
-    name: "Majo Gómez",
+    id: "maria-jose-gomez",
+    name: "María José Gómez",
     role: "Miembro",
     committees: ["marketing-identidad"],
   },

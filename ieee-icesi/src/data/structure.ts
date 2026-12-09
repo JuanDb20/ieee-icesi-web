@@ -40,13 +40,34 @@ export interface Advisor {
   name: string;
   role: string;
   photo?: ImageMetadata;
+  /** Descripción breve, tomada de perfiles públicos y oficiales. */
+  bio?: string;
+  /** Perfil profesional público (fuente de la descripción). */
+  url?: string;
 }
 
 // Tomados de los cargos registrados en IEEE (OU Analytics, dic 2026).
 export const advisors: Advisor[] = [
-  { unit: "rama", name: "José Luis Jurado Muñoz", role: "Consejero de la rama" },
-  { unit: "comsoc", name: "Andrés Navarro", role: "Asesor" },
-  { unit: "cs", name: "Norha Villegas", role: "Asesora" },
+  {
+    unit: "rama",
+    name: "José Luis Jurado Muñoz",
+    role: "Consejero de la rama",
+    bio: "Doctor y director del programa de Ingeniería de Sistemas de la Universidad Icesi. Acompaña a la rama como consejero desde noviembre de 2025.",
+  },
+  {
+    unit: "comsoc",
+    name: "Andrés Navarro Cadavid",
+    role: "Asesor",
+    bio: "Ingeniero electrónico y doctor en Telecomunicaciones (Universitat Politècnica de València). Profesor titular de Icesi y director del grupo de investigación i2t. IEEE Senior Member, experto de la UIT en gestión del espectro y director regional de IEEE ComSoc para Latinoamérica (2022-2023).",
+    url: "https://la.regions.comsoc.org/biographies/andres-navarro-cadavid/",
+  },
+  {
+    unit: "cs",
+    name: "Norha M. Villegas",
+    role: "Asesora",
+    bio: "Ingeniera de software de Icesi y doctora en Ciencias de la Computación (University of Victoria, Canadá). Fue decana de la Facultad Barberi de Ingeniería de Icesi y la primera mujer en Colombia en ser IEEE Senior Member. Hoy dirige el programa de Ingeniería de Software de la University of Victoria.",
+    url: "https://www.uvic.ca/ecs/software/research/our-researchers/villegas-norha-m.php",
+  },
   { unit: "cis", name: "Milton Orlando Sarria-Paja", role: "Asesor" },
   { unit: "wie", name: "Angela Villota", role: "Asesora" },
 ];
