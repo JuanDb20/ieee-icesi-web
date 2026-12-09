@@ -8,9 +8,11 @@ import PersonTile from "../components/PersonTile.astro";
 import { terms } from "../data/history";
 import { team, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
+import { advisors } from "../data/structure";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
 const lookup = (name: string) => team.find((p) => norm(p.name) === norm(name));
+const advisorOf = (name: string) => advisors.find((a) => norm(a.name) === norm(name));
 const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
 ---
 
@@ -25,8 +27,8 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
       </div>
       <h1 class="sr-title">Salón de Recuerdos de Directivos</h1>
       <p class="sr-lead">
-        Las personas que han estado al frente de la rama: presidentes, vicepresidentes, secretarios,
-        tesoreros, webmasters y los consejeros que los acompañaron. Cada junta deja la rama un poco
+        Las personas que han estado al frente de la rama: la junta, los líderes del Grupo General, las
+        juntas de cada capítulo y grupo de afinidad, y los consejeros y asesores que los acompañaron. Cada junta deja la rama un poco
         más grande de lo que la encontró.
       </p>
 
@@ -55,12 +57,52 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                 <div class="sr-counselors">
                   <span class="sr-label">Consejería</span>
                   <div class="sr-grid">
-                    {t.counselors.map((s) => (
-                      <PersonTile name={s.name} role={s.note ? `${s.role} · ${s.note}` : s.role} photo={s.photo} size="sm" />
-                    ))}
+                    {t.counselors.map((s) => {
+                      const a = advisorOf(s.name);
+                      return (
+                        <PersonTile
+                          name={s.name}
+                          role={s.note ? `${s.role} · ${s.note}` : s.role}
+                          photo={s.photo ?? a?.photo}
+                          href={a?.slug ? `/consejeros/${a.slug}` : undefined}
+                          size="sm"
+                        />
+                      );
+                    })}
                   </div>
                 </div>
               )}
+              {(t.units ?? []).map((u) => (
+                <div class="sr-unit">
+                  <span class="sr-label">{u.href ? <a href={u.href}>{u.name}</a> : u.name}</span>
+                  <div class="sr-grid">
+                    {u.officers.map((s) => {
+                      const p = lookup(s.name);
+                      return (
+                        <PersonTile
+                          name={s.name}
+                          role={s.role}
+                          photo={s.photo ?? (p ? photoFor(p) : undefined)}
+                          href={p ? `/community/${personSlug(p)}` : undefined}
+                          size="sm"
+                        />
+                      );
+                    })}
+                    {(u.counselors ?? []).map((s) => {
+                      const a = advisorOf(s.name);
+                      return (
+                        <PersonTile
+                          name={s.name}
+                          role={s.role}
+                          photo={s.photo ?? a?.photo}
+                          href={a?.slug ? `/consejeros/${a.slug}` : undefined}
+                          size="sm"
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </article>
         ))
@@ -124,6 +166,18 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
   }
   .sr-counselors {
     margin-top: 28px;
+  }
+  .sr-unit {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .sr-label a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .sr-label a:hover {
+    color: var(--brand-accent);
   }
   .sr-label {
     display: block;
