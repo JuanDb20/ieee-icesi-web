@@ -1,0 +1,139 @@
+---
+/**
+ * /consejeros/[slug] — Perfil de un consejero o asesor (datos en structure.ts).
+ */
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import CvSection from "../../components/profile/CvSection.astro";
+import { advisors, initials, avatarColors } from "../../data/structure";
+import { chapters } from "../../data/chapters";
+
+export function getStaticPaths() {
+  return advisors.filter((a) => a.slug).map((a) => ({ params: { slug: a.slug! }, props: { advisor: a } }));
+}
+const { advisor: a } = Astro.props;
+const unit = a.unit === "rama" ? null : chapters.find((c) => c.slug === a.unit);
+const where = unit ? unit.fullName : "Rama Estudiantil IEEE Universidad Icesi";
+const backHref = unit ? `/chapters/${unit.slug}` : "/rama";
+const [ca, cb] = avatarColors(a.name);
+---
+
+<Layout title={`${a.name} · ${a.role}`} description={a.bio ?? `${a.name}, ${a.role} de ${where}.`}>
+  <section class="ad">
+    <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
+      <a href={backHref} class="ad-back">← {unit ? unit.name : "La rama"}</a>
+
+      <header class="ad-head">
+        <div class="ad-photo">
+          {
+            a.photo ? (
+              <Image src={a.photo} alt={a.name} width={360} height={360} />
+            ) : (
+              <span class="ad-avatar" style={`--a:${ca};--b:${cb}`}>{initials(a.name)}</span>
+            )
+          }
+        </div>
+        <div>
+          <p class="ad-kicker">{a.role} · {where}</p>
+          <h1 class="ad-name">{a.name}</h1>
+          {a.headline && <p class="ad-headline">{a.headline}</p>}
+          {
+            a.url && (
+              <a class="ad-link" href={a.url} target="_blank" rel="noopener">
+                {a.url.includes("linkedin") ? "LinkedIn" : "Perfil profesional"} ↗
+              </a>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        a.bio && (
+          <section class="ad-block">
+            <h2>Sobre él</h2>
+            <p class="ad-bio">{a.bio}</p>
+          </section>
+        )
+      }
+
+      {a.cv && <CvSection cv={a.cv} slug={a.slug!} />}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ad {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .ad-back {
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .ad-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .ad-photo {
+    overflow: hidden;
+    width: 168px;
+    height: 168px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .ad-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ad-avatar {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    color: #fff;
+    font-size: 48px;
+  }
+  .ad-kicker {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .ad-name {
+    margin-top: 6px;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+  }
+  .ad-headline {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .ad-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .ad-block {
+    margin-top: 36px;
+  }
+  .ad-block h2 {
+    margin-bottom: 14px;
+    font-size: 1.9rem;
+  }
+  .ad-bio {
+    font-size: 1.08rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+</style>

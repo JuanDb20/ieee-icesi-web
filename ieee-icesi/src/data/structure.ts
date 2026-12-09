@@ -24,6 +24,8 @@ import type { ImageMetadata } from "astro";
 import { team, roleIn, belongsTo, personSlug, type TeamMember } from "./team";
 import { chapters } from "./chapters";
 import { photoFor } from "./photos";
+import type { CV } from "./cv";
+import juradoPhoto from "../assets/images/advisors/jose-luis-jurado-munoz.jpg";
 
 export const GENERAL_GROUP = {
   slug: "grupo-general",
@@ -44,6 +46,12 @@ export interface Advisor {
   bio?: string;
   /** Perfil profesional público (fuente de la descripción). */
   url?: string;
+  /** Si tiene página propia en /consejeros/<slug> */
+  slug?: string;
+  /** Cargo actual fuera de la rama (aparece bajo el nombre en su página) */
+  headline?: string;
+  /** Hoja de vida (mismo formato que src/data/cv.ts). Sin correos ni teléfonos. */
+  cv?: CV;
 }
 
 // Tomados de los cargos registrados en IEEE (OU Analytics, dic 2026).
@@ -52,7 +60,55 @@ export const advisors: Advisor[] = [
     unit: "rama",
     name: "José Luis Jurado Muñoz",
     role: "Consejero de la rama",
-    bio: "Doctor y director del programa de Ingeniería de Sistemas de la Universidad Icesi. Acompaña a la rama como consejero desde noviembre de 2025.",
+    slug: "jose-luis-jurado-munoz",
+    photo: juradoPhoto,
+    headline: "Director del programa de Ingeniería de Sistemas · Universidad Icesi",
+    bio: "Doctor en Ingeniería de Software y director del programa de Ingeniería de Sistemas de la Universidad Icesi. Arquitecto empresarial certificado en TOGAF, con más de 15 años como profesor universitario y experiencia en transformación digital y mejora de procesos de software. Acompaña a la rama como consejero desde noviembre de 2025.",
+    url: "https://www.linkedin.com/in/jose-luis-jurado-mu%C3%B1oz",
+    cv: {
+      experiencia: [
+        { cargo: "Director del programa de Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2021 – hoy" },
+        {
+          cargo: "Arquitecto de soluciones y de sistemas de información",
+          lugar: "GrowData S.A.S.",
+          periodo: "2020 – 2022",
+          detalle:
+            "Arquitectura empresarial del Consejo Nacional Electoral, proyecto Ciudadano Digital del SENA y Sistema de Subsidio Familiar de Vivienda del Ministerio de Vivienda.",
+        },
+        {
+          cargo: "Profesor titular de la Facultad de Ingeniería",
+          lugar: "Universidad de San Buenaventura Cali",
+          periodo: "2013 – 2021",
+          detalle: "Director del grupo de investigación LIDIS y coordinador de la Especialización en Procesos de Desarrollo de Software.",
+        },
+        {
+          cargo: "Consultor y arquitecto de soluciones",
+          lugar: "Kelsis, ADA, Comfenalco Valle, GreenSQA, Open Systems y Fortox",
+          periodo: "2017 – 2019",
+          detalle: "Transformación digital, arquitectura de procesos, gestión de conocimiento y calidad del diseño de software.",
+        },
+        {
+          cargo: "Docente e investigador",
+          lugar: "Universidad del Cauca y Corporación Universitaria Autónoma del Cauca",
+          periodo: "2007 – 2013",
+        },
+        { cargo: "Secretario académico", lugar: "Institución Universitaria Colegio Mayor del Cauca", periodo: "2011 – 2013" },
+        { cargo: "Consultor en procesos de negocio y de software", lugar: "TOTEMS Ltda. y SACES", periodo: "2008 – 2014" },
+      ],
+      formacion: [
+        { titulo: "Doctorado en Ingeniería de Software", lugar: "Universidad del Cauca", periodo: "2014 – 2017" },
+        { titulo: "Maestría en Computación", lugar: "Universidad del Cauca", periodo: "2010 – 2013" },
+        { titulo: "Ingeniería de Sistemas", lugar: "Universidad del Cauca", periodo: "2000 – 2007" },
+      ],
+      certificaciones: [{ nombre: "TOGAF 9 Certified", emisor: "The Open Group" }],
+      habilidades: [
+        "Investigación en ingeniería de software",
+        "Mejora de procesos de software",
+        "Arquitectura empresarial",
+        "Sistemas de gestión de calidad",
+        "Transformación digital",
+      ],
+    },
   },
   {
     unit: "comsoc",
