@@ -25,10 +25,21 @@ export interface HistorySeat {
   note?: string;
 }
 
+export interface TermUnit {
+  /** Nombre que se muestra (ej. "Computer Society") */
+  name: string;
+  /** slug del capítulo (chapters.ts) o del comité, para enlazar su página */
+  href?: string;
+  officers: HistorySeat[];
+  counselors?: HistorySeat[];
+}
+
 export interface Term {
   period: string;
   officers: HistorySeat[];
   counselors: HistorySeat[];
+  /** Juntas del Grupo General, capítulos y grupos de afinidad en ese periodo */
+  units?: TermUnit[];
 }
 
 export const terms: Term[] = [
@@ -42,6 +53,58 @@ export const terms: Term[] = [
       { role: "WebMaster", name: "Maria Juliana Marin Shek" },
     ],
     counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz", note: "desde nov. de 2025" }],
+    units: [
+      {
+        name: "Grupo General",
+        href: "/comites/junta-directiva",
+        officers: [
+          { role: "Líder de Comunidad y Alianzas", name: "Valeria Valencia" },
+          { role: "Líder de Innovación y Desarrollo", name: "Miguel Correa" },
+          { role: "Líder de Marketing e Identidad", name: "Luis Felipe Cadena Cortés" },
+          { role: "Event Owner", name: "Faiber Stiven Piedrahíta" },
+        ],
+      },
+      {
+        name: "Computer Society",
+        href: "/chapters/cs",
+        officers: [
+          { role: "Presidente", name: "Juan Diego Balanta Molina" },
+          { role: "WebMaster", name: "Maria Juliana Marin Shek" },
+        ],
+        counselors: [{ role: "Asesora", name: "Norha M. Villegas" }],
+      },
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [
+          { role: "Presidente", name: "Samuel Barona" },
+          { role: "Vicepresidenta", name: "Maria Juliana Marin Shek" },
+        ],
+        counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid" }],
+      },
+      {
+        name: "Computational Intelligence Society",
+        href: "/chapters/cis",
+        officers: [{ role: "Presidenta", name: "Manuela Marín Millán" }],
+        counselors: [{ role: "Asesor", name: "Milton Orlando Sarria-Paja" }],
+      },
+      {
+        name: "Power & Energy Society",
+        href: "/chapters/pes",
+        officers: [{ role: "Presidenta", name: "Sara Sofía Bedoya" }],
+      },
+      {
+        name: "Women in Engineering",
+        href: "/chapters/wie",
+        officers: [
+          { role: "Presidenta", name: "Catalina Aguirre Arroyo" },
+          { role: "Vicepresidenta", name: "Diana Isabella Ramírez Caracas" },
+          { role: "Tesorera", name: "Natalia Delgado" },
+          { role: "WebMaster", name: "Maria Juliana Marin Shek" },
+        ],
+        counselors: [{ role: "Asesora", name: "Ángela Villota Gómez" }],
+      },
+    ],
   },
 ];
 
@@ -54,9 +117,14 @@ const norm = (s: string) =>
 
 /** Cargos directivos que ha tenido una persona, del más reciente al más antiguo. */
 export function directivesOf(name: string): { role: string; period: string }[] {
-  return terms.flatMap((t) =>
-    [...t.officers, ...t.counselors]
+  return terms.flatMap((t) => [
+    ...[...t.officers, ...t.counselors]
       .filter((s) => norm(s.name) === norm(name))
       .map((s) => ({ role: s.role, period: t.period })),
-  );
+    ...(t.units ?? []).flatMap((u) =>
+      [...u.officers, ...(u.counselors ?? [])]
+        .filter((s) => norm(s.name) === norm(name))
+        .map((s) => ({ role: `${s.role} · ${u.name}`, period: t.period })),
+    ),
+  ]);
 }
