@@ -280,6 +280,8 @@ export const team: TeamMember[] = [
   {
     id: "isabella-londono",
     name: "Isabella Londoño",
+    career: "Ingeniería de Sistemas e Ingeniería en Energía Inteligente",
+    linkedin: "https://www.linkedin.com/in/isabella-londo%C3%B1o-lerma-b8b099393/",
     role: "Miembro",
     chapters: ["pes"],
   },
