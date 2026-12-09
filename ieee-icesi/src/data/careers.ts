@@ -15,7 +15,9 @@ export interface Career {
 export const careers: Career[] = [
   { name: "Ingeniería de Sistemas", note: "Software, datos y la tecnología detrás de cada proyecto.", match: ["sistemas", "software"] },
   { name: "Ingeniería Industrial", note: "Procesos, logística y la gestión que hace que todo salga a tiempo.", match: ["industrial"] },
+  { name: "Ingeniería Telemática", note: "Redes, telecomunicaciones y la conectividad que une todo.", match: ["telemat"] },
   { name: "Energías Inteligentes", note: "Energía, sostenibilidad y las redes del futuro.", match: ["energ"] },
+  { name: "Biología", note: "La ciencia de la vida: bioingeniería, ambiente y tecnología con propósito.", match: ["biolog"] },
   { name: "Comunicación", note: "Las historias, los contenidos y la voz de la rama.", match: ["comunicaci"] },
   { name: "Mercadeo", note: "La marca, la difusión y las alianzas que nos acercan a más gente.", match: ["mercadeo", "marketing"] },
 ];

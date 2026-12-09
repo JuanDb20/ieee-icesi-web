@@ -15,7 +15,7 @@ const rows = careers.map((c) => {
 const showPeople = rows.every((r) => r.count > 0);
 ---
 
-<section class="cr">
+<section class="cr" id="carreras">
   <div class="mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
     <div class="cr-head">
       <div>
@@ -25,8 +25,9 @@ const showPeople = rows.every((r) => r.count > 0);
         <h2 class="cr-title">Una rama, muchas carreras.</h2>
       </div>
       <p class="cr-lead">
-        IEEE no es solo para ingenieros. En la rama trabajan juntos estudiantes de distintas carreras, y esa mezcla es
-        la que hace que un proyecto técnico también se comunique bien, se organice bien y llegue a más gente.
+        IEEE no es solo para ingenieros. En la rama trabajan juntos estudiantes de {careers.length} carreras, de las
+        ingenierías a la biología, la comunicación y el mercadeo, y esa mezcla es la que hace que un proyecto técnico
+        también se comunique bien, se organice bien y llegue a más gente.
       </p>
     </div>
 

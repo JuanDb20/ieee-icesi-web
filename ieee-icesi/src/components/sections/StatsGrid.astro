@@ -9,7 +9,7 @@ import { BRANCH } from "../../data/branch";
 import { events } from "../../data/events";
 import { awards } from "../../data/awards";
 import { chapters } from "../../data/chapters";
-import { committees } from "../../data/team";
+import { careers } from "../../data/careers";
 
 const year = new Date().getFullYear();
 const eventsThisYear = events.filter((e) => e.date.startsWith(String(year))).length;
@@ -20,7 +20,7 @@ const stats = [
   { to: BRANCH.ieeeMembers, label: "Miembros IEEE", note: "con membresía activa" },
   { to: eventsThisYear, label: `Eventos en ${year}`, note: "charlas, talleres y congresos" },
   { to: units, label: "Grupos", note: `Grupo General, ${chapters.length} capítulos y grupos de afinidad` },
-  { to: committees.length, label: "Comités", note: "dentro del Grupo General" },
+  { to: careers.length, label: "Carreras", note: "ingenierías, biología, comunicación y mercadeo", href: "#carreras" },
   { to: awards.length, label: "Reconocimientos", note: `de IEEE Colombia y la Universidad Icesi`, href: "/awards" },
 ];
 ---
