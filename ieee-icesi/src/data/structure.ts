@@ -29,6 +29,7 @@ import juradoPhoto from "../assets/images/advisors/jose-luis-jurado-munoz.jpg";
 import navarroPhoto from "../assets/images/advisors/andres-navarro-cadavid.jpg";
 import villegasPhoto from "../assets/images/advisors/norha-m-villegas.jpg";
 import sarriaPhoto from "../assets/images/advisors/milton-orlando-sarria-paja.jpg";
+import villotaPhoto from "../assets/images/advisors/angela-villota.jpg";
 
 export const GENERAL_GROUP = {
   slug: "grupo-general",
@@ -227,7 +228,44 @@ export const advisors: Advisor[] = [
       ],
     },
   },
-  { unit: "wie", name: "Angela Villota", role: "Asesora", slug: "angela-villota" },
+  {
+    unit: "wie",
+    name: "Ángela Villota Gómez",
+    role: "Asesora",
+    slug: "angela-villota",
+    photo: villotaPhoto,
+    headline: "Profesora asistente · Universidad Icesi",
+    bio: "Doctora en Ciencias de la Computación de la Universidad de París I Panthéon-Sorbonne, e ingeniera y magíster en Ingeniería y Ciencias de la Computación de la Universidad del Valle. Es profesora de la Universidad Icesi desde 2011.",
+    url: "https://www.linkedin.com/in/%C3%A1ngela-villota-g%C3%B3mez-b6a78730/",
+    cv: {
+      experiencia: [
+        { cargo: "Profesora asistente", lugar: "Universidad Icesi", periodo: "2021 – hoy" },
+        { cargo: "Profesora auxiliar", lugar: "Universidad Icesi", periodo: "2011 – 2021" },
+      ],
+      formacion: [
+        { titulo: "Doctorado en Ciencias de la Computación", lugar: "Université Paris I Panthéon-Sorbonne", periodo: "2015 – 2018" },
+        { titulo: "Maestría en Ingeniería y Ciencias de la Computación", lugar: "Universidad del Valle", periodo: "2010" },
+        {
+          titulo: "Ingeniería de Sistemas y Computación (lenguajes de programación y programación por restricciones)",
+          lugar: "Universidad del Valle",
+          periodo: "2006",
+        },
+      ],
+      proyectos: [{ nombre: "A Framework for Automated and Composable Testing of Component-based Services", detalle: "Publicación" }],
+      reconocimientos: ["Beca Colfuturo"],
+      certificaciones: [
+        { nombre: "SQL sobre Databricks" },
+        { nombre: "Snowflake for Beginners" },
+        { nombre: "EF SET English Certificate (C2)", emisor: "EF" },
+      ],
+      habilidades: ["Resolución de problemas", "Diseño de cursos técnicos", "Pruebas de software"],
+      idiomas: [
+        { idioma: "Español", nivel: "Nativo" },
+        { idioma: "Inglés", nivel: "C2" },
+        { idioma: "Francés", nivel: "Profesional" },
+      ],
+    },
+  },
 ];
 
 export interface BoardSeat {
