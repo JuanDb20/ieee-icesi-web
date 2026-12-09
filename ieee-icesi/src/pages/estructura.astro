@@ -12,14 +12,14 @@ import { chapters } from "../data/chapters";
 import { BRANCH } from "../data/branch";
 import { committees } from "../data/team";
 import ThemedLogo from "../components/ThemedLogo.astro";
-import { branchLogo, icesiLogos } from "../data/icesiLogos";
-import { branchBoard, extendedCommittee, advisors, generalBoard } from "../data/structure";
+import { branchLogo, generalLogo, icesiLogos } from "../data/icesiLogos";
+import { branchBoard, extendedCommittee, advisors, ggBoard } from "../data/structure";
 
 const technical = chapters.filter((c) => c.kind === "capitulo");
 const affinity = chapters.filter((c) => c.kind === "afinidad");
 const board = branchBoard();
 const extended = extendedCommittee().filter((s) => !board.some((b) => b.person === s.person));
-const general = generalBoard();
+const general = ggBoard();
 ---
 
 <Layout
@@ -66,7 +66,7 @@ const general = generalBoard();
           </div>
 
           <a href="/grupo-general" class="org-general">
-            <strong>Grupo General</strong>
+            <ThemedLogo logo={generalLogo} alt="Grupo General" width={420} class="org-gg-logo" />
             <span class="org-general-text">
               La puerta de entrada de los voluntarios. Trabaja con todos los capítulos y grupos.
             </span>
@@ -111,8 +111,8 @@ const general = generalBoard();
         <div class="gov-head">
           <h3>Junta Directiva de la Rama</h3>
           <p>
-            La junta del Grupo General (presidente, vicepresidente, secretario, tesorero y webmaster)
-            más los presidentes de cada capítulo y grupo de afinidad.
+            Presidente, vicepresidente, secretario, tesorero y webmaster de la rama, más los
+            presidentes de cada capítulo y grupo de afinidad.
           </p>
         </div>
         <div class="gov-grid">
@@ -361,6 +361,10 @@ const general = generalBoard();
     color: var(--hero-text);
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+  .org-general :global(.org-gg-logo) {
+    width: min(100%, 300px);
+    margin-bottom: 4px;
   }
   .org-committees {
     display: flex;

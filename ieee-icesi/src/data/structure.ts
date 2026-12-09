@@ -151,7 +151,37 @@ const seat = (person: TeamMember, role: string, unit: string): BoardSeat => ({
   href: `/community/${personSlug(person)}`,
 });
 
-/** Junta del Grupo General = cargos de la rama (board: true en team.ts). */
+/** Junta Directiva del Grupo General (sesión de fotos 2026). */
+export const GG_JUNTA: { slug: string; role: string }[] = [
+  { slug: "juan-diego-balanta-molina", role: "Presidente" },
+  { slug: "valeria-valencia", role: "Líder de Comunidad y Alianzas" },
+  { slug: "luis-felipe-cadena-cortes", role: "Líder de Marketing e Identidad" },
+  { slug: "faiber-stiven-piedrahita", role: "Event Owner" },
+];
+
+/** Junta del Grupo General: presidente, líderes de comité y Event Owner. */
+export function ggBoard(): BoardSeat[] {
+  return GG_JUNTA.map((j) => ({ j, p: team.find((t) => personSlug(t) === j.slug) }))
+    .filter((x) => x.p)
+    .map(({ j, p }) => seat(p!, j.role, "rama"));
+}
+
+/** Todo el Grupo General: su junta y quienes están en algún comité. */
+export function ggMembers(): BoardSeat[] {
+  const junta = ggBoard();
+  const inJunta = new Set(junta.map((s) => personSlug(s.person)));
+  const rest = team
+    .filter((p) => !inJunta.has(personSlug(p)) && (p.committees?.length ?? 0) > 0)
+    .map((p) => {
+      const c = p.committees![0];
+      const slug = typeof c === "string" ? c : c.slug;
+      return seat(p, roleIn(p.committees, slug), slug);
+    })
+    .sort((a, b) => (a.role === "Miembro" ? 1 : 0) - (b.role === "Miembro" ? 1 : 0) || a.person.name.localeCompare(b.person.name, "es"));
+  return [...junta, ...rest];
+}
+
+/** Cargos de la rama (board: true en team.ts): base de la junta de la rama. */
 export function generalBoard(): BoardSeat[] {
   return team
     .filter((p) => p.board)
