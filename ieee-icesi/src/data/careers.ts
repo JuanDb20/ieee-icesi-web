@@ -1,26 +1,51 @@
 // src/data/careers.ts
-// Carreras que conviven en la rama. Se muestran en la sección
-// "Una rama, muchas carreras" de la página de inicio.
+// La diversidad de la rama: carreras agrupadas por facultad de Icesi.
+// Se muestra en "Una rama, muchas carreras" (inicio y /rama).
+// La lista NO es cerrada: si llega alguien de otra carrera, agrégala en su
+// facultad (y la facultad, si es nueva). Nombres como los usa Icesi.
 // Si en team.ts una persona tiene `career`, se cuenta en su carrera
 // (se compara por las palabras de `match`).
 import { team } from "./team";
 
 export interface Career {
   name: string;
-  /** Qué aporta a la rama, en una línea */
-  note: string;
   match: string[];
 }
+export interface Faculty {
+  name: string;
+  /** Qué aporta esta facultad a la rama, en una línea */
+  note: string;
+  careers: Career[];
+}
 
-export const careers: Career[] = [
-  { name: "Ingeniería de Sistemas", note: "Software, datos y la tecnología detrás de cada proyecto.", match: ["sistemas", "software"] },
-  { name: "Ingeniería Industrial", note: "Procesos, logística y la gestión que hace que todo salga a tiempo.", match: ["industrial"] },
-  { name: "Ingeniería Telemática", note: "Redes, telecomunicaciones y la conectividad que une todo.", match: ["telemat"] },
-  { name: "Energías Inteligentes", note: "Energía, sostenibilidad y las redes del futuro.", match: ["energ"] },
-  { name: "Biología", note: "La ciencia de la vida: bioingeniería, ambiente y tecnología con propósito.", match: ["biolog"] },
-  { name: "Comunicación", note: "Las historias, los contenidos y la voz de la rama.", match: ["comunicaci"] },
-  { name: "Mercadeo", note: "La marca, la difusión y las alianzas que nos acercan a más gente.", match: ["mercadeo", "marketing"] },
+export const faculties: Faculty[] = [
+  {
+    name: "Facultad Barberi de Ingeniería, Diseño y Ciencias Aplicadas",
+    note: "La base técnica y científica: software, redes, procesos, energía y las ciencias de la vida.",
+    careers: [
+      { name: "Ingeniería de Sistemas", match: ["sistemas", "software"] },
+      { name: "Ingeniería Industrial", match: ["industrial"] },
+      { name: "Ingeniería Telemática", match: ["telemat"] },
+      { name: "Ingeniería en Energía Inteligente", match: ["energ"] },
+      { name: "Ingeniería Bioquímica", match: ["bioquim"] },
+      { name: "Química Farmacéutica", match: ["farmac"] },
+      { name: "Biología", match: ["biolog"] },
+    ],
+  },
+  {
+    name: "Facultad de Negocios y Economía Isaac Gilinski",
+    note: "La marca, la difusión y las alianzas que nos acercan a más gente.",
+    careers: [{ name: "Mercadeo", match: ["mercadeo", "marketing"] }],
+  },
+  {
+    name: "Facultad de Ciencias Humanas",
+    note: "Las historias, los contenidos y la voz de la rama.",
+    careers: [{ name: "Comunicación", match: ["comunicaci"] }],
+  },
 ];
+
+/** Todas las carreras, sin importar la facultad. */
+export const careers: Career[] = faculties.flatMap((f) => f.careers);
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
