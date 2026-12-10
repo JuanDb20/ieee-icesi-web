@@ -11,7 +11,9 @@ import { photoFor, linkedinPhoto } from "../../data/photos";
 const withCv = team
   .map((p) => ({ p, cv: cvOf(personSlug(p)), photo: linkedinPhoto(p) ?? photoFor(p) }))
   .filter((x) => x.cv && x.photo);
-const featured = withCv.slice(0, 4);
+// Todos los perfiles con hoja de vida pasan por la baraja, en orden aleatorio por build
+const featured = [...withCv].sort(() => Math.random() - 0.5);
+const VISIBLE = 4;
 const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
 ---
 
@@ -35,19 +37,21 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
           <a href="/contact" class="tt-btn tt-btn--ghost">Publicar una oportunidad</a>
         </div>
       </div>
-      <a href="/talento" class="tt-cards" aria-label="Ver el directorio de talento">
-        {
-          featured.map((x, i) => (
-            <span class="tt-card" style={`--i:${i}`}>
-              <Image src={x.photo!} alt="" width={120} height={120} />
-              <span>
-                <b>{x.p.name.split(" ").slice(0, 2).join(" ")}</b>
-                <small>{x.p.career}</small>
-                <em>{x.cv!.areas?.[0]}</em>
+      <a href="/talento" class="tt-deck" aria-label="Ver el directorio de talento" data-deck>
+        <span class="tt-stack" style={`--rows:${VISIBLE}`}>
+          {
+            featured.map((x, i) => (
+              <span class="tt-card" data-card style={`--slot:${i < VISIBLE ? i : VISIBLE}`} aria-hidden={i >= VISIBLE ? "true" : undefined}>
+                <Image src={x.photo!} alt="" width={120} height={120} />
+                <span>
+                  <b>{x.p.name.split(" ").slice(0, 2).join(" ")}</b>
+                  <small>{x.p.career}</small>
+                  <em>{x.cv!.areas?.[0]}</em>
+                </span>
               </span>
-            </span>
-          ))
-        }
+            ))
+          }
+        </span>
         <span class="tt-more">{team.length} perfiles · {withCv.length} con hoja de vida</span>
       </a>
     </div>
@@ -57,6 +61,24 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
 <style>
   .tt {
     background: var(--hero-bg);
+    --tt-panel: radial-gradient(80% 110% at 100% 0%, rgba(41, 151, 214, 0.28), transparent 60%),
+      linear-gradient(140deg, #0b5585 0%, #073a5e 55%, #052a45 100%);
+    --tt-border: transparent;
+    --tt-card-bg: #ffffff;
+    --tt-card-text: #12202c;
+    --tt-card-muted: #5a6874;
+    --tt-card-accent: #00629b;
+    --tt-card-shadow: 0 16px 32px -20px rgba(3, 22, 38, 0.75);
+  }
+  :global([data-theme="dark"]) .tt {
+    --tt-panel: radial-gradient(80% 110% at 100% 0%, rgba(79, 179, 255, 0.16), transparent 60%),
+      linear-gradient(140deg, #0f3554 0%, #0b2840 55%, #081d30 100%);
+    --tt-border: rgba(140, 200, 255, 0.14);
+    --tt-card-bg: rgba(255, 255, 255, 0.07);
+    --tt-card-text: #eef4fa;
+    --tt-card-muted: #a9b8c7;
+    --tt-card-accent: #7cc8ff;
+    --tt-card-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.8);
   }
   .tt-panel {
     display: grid;
@@ -65,18 +87,18 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
     align-items: center;
     padding: clamp(28px, 4vw, 52px);
     border-radius: 24px;
-    background:
-      radial-gradient(90% 120% at 100% 0%, rgba(0, 181, 226, 0.35), transparent 60%),
-      linear-gradient(135deg, #00629b 0%, #003a63 100%);
+    border: 1px solid var(--tt-border);
+    background: var(--tt-panel);
     color: #fff;
     overflow: hidden;
+    box-shadow: 0 30px 60px -40px rgba(5, 42, 69, 0.55);
   }
   .tt-kicker {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #9fe3ff;
+    color: #9fd8f5;
   }
   .tt-title {
     margin: 8px 0 0;
@@ -102,7 +124,7 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
   .tt-areas a {
     display: inline-block;
     padding: 5px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 999px;
     font-size: 13px;
     color: #fff;
@@ -110,7 +132,7 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
     transition: background 0.2s;
   }
   .tt-areas a:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.14);
   }
   .tt-ctas {
     display: flex;
@@ -131,29 +153,53 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
     background: transparent;
     color: #fff;
   }
-  .tt-cards {
+
+  /* ── Baraja de perfiles que va cambiando ── */
+  .tt-deck {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
     color: inherit;
     text-decoration: none;
   }
+  .tt-stack {
+    --h: 80px;
+    --gap: 12px;
+    position: relative;
+    height: calc(var(--rows) * var(--h) + (var(--rows) - 1) * var(--gap));
+  }
   .tt-card {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: calc(100% - 3 * 14px);
+    height: var(--h);
     display: flex;
     align-items: center;
     gap: 14px;
     padding: 12px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.96);
-    color: #12202c;
-    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.6);
-    transform: translateX(calc(var(--i) * 14px));
-    transition: transform 0.3s;
+    background: var(--tt-card-bg);
+    color: var(--tt-card-text);
+    box-shadow: var(--tt-card-shadow);
+    backdrop-filter: blur(6px);
+    transform: translate(calc(min(var(--slot), 3) * 14px), calc(var(--slot) * (var(--h) + var(--gap))));
+    opacity: 1;
+    transition:
+      transform 0.7s cubic-bezier(0.22, 0.8, 0.25, 1),
+      opacity 0.5s ease;
   }
-  .tt-cards:hover .tt-card {
-    transform: translateX(0);
+  /* Fuera de la baraja: la que sale sube y se desvanece; las que esperan, abajo e invisibles */
+  .tt-card[data-state="out"] {
+    transform: translate(0, calc(-0.6 * var(--h)));
+    opacity: 0;
+  }
+  .tt-card[data-state="wait"],
+  .tt-card[aria-hidden="true"]:not([data-state]) {
+    opacity: 0;
+    transition: none;
   }
   .tt-card :global(img) {
+    flex: none;
     width: 56px;
     height: 56px;
     border-radius: 12px;
@@ -162,6 +208,7 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
   .tt-card span {
     display: flex;
     flex-direction: column;
+    min-width: 0;
     line-height: 1.3;
   }
   .tt-card b {
@@ -169,16 +216,18 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
   }
   .tt-card small {
     font-size: 12.5px;
-    color: #5a6874;
+    color: var(--tt-card-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .tt-card em {
     margin-top: 2px;
     font-size: 12px;
     font-style: normal;
-    color: #00629b;
+    color: var(--tt-card-accent);
   }
   .tt-more {
-    margin-top: 4px;
     font-size: 13px;
     color: rgba(255, 255, 255, 0.8);
   }
@@ -187,7 +236,52 @@ const areas = AREAS.filter((a) => withCv.some((x) => x.cv!.areas?.includes(a)));
       grid-template-columns: 1fr;
     }
     .tt-card {
-      transform: none;
+      width: 100%;
+      transform: translateY(calc(var(--slot) * (var(--h) + var(--gap))));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tt-card {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  // Cada 2,4 s la primera tarjeta sale por arriba, las demás suben y entra una nueva por abajo.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-deck]").forEach((deck) => {
+    const cards = [...deck.querySelectorAll<HTMLElement>("[data-card]")];
+    const rows = 4;
+    if (reduce || cards.length <= rows) return;
+    let start = 0;
+    let paused = false;
+    deck.addEventListener("mouseenter", () => (paused = true));
+    deck.addEventListener("mouseleave", () => (paused = false));
+    deck.addEventListener("focusin", () => (paused = true));
+    deck.addEventListener("focusout", () => (paused = false));
+
+    const place = () => {
+      cards.forEach((card, idx) => {
+        const slot = (idx - start + cards.length) % cards.length;
+        if (slot < rows) {
+          card.removeAttribute("data-state");
+          card.removeAttribute("aria-hidden");
+          card.style.setProperty("--slot", String(slot));
+        } else if (slot === cards.length - 1) {
+          card.dataset.state = "out";
+          card.setAttribute("aria-hidden", "true");
+        } else {
+          card.dataset.state = "wait";
+          card.setAttribute("aria-hidden", "true");
+          card.style.setProperty("--slot", String(rows));
+        }
+      });
+    };
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      start = (start + 1) % cards.length;
+      place();
+    }, 2400);
+  });
+</script>
