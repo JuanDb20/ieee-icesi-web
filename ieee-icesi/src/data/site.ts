@@ -31,7 +31,7 @@ export const SITE = {
 
   /** Description por defecto (si una página no pasa la suya). */
   defaultDescription:
-    "Rama Estudiantil IEEE de la Universidad Icesi: capítulos técnicos, Women in Engineering, eventos, talleres y una comunidad de estudiantes de ingeniería en Cali, Colombia.",
+    "Rama Estudiantil IEEE de la Universidad Icesi: capítulos técnicos, Women in Engineering, eventos, talleres y una comunidad de estudiantes de distintas carreras en Cali, Colombia.",
 
   /**
    * Imagen por defecto para compartir en redes (Open Graph).
