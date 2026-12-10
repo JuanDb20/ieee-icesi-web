@@ -260,13 +260,20 @@ export const hallOfFame: HallOfFamer[] = [
         title: "Presidente de la rama en 2026",
         year: "2026",
         detail:
-          "Año en que la rama sumó nueve reconocimientos, entre ellos Mejor Evento del Año por TestLab y segundo lugar como Rama Ejemplar, y abrió los capítulos de CS y CIS.",
+          "Año en que la rama sumó nueve reconocimientos, entre ellos Mejor Evento del Año por TestLab y segundo lugar como Rama Ejemplar, y se abrieron nuevos capítulos.",
       },
       {
         category: "primer-presidente",
         title: "Primer presidente de IEEE Computer Society Icesi",
         unit: "cs",
         year: "2026",
+      },
+      {
+        category: "fundacion",
+        title: "Reestructuró la rama en capítulos y grupos de afinidad",
+        year: "2026",
+        detail:
+          "Organizó la rama en un Grupo General con comités, capítulos técnicos y grupos de afinidad, e impulsó la apertura de Computer Society, Computational Intelligence Society, Power & Energy Society y Aerospace and Electronic Systems Society.",
       },
       {
         category: "referente",
