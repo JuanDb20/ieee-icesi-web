@@ -37,6 +37,7 @@ import jessicaPhoto from "../assets/history/jessica-alejandra-sanchez-melo.jpg";
 import alejandraPhoto from "../assets/history/alejandra-ramos-velez.jpg";
 import jorgePhoto from "../assets/history/jorge-andres-moreno-mera.jpg";
 import julianaZPhoto from "../assets/history/juliana-zuniga-osorio.jpg";
+import williamPhoto from "../assets/history/william-nauffal-vargas.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -272,7 +273,7 @@ export const terms: Term[] = [
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
-        officers: [{ role: "Presidente", name: "William Nauffal", note: "hasta jun. 2018" }],
+        officers: [{ role: "Presidente", name: "William Nauffal Vargas", photo: williamPhoto, href: "https://www.linkedin.com/in/nauffalwilliam/", note: "hasta jun. 2018" }],
         counselors: [{ role: "Asesor", name: "Álvaro Pachón", note: "hasta jun. 2018" }],
       },
     ],
@@ -295,7 +296,7 @@ export const terms: Term[] = [
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
-        officers: [{ role: "Presidente", name: "William Nauffal", note: "desde jun. 2016" }],
+        officers: [{ role: "Presidente", name: "William Nauffal Vargas", photo: williamPhoto, href: "https://www.linkedin.com/in/nauffalwilliam/", note: "desde jun. 2016" }],
         counselors: [{ role: "Asesor", name: "Álvaro Pachón" }],
       },
     ],
