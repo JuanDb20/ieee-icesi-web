@@ -103,7 +103,7 @@ export const terms: Term[] = [
   },
   {
     period: "2025",
-    officers: [],
+    officers: [{ role: "Secretaria", ...VANESSA }],
     counselors: [],
     units: [
       {
