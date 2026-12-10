@@ -32,12 +32,13 @@ const byType = Object.entries(
 const maxType = Math.max(...byType.map(([, n]) => n), 1);
 
 const CITY = /Rionegro|Bogotá|Guadalajara|Bucaramanga|Medellín|Popayán|Pasto|Barranquilla|Cartagena/i;
-const cities = new Set(
-  yearEvents
+const cities = new Set<string>([
+  ...BRANCH.citiesRepresented,
+  ...yearEvents
     .filter((e) => !/icesi/i.test(e.location))
     .map((e) => e.location.match(CITY)?.[0])
-    .filter(Boolean),
-);
+    .filter((c): c is string => Boolean(c)),
+]);
 
 const s = BRANCH.social;
 const followersGrowth = Math.round(((s.followersNow - s.followersBefore) / s.followersBefore) * 100);
@@ -50,7 +51,9 @@ for (const t of terms) {
 }
 const firstYear = 2009;
 
-const alumniList = alumni
+// De los más antiguos a los más recientes: suelen tener los cargos de mayor trayectoria.
+const alumniList = [...alumni]
+  .reverse()
   .filter((a) => !/universidad icesi/i.test(a.headline))
   .map((a) => ({ ...a, photo: alumnusPhoto(a.slug), href: alumnusHref(a.name) ?? `/salon-de-recuerdos/${a.slug}` }));
 

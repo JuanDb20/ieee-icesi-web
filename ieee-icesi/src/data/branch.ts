@@ -40,6 +40,12 @@ export const BRANCH = {
     aes: 2,
   } as Record<string, number>,
 
+  /**
+   * Ciudades fuera de Cali donde la rama ha estado representada (congresos,
+   * reuniones nacionales, premiaciones). Se suman a las que salen de events.ts.
+   */
+  citiesRepresented: ["Rionegro", "Guadalajara", "Bogotá", "Medellín", "Barranquilla"],
+
   /** Crecimiento en redes (un año, mismo periodo). */
   social: {
     followersBefore: 700,
