@@ -60,9 +60,17 @@ export const achievements: Record<string, Achievement[]> = {
       title: "Hackathon de Innovación Legal LINXCO",
       place: "1.er lugar",
       issuer: "Asociación Cavelier · Legal Hackers Bogotá",
-      date: "2026",
+      date: "2026-10-22",
       description:
         "Ganó el primer lugar con su equipo. La hackathon se hizo en la Universidad Icesi y la rama la coorganizó con Legal Hackers Bogotá, consiguiendo patrocinadores y cerca de COP 3 millones en premios.",
+    },
+    {
+      slug: "concurso-legal-tech-cavelier-2026",
+      title: "Concurso Nacional de Legal Tech \"Germán Cavelier\"",
+      place: "2.º lugar",
+      issuer: "Asociación Cavelier del Derecho",
+      date: "2026",
+      description: "Segundo lugar en el concurso nacional de tecnología legal de la Asociación Cavelier del Derecho.",
     },
   ],
 };
