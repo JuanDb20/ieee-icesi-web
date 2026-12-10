@@ -98,7 +98,7 @@ export const terms: Term[] = [
         href: "/chapters/wie",
         officers: [
           { role: "Presidenta", name: "Catalina Aguirre Arroyo" },
-          { role: "Vicepresidenta", name: "Diana Isabella Ramírez Caracas" },
+          { role: "Vicepresidenta", name: "Diana Isabella Ramírez Caracas", note: "desde jul. 2026" },
           { role: "Tesorera", name: "Natalia Delgado" },
           { role: "WebMaster", name: "Maria Juliana Marin Shek" },
         ],
@@ -150,9 +150,9 @@ export const terms: Term[] = [
         href: "/chapters/wie",
         officers: [
           { role: "Presidenta", name: "Mariana Agudelo Salazar", photo: marianaPhoto, href: "https://www.linkedin.com/in/marianaagudelos/" },
-          { role: "Vicepresidenta", ...VANESSA },
+          { role: "Secretaria", ...VANESSA },
         ],
-        counselors: [{ role: "Asesora", name: "Ángela Villota Gómez" }],
+        counselors: [{ role: "Asesora", name: "Ángela Villota Gómez", note: "desde feb. 2025" }],
       },
     ],
   },
@@ -263,6 +263,12 @@ export const terms: Term[] = [
     ],
     units: [
       {
+        name: "Women in Engineering",
+        href: "/chapters/wie",
+        officers: [],
+        counselors: [{ role: "Asesora", name: "Norha M. Villegas", note: "hasta ene. 2017" }],
+      },
+      {
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "William Nauffal", note: "desde jun. 2016" }],
@@ -280,6 +286,12 @@ export const terms: Term[] = [
     ],
     units: [
       {
+        name: "Women in Engineering",
+        href: "/chapters/wie",
+        officers: [],
+        counselors: [{ role: "Asesora", name: "Norha M. Villegas" }],
+      },
+      {
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "Diego Londoño Delgado", note: "hasta may. 2016" }],
@@ -296,6 +308,12 @@ export const terms: Term[] = [
       { role: "Consejero", name: "Juan Cuéllar Q." },
     ],
     units: [
+      {
+        name: "Women in Engineering",
+        href: "/chapters/wie",
+        officers: [],
+        counselors: [{ role: "Asesora", name: "Norha M. Villegas", note: "desde ene. 2015" }],
+      },
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
