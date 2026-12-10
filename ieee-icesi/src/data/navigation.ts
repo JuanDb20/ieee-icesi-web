@@ -92,3 +92,52 @@ export const navGroups: NavGroup[] = [
 
 /** Enlace secundario junto al botón "Únete ya" (fuera del menú principal). */
 export const navContact = { label: "Contacto", href: "/contact" };
+
+// ── Versión en inglés ──────────────────────────────────────────
+// Mismas secciones; las páginas sin traducción siguen en español.
+export const navGroupsEn: NavGroup[] = [
+  { label: "Home", href: "/en/" },
+  {
+    label: "The branch",
+    cols: 2,
+    items: [
+      { label: "About the branch", href: "/rama", desc: "What IEEE Icesi is and who leads it (in Spanish)" },
+      { label: "Structure", href: "/estructura", desc: "The full org chart" },
+      { label: "General Group", href: "/grupo-general", desc: "The entry point and its committees" },
+      { label: "Executive board", href: "/comites/junta-directiva", desc: "Presidency, committees and Event Owner" },
+      { label: "Hall of Memories", href: "/salon-de-recuerdos", desc: "Every board since 2009" },
+      { label: "Hall of Fame", href: "/hall-of-fame", desc: "Founders and role models" },
+    ],
+  },
+  {
+    label: "Community",
+    items: [
+      { label: "Members", href: "/community", desc: "Find anyone in the branch" },
+      { label: "Community & Partnerships", href: "/comites/comunidad-alianzas", desc: "Committee" },
+      { label: "Innovation & Development", href: "/comites/innovacion-desarrollo", desc: "Committee" },
+      { label: "Marketing & Identity", href: "/comites/marketing-identidad", desc: "Committee" },
+    ],
+  },
+  { label: "Talent", href: "/talento" },
+  {
+    label: "Chapters",
+    cols: 2,
+    items: [
+      { label: "All chapters", href: "/chapters", desc: "Technical chapters and affinity groups" },
+      { label: "Computer Society", href: "/chapters/cs", desc: "CS" },
+      { label: "Communications Society", href: "/chapters/comsoc", desc: "ComSoc" },
+      { label: "Computational Intelligence Society", href: "/chapters/cis", desc: "CIS" },
+      { label: "Women in Engineering", href: "/chapters/wie", desc: "WIE" },
+      { label: "Power & Energy Society", href: "/chapters/pes", desc: "PES · being founded" },
+      { label: "Aerospace and Electronic Systems Society", href: "/chapters/aes", desc: "AESS · being founded" },
+    ],
+  },
+  {
+    label: "Events & awards",
+    items: [
+      { label: "Events", href: "/events", desc: "Upcoming and past" },
+      { label: "Awards", href: "/awards", desc: "Branch recognitions" },
+    ],
+  },
+];
+export const navContactEn = { label: "Contact", href: "/contact" };

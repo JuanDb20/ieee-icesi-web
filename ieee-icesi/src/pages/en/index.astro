@@ -1,0 +1,395 @@
+---
+/**
+ * /en/ — English overview of the branch for international visitors
+ * (IEEE Region 9, speakers, partners). Figures and chapters come from the
+ * same data files as the Spanish site, so they stay in sync.
+ */
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import { BRANCH } from "../../data/branch";
+import { chapters } from "../../data/chapters";
+import { awards } from "../../data/awards";
+import groupPhoto from "../../assets/gallery/rama-icesi-2026.jpg";
+import campus from "../../assets/campus/icesi-entrada-noche.jpg";
+
+const chapterEn: Record<string, string> = {
+  cs: "Software, cloud, AI and the craft of building things that ship.",
+  comsoc: "Networks, telecommunications and the systems that connect people.",
+  cis: "Machine learning, neural networks and data-driven intelligence.",
+  wie: "Women in Engineering: leadership, mentoring and visibility for women in tech.",
+  pes: "Energy, power systems and the transition to clean electricity.",
+  aes: "Aerospace, radar and electronic systems.",
+};
+
+const awardEn: Record<string, string> = {
+  "rnr-2026-rama-suroccidente": "Best Student Branch of the Colombian Southwest · 1st place",
+  "rnr-2026-rama-ejemplar": "Exemplary Branch of the Year 2026 · 2nd place",
+  "testlab-2026-mejor-evento": "Best Event of the Year 2026 (TestLab) · 1st place",
+  "voluntario-del-ano-2026": "Best Volunteer of the Year, IEEE Colombia 2026 · 1st place",
+  "rnr-2026-colaboracion-legendario": "Legendary Collaboration 2026 · 2nd place",
+  "rnr-2026-mejor-pagina-web": "Best Student Branch Website 2026 · 2nd place",
+  "rnr-2026-wie-pagina-web": "Best Chapter or Affinity Group Website 2026 (WIE) · 3rd place",
+  "rnr-2026-mejor-foto": "Best Non-Technical Photo 2026 · 3rd place",
+  "lidera-2026-conecta-comunidad": "Lidera Awards 2026, Universidad Icesi · 1st place",
+};
+const awardsEn = awards.filter((a) => awardEn[a.slug]);
+
+const active = chapters.filter((c) => c.status === "activo");
+const since = 2009; // primera junta registrada en vTools (2009–2012)
+
+const stats = [
+  { n: BRANCH.ieeeMembers, l: "active IEEE members" },
+  { n: BRANCH.volunteers, l: "volunteers, with or without membership" },
+  { n: active.length, l: "active chapters and affinity groups" },
+  { n: awardsEn.length, l: "national and university awards in 2026" },
+];
+
+const more = [
+  { t: "Events", d: "Talks, workshops, hackathons and congresses.", href: "/events" },
+  { t: "Talent", d: "Résumés of our members, open to recruiters.", href: "/talento" },
+  { t: "Hall of Memories", d: `Every executive board since ${since}.`, href: "/salon-de-recuerdos" },
+  { t: "Hall of Fame", d: "Founders, counselors and role models.", href: "/hall-of-fame" },
+];
+---
+
+<Layout
+  isHome
+  title="Home"
+  description="IEEE Student Branch at Universidad Icesi (Cali, Colombia): technical chapters, Women in Engineering, events and a community of students from every major."
+>
+  <section class="en-hero">
+    <div class="mx-auto grid max-w-screen-xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.1fr_1fr] lg:px-12 lg:py-24">
+      <div>
+        <p class="en-kicker">IEEE Student Branch · Universidad Icesi · Cali, Colombia</p>
+        <h1 class="en-h1">Technology built brick by brick.</h1>
+        <p class="en-lead">
+          We are the IEEE student branch of Universidad Icesi. Since {since}, students from engineering and many other
+          majors have come together here to learn, build and lead.
+        </p>
+        <div class="en-ctas">
+          <a class="en-btn en-btn--primary" href="/en/join/">Join the branch</a>
+          <a class="en-btn" href="/community">Meet the community <small>(in Spanish)</small></a>
+        </div>
+      </div>
+      <div class="en-photo">
+        <Image src={groupPhoto} alt="Members of IEEE Icesi in 2026" widths={[480, 760, 1100]} sizes="(min-width: 1024px) 560px, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="en-stats" aria-label="The branch in numbers">
+    <div class="mx-auto grid max-w-screen-xl grid-cols-2 gap-6 px-6 py-12 md:grid-cols-4 lg:px-12">
+      {stats.map((s) => (
+        <div class="en-stat">
+          <strong>{s.n}</strong>
+          <span>{s.l}</span>
+        </div>
+      ))}
+    </div>
+    <p class="en-asof mx-auto max-w-screen-xl px-6 lg:px-12">Membership figures from IEEE OU Analytics, {BRANCH.asOf}.</p>
+  </section>
+
+  <section class="en-sec">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <p class="en-kicker">Chapters and affinity groups</p>
+      <h2 class="en-h2">Find your corner of IEEE.</h2>
+      <div class="en-chapters">
+        {chapters.map((c) => (
+          <a class="en-chapter" href={`/chapters/${c.slug}`} style={`--acc:${c.accent};--acc-d:${c.accentDark}`}>
+            <span class="en-logo"><Image src={c.logo} alt="" width={160} /></span>
+            <div>
+              <h3>{c.fullName}</h3>
+              <p>{chapterEn[c.slug] ?? c.tagline}</p>
+              <span class="en-tag">
+                {c.status === "activo" ? "Active" : "Being founded"}
+                {BRANCH.societyMembers[c.slug] ? ` · ${BRANCH.societyMembers[c.slug]} members` : ""}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="en-sec en-sec--alt">
+    <div class="mx-auto grid max-w-screen-xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.2fr] lg:px-12">
+      <div>
+        <p class="en-kicker">Recognition</p>
+        <h2 class="en-h2">A year of awards.</h2>
+        <p class="en-lead">
+          In 2026 the branch was recognized at the IEEE Colombia National Student Branch Meeting, by IEEE Colombia
+          Section and by Universidad Icesi.
+        </p>
+        <a class="en-link" href="/awards">See every award <small>(in Spanish)</small> →</a>
+      </div>
+      <ol class="en-awards">
+        {awardsEn.map((a) => (
+          <li><a href={`/awards/${a.slug}`}>{awardEn[a.slug]}</a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="en-sec">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <p class="en-kicker">Explore</p>
+      <h2 class="en-h2">More of the branch</h2>
+      <p class="en-note">These sections are in Spanish; names, dates and figures read the same in any language.</p>
+      <div class="en-more">
+        {more.map((m) => (
+          <a href={m.href} class="en-more-item" lang="en">
+            <h3>{m.t} <span aria-hidden="true">→</span></h3>
+            <p>{m.d}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="en-visit">
+    <div class="mx-auto grid max-w-screen-xl items-center gap-10 px-6 py-16 lg:grid-cols-[1fr_1fr] lg:px-12">
+      <Image src={campus} alt="Main entrance of Universidad Icesi at dusk" widths={[400, 685]} sizes="(min-width: 1024px) 520px, 100vw" loading="lazy" />
+      <div>
+        <p class="en-kicker">Visit or collaborate</p>
+        <h2 class="en-h2">Speaking, partnering or visiting Cali?</h2>
+        <p class="en-lead">
+          We host speakers, co-organize events with other branches and work with partners on real projects. Write to us
+          in English or Spanish.
+        </p>
+        <div class="en-ctas">
+          <a class="en-btn en-btn--primary" href="/contact">Contact the branch</a>
+          <a class="en-btn" href="/en/privacy/">Privacy policy</a>
+        </div>
+        <p class="en-addr">Universidad Icesi · Calle 18 No. 122-135, Cali, Colombia</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .en-hero,
+  .en-sec,
+  .en-stats,
+  .en-visit {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .en-sec--alt,
+  .en-stats {
+    background: color-mix(in srgb, var(--brand-accent) 6%, var(--hero-bg));
+  }
+  .en-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .en-h1 {
+    margin-top: 12px;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+  }
+  .en-h2 {
+    margin-top: 8px;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.1;
+  }
+  .en-lead {
+    margin-top: 16px;
+    max-width: 56ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .en-note {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .en-ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .en-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--hero-text);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 25%, transparent);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .en-btn small {
+    font-weight: 400;
+    color: var(--hero-text-muted);
+  }
+  .en-btn:hover {
+    border-color: var(--brand-accent);
+  }
+  .en-btn--primary {
+    background: var(--color-ieee-blue, #00629b);
+    border-color: transparent;
+    color: #fff;
+  }
+  .en-btn--primary:hover {
+    background: #004f7d;
+  }
+  .en-photo :global(img),
+  .en-visit :global(img) {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.5);
+  }
+  .en-stat strong {
+    display: block;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--brand-accent);
+  }
+  .en-stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .en-asof {
+    padding-bottom: 20px;
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .en-chapters {
+    margin-top: 32px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .en-chapter {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--hero-text);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    border-left: 4px solid var(--acc);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  :global([data-theme="dark"]) .en-chapter {
+    border-left-color: var(--acc-d);
+  }
+  .en-chapter:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -20px rgb(0 0 0 / 0.45);
+  }
+  .en-logo {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 56px;
+    padding: 6px;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .en-logo :global(img) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .en-chapter h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .en-chapter p {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--hero-text-muted);
+  }
+  .en-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .en-awards {
+    display: flex;
+    flex-direction: column;
+    counter-reset: aw;
+  }
+  .en-awards li {
+    counter-increment: aw;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .en-awards a {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    color: var(--hero-text);
+    text-decoration: none;
+  }
+  .en-awards a::before {
+    content: counter(aw, decimal-leading-zero);
+    font-size: 12px;
+    padding-top: 4px;
+    color: var(--brand-accent);
+    font-weight: 600;
+  }
+  .en-awards a:hover {
+    color: var(--brand-accent);
+  }
+  .en-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--brand-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .en-link small {
+    font-weight: 400;
+  }
+  .en-more {
+    margin-top: 28px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .en-more-item {
+    padding: 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--hero-text);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    transition: border-color 0.2s;
+  }
+  .en-more-item:hover {
+    border-color: var(--brand-accent);
+  }
+  .en-more-item h3 {
+    font-weight: 600;
+  }
+  .en-more-item span {
+    color: var(--brand-accent);
+  }
+  .en-more-item p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .en-addr {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+</style>

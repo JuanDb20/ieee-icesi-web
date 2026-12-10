@@ -1,0 +1,228 @@
+---
+/** /en/privacy/ — English version of /privacidad. The Spanish text governs. */
+import Layout from "../../layouts/Layout.astro";
+const PRIVACY_EMAIL = "juanbalanta@ieee.org";
+const mail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent("Personal data request")}`;
+const toc = [
+  ["controller", "Data controller"],
+  ["data", "What we publish"],
+  ["purposes", "Why we use it"],
+  ["sources", "Where it comes from"],
+  ["rights", "Your rights"],
+  ["requests", "How to request a change or removal"],
+  ["dont", "What we don't do"],
+  ["security", "Security and validity"],
+];
+---
+
+<Layout title="Privacy policy" description="How the IEEE Icesi Student Branch handles the personal data shown on its website, and how to ask for corrections or removal.">
+  <section class="pv">
+    <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
+      <p class="pv-kicker">Colombian Law 1581 of 2012 · Habeas data</p>
+      <h1 class="pv-title">Personal data policy</h1>
+      <p class="pv-lead">
+        This site features the people who built the branch: board members, former officers, counselors, volunteers and
+        award winners. This page explains what data we use, why, and how you can ask us to correct or remove it. The
+        <a href="/privacidad">Spanish version</a> is the official one.
+      </p>
+      <a class="pv-cta" href={mail}><span>Want your data corrected or removed?</span><strong>{PRIVACY_EMAIL}</strong></a>
+
+      <div class="pv-grid">
+        <nav class="pv-toc" aria-label="Contents">
+          <p>Contents</p>
+          <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+        </nav>
+        <div class="pv-body">
+          <section id="controller">
+            <h2>1. Data controller</h2>
+            <p><strong>IEEE Student Branch at Universidad Icesi</strong> (IEEE code STB02571), a student group of Universidad Icesi, Calle 18 No. 122-135, Cali, Colombia. Email for anything related to personal data: <a href={mail}>{PRIVACY_EMAIL}</a>.</p>
+          </section>
+          <section id="data">
+            <h2>2. What we publish</h2>
+            <ul>
+              <li>Name, position in the branch or its chapters, and the period it was held.</li>
+              <li>Profile photo.</li>
+              <li>Professional and academic information: education, experience, achievements, awards and links to public profiles (LinkedIn, GitHub, portfolio).</li>
+              <li>Photos of branch events.</li>
+            </ul>
+            <p>We <strong>do not publish</strong> personal email addresses, phone numbers, ID numbers, IEEE membership numbers or sensitive data (health, ethnic origin, beliefs, etc.).</p>
+          </section>
+          <section id="purposes">
+            <h2>3. Why we use it</h2>
+            <ul>
+              <li>To recognize and preserve the history of the branch (Hall of Memories, Hall of Fame, awards).</li>
+              <li>To show who is part of the branch, its chapters and committees today.</li>
+              <li>To give members and alumni professional visibility (Talent section), when the person has agreed.</li>
+              <li>To promote branch events and activities.</li>
+            </ul>
+            <p>We do not use this data for commercial purposes, and we do not sell or hand it over to third parties.</p>
+          </section>
+          <section id="sources">
+            <h2>4. Where it comes from</h2>
+            <p>Positions and periods come from official IEEE records (vTools Officer Reporting). Profiles and photos come from the person, or from what they published on their professional profile (for example, LinkedIn).</p>
+            <p>Data published on a social network does not automatically become free to use. That is why we treat it as personal data: we use it only for the purposes above, and we remove it when its owner asks.</p>
+          </section>
+          <section id="rights">
+            <h2>5. Your rights</h2>
+            <p>As the owner of the data you may, at any time and free of charge:</p>
+            <ul>
+              <li><strong>Know</strong> what data about you appears on the site.</li>
+              <li><strong>Update and correct</strong> incomplete or wrong information.</li>
+              <li><strong>Ask for removal</strong> of your profile, photo or any data, and <strong>withdraw</strong> your authorization.</li>
+              <li><strong>Ask for proof</strong> of authorization, where applicable.</li>
+              <li>File complaints with Colombia's <strong>Superintendence of Industry and Commerce (SIC)</strong>, after contacting us first.</li>
+            </ul>
+          </section>
+          <section id="requests">
+            <h2>6. How to request a change or removal</h2>
+            <ol>
+              <li>Email <a href={mail}>{PRIVACY_EMAIL}</a> with the subject "Personal data".</li>
+              <li>Include your name, the page where the data appears (the link is enough) and what you want: correct, update or remove.</li>
+              <li>If someone else asks on your behalf, they must show they represent you.</li>
+            </ol>
+            <p>We answer <strong>inquiries</strong> within 10 business days and <strong>claims</strong> (correction or removal) within 15 business days. In practice, removals go out with the next site update, usually within a few days.</p>
+          </section>
+          <section id="dont">
+            <h2>7. What we don't do</h2>
+            <ul>
+              <li>No advertising cookies or third-party trackers for commercial purposes.</li>
+              <li>If an event photo shows a minor, we remove it.</li>
+              <li>We do not take photos from personal social media accounts (such as Instagram) without consent.</li>
+            </ul>
+            <p>The contact form sends your name, email and message to the branch through the Web3Forms service; this site does not store them.</p>
+          </section>
+          <section id="security">
+            <h2>8. Security and validity</h2>
+            <p>The site is static: it has no databases or user accounts. Code and data are managed by the branch webmasters. Data is kept while it serves its historical purpose, or until its owner asks for removal.</p>
+            <p>This policy applies from December 10, 2026. Any change will be published on this page.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pv {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .pv-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+    font-weight: 600;
+  }
+  .pv-title {
+    margin-top: 10px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+  .pv-lead {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 1.08rem;
+    color: var(--hero-text-muted);
+  }
+  .pv-cta {
+    margin-top: 28px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--brand-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--brand-accent) 9%, transparent);
+    color: var(--hero-text);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .pv-cta strong {
+    color: var(--brand-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pv-cta:hover {
+    background: color-mix(in srgb, var(--brand-accent) 16%, transparent);
+  }
+  .pv-grid {
+    margin-top: 48px;
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .pv-grid {
+      grid-template-columns: 220px 1fr;
+    }
+    .pv-toc {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+  }
+  .pv-toc p {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--hero-text-muted);
+    margin-bottom: 10px;
+  }
+  .pv-toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: decimal inside;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .pv-toc a {
+    color: var(--hero-text);
+    text-decoration: none;
+  }
+  .pv-toc a:hover {
+    color: var(--brand-accent);
+    text-decoration: underline;
+  }
+  .pv-body section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    scroll-margin-top: 96px;
+  }
+  .pv-body section:last-child {
+    border-bottom: 0;
+  }
+  .pv-body h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+  .pv-body p,
+  .pv-body li {
+    line-height: 1.7;
+    color: var(--hero-text);
+  }
+  .pv-body p + p {
+    margin-top: 10px;
+  }
+  .pv-body ul,
+  .pv-body ol {
+    margin: 10px 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pv-body ul {
+    list-style: disc;
+  }
+  .pv-body ol {
+    list-style: decimal;
+  }
+  .pv-body a {
+    color: var(--brand-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

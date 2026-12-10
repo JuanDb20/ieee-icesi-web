@@ -34,7 +34,7 @@ const toc = [
       <p class="pv-lead">
         En este sitio mostramos a las personas que han construido la rama: directivos, exdirectivos,
         consejeros, voluntarios y ganadores de premios. Aquí explicamos qué datos usamos, para qué y cómo
-        puedes pedir que los corrijamos o los quitemos.
+        puedes pedir que los corrijamos o los quitemos. <a href="/en/privacy/" lang="en">Read in English</a>.
       </p>
 
       <a class="pv-cta" href={mail}>
@@ -166,6 +166,10 @@ const toc = [
     margin-top: 10px;
     font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.1;
+  }
+  .pv-lead a {
+    color: var(--brand-accent);
+    text-decoration: underline;
   }
   .pv-lead {
     margin-top: 16px;
