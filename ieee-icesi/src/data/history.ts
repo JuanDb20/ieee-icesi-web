@@ -122,16 +122,22 @@ export const terms: Term[] = [
         photo: geoffreyPhoto,
         href: "https://www.linkedin.com/in/geoffreypasaje-data-engineersoftware-engineer/",
       },
-      { role: "Secretaria", ...VANESSA },
-      { role: "Tesorero", ...JUANJO },
+      { role: "Secretaria", ...VANESSA, note: "ene. – ago. 2025" },
+      { role: "Secretario", name: "Juan Diego Balanta Molina", note: "desde nov. 2025" },
+      { role: "Tesorero", ...JUANJO, note: "ene. – jul. 2025" },
+      { role: "Tesorera", name: "Sara Díaz Puerta", note: "desde jun. 2025" },
       {
         role: "Webmaster",
         name: "Rony Ordoñez",
         photo: ronyPhoto,
+        note: "ene. – ago. 2025",
         href: "https://www.linkedin.com/in/ronyoz/",
       },
     ],
-    counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz" }],
+    counselors: [
+      { role: "Consejera", name: "Ángela Villota Gómez", note: "ene. – sept. 2025" },
+      { role: "Consejero", name: "José Luis Jurado Muñoz", note: "desde nov. 2025" },
+    ],
     units: [
       {
         name: "Women in Engineering",
@@ -151,13 +157,133 @@ export const terms: Term[] = [
         role: "Presidenta",
         name: "Mariana Agudelo Salazar",
         photo: marianaPhoto,
-        note: "sept. 2023 – dic. 2024",
+        note: "jul. 2023 – dic. 2024",
         href: "https://www.linkedin.com/in/marianaagudelos/",
       },
       { role: "Vicepresidenta", ...VANESSA },
-      { role: "Tesorero", ...JUANJO, note: "desde ago. 2024" },
+      {
+        role: "Secretario",
+        name: "Juan Sebastián Díaz Sánchez",
+        photo: sebastianPhoto,
+        note: "desde oct. 2024",
+        href: "https://www.linkedin.com/in/sebastiandiaz-sanchez/",
+      },
+      { role: "Tesorero", ...JUANJO, note: "desde sept. 2024" },
     ],
     counselors: [{ role: "Consejera", name: "Ángela Villota Gómez" }],
+  },
+  {
+    period: "2022–2023",
+    officers: [
+      { role: "Presidente", name: "Alexander Sánchez" },
+      { role: "Vicepresidente", name: "Camilo Campaz Jiménez" },
+      { role: "Secretaria", name: "Keren López Córdoba", note: "desde oct. 2022" },
+      { role: "Tesorero", name: "Juan García Aristizábal" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q.", note: "hasta ago. 2022" },
+      { role: "Consejera", name: "Ángela Villota Gómez", note: "desde ago. 2022" },
+    ],
+  },
+  {
+    period: "2021–2022",
+    officers: [
+      { role: "Presidenta", name: "Natalia González Murillo" },
+      { role: "Vicepresidente", name: "Alexander Sánchez" },
+      { role: "Secretario", name: "Juan García Aristizábal" },
+      { role: "Tesorera", name: "Ana Muñoz" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2020–2021",
+    officers: [
+      { role: "Presidenta", name: "Ana Muñoz" },
+      { role: "Vicepresidente", name: "Christian Felipe López Cleves", note: "hasta ene. 2021" },
+      { role: "Secretario", name: "Alberto Álvarez" },
+      { role: "Tesorera", name: "Jessica Sánchez" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2019–2020",
+    officers: [
+      { role: "Presidenta", name: "Alejandra Ramos" },
+      { role: "Vicepresidente", name: "Christian Felipe López Cleves", note: "desde ene. 2020" },
+      { role: "Secretaria", name: "Ana Muñoz" },
+      { role: "Tesorera", name: "Jessica Sánchez" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2017–2018",
+    officers: [
+      { role: "Presidente", name: "Jorge Moreno Mera", note: "mar. 2017 – jul. 2018" },
+      { role: "Tesorera", name: "Juliana Zúñiga" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2016–2017",
+    officers: [
+      { role: "Presidente", name: "Jesús Molina", note: "feb. 2016 – mar. 2017" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2015–2016",
+    officers: [
+      { role: "Presidenta", name: "Luisa Vivas", note: "dic. 2015 – feb. 2016" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2014–2015",
+    officers: [
+      { role: "Presidente", name: "Alejandro Mazuera", note: "ene. 2014 – nov. 2015" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2013–2014",
+    officers: [
+      { role: "Presidente", name: "Andrés Ramos", note: "ene. 2013 – feb. 2014" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+  },
+  {
+    period: "2012–2013",
+    officers: [
+      { role: "Presidente", name: "Julián Álvarez", note: "may. 2012 – ene. 2013" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Juan Cuéllar Q.", note: "desde may. 2012" },
+    ],
+  },
+  {
+    period: "2009–2012",
+    officers: [
+      { role: "Presidenta", name: "Ángela García", note: "nov. 2009 – may. 2012" },
+    ],
+    counselors: [
+      { role: "Consejero", name: "Andrés Navarro Cadavid", note: "feb. 2009 – may. 2012" },
+    ],
   },
 ];
 
