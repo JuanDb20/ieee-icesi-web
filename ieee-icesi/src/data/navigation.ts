@@ -62,7 +62,6 @@ export const navGroups: NavGroup[] = [
     label: "Comunidad",
     items: [
       { label: "Miembros", href: "/community", desc: "Busca a cualquier persona de la rama" },
-      { label: "Talento IEEE ICESI", href: "/talento", desc: "Hojas de vida para reclutadores", highlight: true },
       { label: "Comunidad y Alianzas", href: "/comites/comunidad-alianzas", desc: "Comité" },
       { label: "Innovación y Desarrollo", href: "/comites/innovacion-desarrollo", desc: "Comité" },
       { label: "Marketing e Identidad", href: "/comites/marketing-identidad", desc: "Comité" },
@@ -83,11 +82,13 @@ export const navGroups: NavGroup[] = [
     ],
   },
   {
-    label: "Actividad",
+    label: "Eventos y premios",
     items: [
       { label: "Eventos", href: "/events", desc: "Próximos y pasados" },
       { label: "Premios", href: "/awards", desc: "Reconocimientos de la rama" },
     ],
   },
-  { label: "Contacto", href: "/contact" },
 ];
+
+/** Enlace secundario junto al botón "Únete ya" (fuera del menú principal). */
+export const navContact = { label: "Contacto", href: "/contact" };
