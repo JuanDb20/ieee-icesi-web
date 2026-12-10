@@ -15,6 +15,7 @@ import { formatAwardDate } from "../../data/awards";
 import { initials, avatarColors } from "../../data/structure";
 import { directivesOf } from "../../data/history";
 import CvSection from "../../components/profile/CvSection.astro";
+import PrivacyNote from "../../components/profile/PrivacyNote.astro";
 import { cvOf } from "../../data/cv";
 import { posterFor } from "../../data/photos";
 
@@ -224,6 +225,7 @@ import { inHallOfFame } from "../../data/hallOfFame";
           }
         </aside>
       </div>
+      <PrivacyNote name={person.name} />
     </div>
   </section>
 </Layout>
