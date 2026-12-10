@@ -98,8 +98,17 @@ const paragraphs = award.description.split(/\n\n+/);
             {
               award.occasion && (
                 <>
-                  <dt>Dónde</dt>
+                  <dt>Evento</dt>
                   <dd>{award.occasion}</dd>
+                </>
+              )
+            }
+
+            {
+              award.venue && (
+                <>
+                  <dt>Dónde</dt>
+                  <dd>{award.venue}</dd>
                 </>
               )
             }

@@ -11,7 +11,8 @@
 //     - place:       puesto, si aplica ("1.er lugar", "2.º lugar")
 //     - category:    "Rama" | "Evento" | "Voluntariado" | "Capítulo" | "Competencia"
 //     - awardedBy:   quién lo otorga ("IEEE Colombia · SAC Team")
-//     - occasion:    dónde se entregó ("Reunión Nacional de Ramas 2026")
+//     - occasion:    en qué evento se entregó ("Reunión Nacional de Ramas 2026")
+//     - venue:       el lugar ("Recinto Quirama, Rionegro (Antioquia)")
 //     - date:        "AAAA-MM-DD" o, si no sabes el día, "AAAA-MM"
 //     - recipients:  quién lo recibió (personas, la rama o un capítulo)
 //     - summary:     una frase para la tarjeta
@@ -34,6 +35,7 @@ export interface Award {
   category: "Rama" | "Evento" | "Voluntariado" | "Capítulo" | "Competencia";
   awardedBy: string;
   occasion?: string;
+  venue?: string;
   date: string;
   recipients: string[];
   summary: string;
@@ -43,6 +45,7 @@ export interface Award {
 }
 
 const RNR = "Reunión Nacional de Ramas (RNR) 2026";
+const QUIRAMA = "Recinto Quirama, Rionegro (Antioquia)";
 const SAC = "Comité de Actividades Estudiantiles (SAC) de IEEE Sección Colombia";
 
 export const awards: Award[] = [
@@ -52,7 +55,8 @@ export const awards: Award[] = [
     place: "1.er puesto",
     category: "Rama",
     awardedBy: "Universidad Icesi · Decanatura de Innovación Educativa y Consejo Estudiantil",
-    occasion: "Premios Lidera 2026 · Universidad Icesi",
+    occasion: "Premios Lidera 2026",
+    venue: "Universidad Icesi, Cali",
     date: "2026-11",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
     summary: "Primer puesto entre todos los grupos estudiantiles de Icesi en la categoría Conecta y Construye Comunidad.",
@@ -66,6 +70,7 @@ export const awards: Award[] = [
     category: "Rama",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
     summary: "La rama quedó primera entre las ramas estudiantiles del suroccidente del país.",
@@ -79,6 +84,7 @@ export const awards: Award[] = [
     category: "Rama",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
     summary: "Segunda rama ejemplar del país, entre todas las ramas estudiantiles IEEE de Colombia.",
@@ -92,6 +98,7 @@ export const awards: Award[] = [
     category: "Evento",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi", "Equipo organizador de TestLab 2026"],
     summary: "TestLab 2026 fue elegido el mejor evento del año de las ramas IEEE de Colombia.",
@@ -106,6 +113,7 @@ export const awards: Award[] = [
     category: "Rama",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
     summary: "Reconocimiento a la cooperación entre ramas estudiantiles de distintas universidades.",
@@ -118,7 +126,8 @@ export const awards: Award[] = [
     place: "1.er lugar",
     category: "Voluntariado",
     awardedBy: "IEEE Sección Colombia",
-    occasion: "Premio Voluntario Estudiantil Ejemplar 2026 · Bogotá",
+    occasion: "Premio Voluntario Estudiantil Ejemplar 2026",
+    venue: "Universidad de La Salle, Bogotá",
     date: "2026-12-04",
     recipients: ["Juan Diego Balanta Molina, presidente de la rama"],
     summary: "El presidente de la rama fue elegido el voluntario estudiantil ejemplar del país.",
@@ -132,6 +141,7 @@ export const awards: Award[] = [
     category: "Rama",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi", "María Juliana Marín Shek, WebMaster"],
     summary: "ieeeicesi.com quedó segunda entre las páginas web de las ramas del país.",
@@ -145,6 +155,7 @@ export const awards: Award[] = [
     category: "Capítulo",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["IEEE Women in Engineering Icesi"],
     summary: "La página de WIE Icesi quedó tercera entre los capítulos y grupos de afinidad del país.",
@@ -159,6 +170,7 @@ export const awards: Award[] = [
     category: "Competencia",
     awardedBy: SAC,
     occasion: RNR,
+    venue: QUIRAMA,
     date: "2026-09",
     recipients: ["Rama Estudiantil IEEE Universidad Icesi"],
     summary: "Tercer lugar en la categoría de fotografía no técnica de la RNR 2026.",
