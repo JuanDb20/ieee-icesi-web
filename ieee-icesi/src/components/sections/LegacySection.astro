@@ -1,10 +1,11 @@
 ---
 /**
  * LEGADO — acceso al Salón de Recuerdos y al Hall of Fame desde el inicio.
- * A la derecha, dos columnas de retratos que se desplazan sin fin: los
- * presidentes de la rama (año por año) y las personas del Hall of Fame.
- * Datos en src/data/history.ts y src/data/hallOfFame.ts: se actualiza solo.
- * Respeta prefers-reduced-motion (las columnas quedan quietas).
+ * A la derecha, la entrada de la Universidad Icesi (el arco de ladrillo con
+ * columnas azules y la torre del reloj) se construye ladrillo a ladrillo.
+ * Por el arco pasan, uno a uno, los presidentes de la rama y las personas
+ * del Hall of Fame. Datos en src/data/history.ts y src/data/hallOfFame.ts.
+ * Funciona en modo claro y oscuro y respeta prefers-reduced-motion.
  */
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
@@ -45,7 +46,7 @@ const thumb = async (faces: Face[]) =>
   Promise.all(
     faces.map(async (f) => ({
       ...f,
-      src: f.photo ? (await getImage({ src: f.photo, width: 120, height: 120, fit: "cover", format: "webp" })).src : undefined,
+      src: f.photo ? (await getImage({ src: f.photo, width: 160, height: 160, fit: "cover", format: "webp" })).src : undefined,
       initials: f.name
         .split(" ")
         .filter(Boolean)
@@ -61,10 +62,53 @@ const directives = new Set(
   terms.flatMap((t) => [...t.officers, ...t.counselors, ...(t.units ?? []).flatMap((u) => [...u.officers, ...(u.counselors ?? [])])].map((s) => norm(s.name))),
 ).size;
 const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
+
+// Quienes pasan por el arco: presidentes y Hall of Fame, intercalados (solo con foto)
+const passers: { name: string; caption: string; src: string; href: string }[] = [];
+const a = colA.filter((f) => f.src);
+const b = colB.filter((f) => f.src);
+for (let i = 0; i < Math.max(a.length, b.length); i++) {
+  if (b[i]) passers.push({ name: b[i].name, caption: b[i].caption, src: b[i].src!, href: "/hall-of-fame" });
+  if (a[i]) passers.push({ name: a[i].name, caption: a[i].caption, src: a[i].src!, href: "/salon-de-recuerdos" });
+}
+
+// ── La entrada de Icesi, ladrillo a ladrillo ──
+// Cada tramo es [y, x0, x1] en un lienzo de 420 × 460; las filas suben desde el suelo.
+const BW = 22;
+const BH = 10;
+const GROUND = 440;
+type Brick = { x: number; w: number; relief: boolean; tone: number };
+const rows: { y: number; bricks: Brick[] }[] = [];
+const spans = (y: number): [number, number][] => {
+  const out: [number, number][] = [];
+  if (y >= 330) out.push([10, 90], [330, 410]); // alas con celosía
+  if (y >= 120) out.push([90, 330]); // cuerpo del arco
+  else if (y >= 110) out.push([80, 340]); // cornisa
+  else if (y >= 40) out.push([170, 250]); // torre del reloj
+  else if (y >= 30) out.push([164, 256]); // remate de la torre
+  return out;
+};
+for (let y = GROUND - BH, r = 0; y >= 30; y -= BH, r++) {
+  const bricks: Brick[] = [];
+  const offset = r % 2 ? BW / 2 : 0;
+  for (const [x0, x1] of spans(y)) {
+    for (let x = x0 - offset; x < x1; x += BW) {
+      const bx = Math.max(x, x0);
+      const bw = Math.min(x + BW, x1) - bx;
+      if (bw < 3) continue;
+      const col = Math.round((x - x0) / BW);
+      const relief = y >= 150 && y < 250 && bx >= 110 && bx + bw <= 310 && (col + r) % 2 === 0;
+      bricks.push({ x: bx, w: bw, relief, tone: (col * 7 + r * 3) % 5 });
+    }
+  }
+  rows.push({ y, bricks });
+}
+const lastDelay = rows.length * 45;
+const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
 ---
 
 <section class="lg">
-  <div class="lg-inner mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-20 lg:grid-cols-[1fr_1.05fr] lg:px-12">
+  <div class="lg-inner mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-20 lg:grid-cols-[1fr_1fr] lg:px-12">
     <div class="lg-copy">
       <p class="lg-kicker"><span></span>Nuestra historia</p>
       <h2 class="lg-title">Desde {firstYear}, <em>ladrillo a ladrillo.</em></h2>
@@ -103,56 +147,142 @@ const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
       </div>
     </div>
 
-    <div class="lg-reel" aria-hidden="true">
-      <div class="lg-glow"></div>
-      <div class="lg-col lg-col--up">
-        <div class="lg-track" style={`--n:${colA.length}`}>
+    <figure class="lg-gate" data-gate>
+      <svg
+        viewBox="0 0 420 460"
+        role="img"
+        aria-label="La entrada de la Universidad Icesi, un arco de ladrillo con columnas azules y la torre del reloj, se construye ladrillo a ladrillo"
+      >
+        <defs>
+          <radialGradient id="lg-light" cx="50%" cy="62%" r="70%">
+            <stop offset="0%" stop-color="#ffe7a8" />
+            <stop offset="45%" stop-color="#f0b955" />
+            <stop offset="100%" stop-color="#7a4a1c" />
+          </radialGradient>
+          <radialGradient id="lg-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd77a" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#ffd77a" stop-opacity="0" />
+          </radialGradient>
+          <clipPath id="lg-face"><circle cx="210" cy="388" r="34" /></clipPath>
+          <pattern id="lg-lattice" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#b25a33" />
+            <rect x="2.5" y="2.5" width="5" height="5" fill="#3b1d10" />
+          </pattern>
+        </defs>
+
+        <!-- Sombra en el suelo -->
+        <ellipse class="lg-shadow" cx="210" cy="444" rx="205" ry="9" />
+
+        <!-- Ladrillos, fila por fila desde el suelo -->
+        <g class="lg-bricks">
           {
-            [...colA, ...colA].map((f) => (
-              <a href="/salon-de-recuerdos" class="lg-card" tabindex="-1">
-                {f.src ? <img src={f.src} alt="" loading="lazy" width="56" height="56" /> : <span class="lg-ini">{f.initials}</span>}
-                <span class="lg-card-text">
-                  <strong>{f.name}</strong>
-                  <small>{f.caption}</small>
-                </span>
-              </a>
+            rows.map((row, r) => (
+              <g class="lg-row" style={`--d:${r * 45}ms`}>
+                {row.bricks.map((b) => (
+                  <rect
+                    x={b.x}
+                    y={row.y}
+                    width={b.w}
+                    height={BH}
+                    fill={b.relief ? "#d98a5e" : TONES[b.tone]}
+                    class:list={[b.relief && "lg-relief"]}
+                  />
+                ))}
+              </g>
             ))
           }
-        </div>
-      </div>
-      <div class="lg-col lg-col--down">
-        <div class="lg-track" style={`--n:${colB.length}`}>
+        </g>
+
+        <g class="lg-late" style={`--d:${lastDelay}ms`}>
+          <!-- Franjas azules del cuerpo -->
+          <rect x="97" y="126" width="6" height="314" fill="#1d3f8f" />
+          <rect x="317" y="126" width="6" height="314" fill="#1d3f8f" />
+          <!-- Celosías de las alas -->
+          <rect x="22" y="350" width="56" height="80" fill="url(#lg-lattice)" />
+          <rect x="342" y="350" width="56" height="80" fill="url(#lg-lattice)" />
+          <!-- Reloj -->
+          <circle cx="210" cy="78" r="17" fill="#f4e6d2" stroke="#7a3d1f" stroke-width="3" />
+          <g class="lg-hand lg-hand--h"><line x1="210" y1="78" x2="210" y2="68" stroke="#3a2416" stroke-width="2.6" stroke-linecap="round" /></g>
+          <g class="lg-hand lg-hand--m"><line x1="210" y1="78" x2="210" y2="64" stroke="#3a2416" stroke-width="1.8" stroke-linecap="round" /></g>
+          <circle cx="210" cy="78" r="1.8" fill="#3a2416" />
+        </g>
+
+        <!-- El arco: la luz que entra por la puerta -->
+        <g class="lg-late" style={`--d:${lastDelay + 150}ms`}>
+          <path d="M138 440 V300 A72 72 0 0 1 282 300 V440 Z" fill="url(#lg-light)" />
+          <path class="lg-arch-rim" d="M134 440 V300 A76 76 0 0 1 286 300 V440" fill="none" stroke="#9e4f2c" stroke-width="8" />
+          <!-- Dintel y columnas azules -->
+          <rect x="138" y="330" width="144" height="8" fill="#d8d2c8" />
+          <rect x="142" y="338" width="8" height="102" fill="#2a63c8" />
+          <rect x="154" y="338" width="8" height="102" fill="#2a63c8" />
+          <rect x="258" y="338" width="8" height="102" fill="#2a63c8" />
+          <rect x="270" y="338" width="8" height="102" fill="#2a63c8" />
+        </g>
+
+        <!-- Quien pasa por el arco -->
+        <g class="lg-late lg-faces" style={`--d:${lastDelay + 350}ms`}>
+          <circle cx="210" cy="388" r="46" fill="url(#lg-halo)" />
           {
-            [...colB, ...colB].map((f) => (
-              <a href="/hall-of-fame" class="lg-card lg-card--gold" tabindex="-1">
-                {f.src ? <img src={f.src} alt="" loading="lazy" width="56" height="56" /> : <span class="lg-ini">{f.initials}</span>}
-                <span class="lg-card-text">
-                  <strong>{f.name}</strong>
-                  <small>{f.caption}</small>
-                </span>
-              </a>
+            passers.map((p, i) => (
+              <image
+                class:list={["lg-face", i === 0 && "is-on"]}
+                href={p.src}
+                x="176"
+                y="354"
+                width="68"
+                height="68"
+                clip-path="url(#lg-face)"
+                preserveAspectRatio="xMidYMid slice"
+              />
             ))
           }
-        </div>
-      </div>
-    </div>
+          <circle cx="210" cy="388" r="34" fill="none" stroke="#f0c25c" stroke-width="2.5" />
+        </g>
+
+        <!-- La estrella sobre la torre -->
+        <g class="lg-late lg-star" style={`--d:${lastDelay + 550}ms`}>
+          <circle cx="210" cy="14" r="13" fill="url(#lg-halo)" />
+          <path d="M210 4l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#f0c25c" />
+        </g>
+      </svg>
+
+      <figcaption class="lg-caption" aria-live="polite">
+        <span class="lg-caption-label">Pasa por la entrada</span>
+        <a href={passers[0]?.href} data-caption-link>
+          <strong data-caption-name>{passers[0]?.name}</strong>
+          <small data-caption-role>{passers[0]?.caption}</small>
+        </a>
+      </figcaption>
+      <script type="application/json" data-passers set:html={JSON.stringify(passers.map(({ name, caption, href }) => ({ name, caption, href })))} />
+    </figure>
   </div>
 </section>
 
 <style>
+  /* ── Paleta: modo claro por defecto ── */
   .lg {
+    --lg-bg: linear-gradient(180deg, #faf6ef 0%, #f3ece0 100%);
+    --lg-text: #1c1712;
+    --lg-muted: #6a5f53;
+    --lg-blue: #00629b;
+    --lg-gold: #9b6b12;
+    --lg-glow: rgba(214, 150, 48, 0.18);
+    --lg-shadow: rgba(60, 35, 15, 0.18);
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(40rem 26rem at 78% 55%, var(--lg-glow), transparent 65%),
+      var(--lg-bg);
+    color: var(--lg-text);
+  }
+  :global([data-theme="dark"]) .lg {
     --lg-bg: #0f1a2b;
     --lg-text: #f3f5f8;
     --lg-muted: #a9b4c3;
     --lg-blue: #4fb3ff;
     --lg-gold: #e2b450;
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(60rem 30rem at 85% 10%, rgba(79, 179, 255, 0.14), transparent 60%),
-      radial-gradient(40rem 24rem at 10% 100%, rgba(226, 180, 80, 0.1), transparent 60%),
-      var(--lg-bg);
-    color: var(--lg-text);
+    --lg-glow: rgba(226, 180, 80, 0.14);
+    --lg-shadow: rgba(0, 0, 0, 0.45);
   }
   .lg-kicker {
     display: inline-flex;
@@ -222,7 +352,7 @@ const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
     padding: 1rem 1.2rem;
     border-radius: 16px;
     border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
-    background: color-mix(in srgb, var(--c) 8%, transparent);
+    background: color-mix(in srgb, var(--c) 7%, transparent);
     color: inherit;
     text-decoration: none;
     transition:
@@ -236,7 +366,7 @@ const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
   .lg-link:hover,
   .lg-link:focus-visible {
     transform: translateX(4px);
-    background: color-mix(in srgb, var(--c) 16%, transparent);
+    background: color-mix(in srgb, var(--c) 15%, transparent);
     border-color: var(--c);
   }
   .lg-link-icon {
@@ -246,7 +376,7 @@ const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
     width: 2.8rem;
     height: 2.8rem;
     border-radius: 12px;
-    background: color-mix(in srgb, var(--c) 20%, transparent);
+    background: color-mix(in srgb, var(--c) 18%, transparent);
     color: var(--c);
   }
   .lg-link-icon svg {
@@ -274,136 +404,189 @@ const firstYear = Math.min(...terms.map((t) => parseInt(t.period, 10)));
     transform: translateX(4px);
   }
 
-  /* ── Retratos en movimiento ── */
-  .lg-reel {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    height: 34rem;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
-    mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+  /* ── La entrada ── */
+  .lg-gate {
+    margin: 0;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
   }
-  .lg-glow {
-    position: absolute;
-    inset: 20% 15%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(226, 180, 80, 0.16), transparent);
-    filter: blur(10px);
+  .lg-gate svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
-  .lg-col {
-    position: relative;
-    overflow: hidden;
+  .lg-shadow {
+    fill: var(--lg-shadow);
   }
-  .lg-col--down {
-    margin-top: 3rem;
+  .lg-bricks rect {
+    stroke: #e8b896;
+    stroke-width: 1.2;
   }
-  .lg-track {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    animation: lg-up calc(var(--n) * 3.2s) linear infinite;
+  :global([data-theme="dark"]) .lg-bricks rect {
+    stroke: #d39b78;
   }
-  .lg-col--down .lg-track {
-    animation-name: lg-down;
-  }
-  .lg-reel:hover .lg-track {
-    animation-play-state: paused;
-  }
-  @keyframes lg-up {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(calc(-50% - 0.4rem));
-    }
-  }
-  @keyframes lg-down {
-    from {
-      transform: translateY(calc(-50% - 0.4rem));
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-  .lg-card {
-    --c: var(--lg-blue);
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: inherit;
-    text-decoration: none;
-    backdrop-filter: blur(4px);
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease;
-  }
-  .lg-card--gold {
-    --c: var(--lg-gold);
-  }
-  .lg-card:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: color-mix(in srgb, var(--c) 60%, transparent);
-  }
-  .lg-card img,
-  .lg-ini {
-    flex: none;
-    width: 3.2rem;
-    height: 3.2rem;
-    border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent);
-  }
-  .lg-ini {
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    font-size: 0.95rem;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 55%, #0f1a2b), #0f1a2b);
-  }
-  .lg-card-text {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-  .lg-card-text strong {
-    font-size: 0.9rem;
-    line-height: 1.25;
-  }
-  .lg-card-text small {
-    font-size: 0.74rem;
-    color: var(--lg-muted);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .lg-relief {
+    filter: drop-shadow(0 1.5px 0 rgba(80, 30, 10, 0.45));
   }
 
-  @media (max-width: 1023px) {
-    .lg-reel {
-      height: 24rem;
+  /* Estado inicial (solo cuando el script está listo para animar) */
+  .lg-gate.is-ready .lg-row,
+  .lg-gate.is-ready .lg-late {
+    opacity: 0;
+  }
+  .lg-gate.is-on .lg-row {
+    animation: lg-lay 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--d) both;
+  }
+  .lg-gate.is-on .lg-late {
+    animation: lg-fade 0.9s ease var(--d) both;
+  }
+  @keyframes lg-lay {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
-  @media (max-width: 520px) {
-    .lg-reel {
-      grid-template-columns: 1fr;
-      height: 20rem;
+  @keyframes lg-fade {
+    from {
+      opacity: 0;
     }
-    .lg-col--down {
-      display: none;
+    to {
+      opacity: 1;
     }
   }
+  .lg-hand {
+    transform-box: view-box;
+    transform-origin: 210px 78px;
+    animation: lg-spin 60s linear infinite;
+  }
+  .lg-hand--h {
+    animation-duration: 720s;
+    transform: rotate(120deg);
+  }
+  @keyframes lg-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .lg-face {
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .lg-face.is-on {
+    opacity: 1;
+  }
+  .lg-star path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: lg-twinkle 3.2s ease-in-out infinite;
+  }
+  @keyframes lg-twinkle {
+    50% {
+      transform: scale(1.18) rotate(12deg);
+    }
+  }
+
+  .lg-caption {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .lg-caption-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--lg-gold);
+  }
+  .lg-caption a {
+    display: inline-flex;
+    flex-direction: column;
+    margin-top: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.4s ease;
+  }
+  .lg-caption a.is-fading {
+    opacity: 0;
+  }
+  .lg-caption strong {
+    font-size: 1.05rem;
+  }
+  .lg-caption small {
+    font-size: 0.85rem;
+    color: var(--lg-muted);
+  }
+  .lg-caption a:hover strong {
+    text-decoration: underline;
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .lg-track {
+    .lg-gate.is-on .lg-row,
+    .lg-gate.is-on .lg-late,
+    .lg-hand,
+    .lg-star path {
       animation: none;
     }
+    .lg-face,
+    .lg-caption a,
     .lg-link,
     .lg-arrow {
       transition: none;
     }
   }
 </style>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll<HTMLElement>("[data-gate]").forEach((gate) => {
+    const faces = gate.querySelectorAll<SVGImageElement>(".lg-face");
+    const data = JSON.parse(gate.querySelector("[data-passers]")?.textContent || "[]");
+    const link = gate.querySelector<HTMLAnchorElement>("[data-caption-link]");
+    const name = gate.querySelector("[data-caption-name]");
+    const role = gate.querySelector("[data-caption-role]");
+
+    // Construcción: se arma cuando la entrada aparece en pantalla
+    if (!reduce && "IntersectionObserver" in window) {
+      gate.classList.add("is-ready");
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            gate.classList.add("is-on");
+            io.disconnect();
+          }
+        },
+        { threshold: 0.3 },
+      );
+      io.observe(gate);
+    }
+
+    // Quien pasa por el arco: cambia cada 3,5 s
+    if (faces.length < 2 || !link || !name || !role) return;
+    let i = 0;
+    let paused = false;
+    gate.addEventListener("mouseenter", () => (paused = true));
+    gate.addEventListener("mouseleave", () => (paused = false));
+    setInterval(
+      () => {
+        if (paused || document.hidden) return;
+        faces[i].classList.remove("is-on");
+        i = (i + 1) % faces.length;
+        faces[i].classList.add("is-on");
+        link.classList.add("is-fading");
+        setTimeout(() => {
+          name.textContent = data[i].name;
+          role.textContent = data[i].caption;
+          link.href = data[i].href;
+          link.classList.remove("is-fading");
+        }, reduce ? 0 : 400);
+      },
+      reduce ? 6000 : 3500,
+    );
+  });
+</script>
