@@ -11,6 +11,7 @@
 // ahí y úsala en `reasons`.
 
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
+import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 
 export type HofCategory =
   | "primer-consejero"
@@ -18,6 +19,7 @@ export type HofCategory =
   | "fundacion"
   | "logros"
   | "trayectoria"
+  | "referente"
   | "servicio";
 
 export interface HofCategoryInfo {
@@ -57,6 +59,11 @@ export const HOF_CATEGORIES: Record<HofCategory, HofCategoryInfo> = {
     description: "Años de compromiso sostenido con la rama.",
     icon: "⏳",
   },
+  referente: {
+    label: "Referente",
+    description: "Una trayectoria que es referencia en IEEE, en la academia o en su campo, más allá de la rama.",
+    icon: "🌎",
+  },
   servicio: {
     label: "Servicio excepcional",
     description: "Un aporte que marcó a la comunidad: un evento, un proyecto, una crisis superada.",
@@ -70,7 +77,7 @@ export interface HofReason {
   title: string;
   /** Slug de chapters.ts si la razón es de una unidad */
   unit?: string;
-  year: string;
+  year?: string;
   /** Una o dos líneas que cuentan la historia */
   detail?: string;
 }
@@ -94,11 +101,107 @@ export const hallOfFame: HallOfFamer[] = [
     advisorSlug: "norha-m-villegas",
     reasons: [
       {
+        category: "referente",
+        title: "Primera mujer en Colombia en ser IEEE Senior Member",
+        year: "2013",
+        detail:
+          "Abrió el camino para las ingenieras del país en IEEE. Fue miembro ejecutiva del IEEE Technical Council on Software Engineering (TCSE) y es reconocida internacionalmente por su investigación en ingeniería de software.",
+      },
+      {
         category: "primer-consejero",
         title: "Primera asesora de IEEE Computer Society Icesi",
         unit: "cs",
         year: "2026",
         detail: "Dio el sí para abrir el capítulo de Computer Society en la Universidad Icesi.",
+      },
+      {
+        category: "primer-consejero",
+        title: "Primera asesora registrada de IEEE WIE Icesi",
+        unit: "wie",
+        year: "2015–2017",
+        detail: "Acompañó al grupo de afinidad Women in Engineering de 2015 a 2017, según el historial de IEEE vTools.",
+      },
+      {
+        category: "logros",
+        title: "Women that Build Awards – Digital Leader",
+        year: "2022",
+        detail: "Reconocida por Globant entre las mujeres líderes en tecnología de Latinoamérica.",
+      },
+      {
+        category: "referente",
+        title: "Decana de la Facultad Barberi de Ingeniería, Diseño y Ciencias Aplicadas",
+        detail:
+          "Antes dirigió durante nueve años el programa de Ingeniería de Sistemas de Icesi. Hoy dirige el programa de Ingeniería de Software de la University of Victoria (Canadá).",
+      },
+    ],
+  },
+  {
+    name: "Andrés Navarro Cadavid",
+    advisorSlug: "andres-navarro-cadavid",
+    reasons: [
+      {
+        category: "referente",
+        title: "Director regional para Latinoamérica de IEEE Communications Society",
+        year: "2022–2023",
+        detail:
+          "IEEE Senior Member desde 2014 y miembro desde 1995. Chair del capítulo Colombia de IEEE Vehicular Technology Society y del IEEE Andean Council, y miembro del Humanitarian Technologies Board (2024). Experto de la UIT en gestión del espectro.",
+      },
+      {
+        category: "trayectoria",
+        title: "Primer consejero registrado de la rama",
+        year: "2009–2012",
+        detail: "Consejero de la rama de 2009 a 2012, según el historial de IEEE vTools.",
+      },
+      {
+        category: "servicio",
+        title: "Reactivó IEEE ComSoc Icesi",
+        unit: "comsoc",
+        year: "2024",
+        detail: "Volvió como asesor en octubre de 2024 y devolvió la vida al capítulo después de seis años sin actividad.",
+      },
+    ],
+  },
+  {
+    name: "Juan Carlos Cuéllar Quiñónez",
+    photo: cuellarPhoto,
+    now: "Profesor de tiempo completo · Universidad Icesi",
+    url: "https://www.linkedin.com/in/juan-carloscuellar-qui%C3%B1onez-2551911a6/",
+    reasons: [
+      {
+        category: "trayectoria",
+        title: "Consejero de la rama durante diez años",
+        year: "2012–2022",
+        detail: "Acompañó a diez juntas directivas, de mayo de 2012 a agosto de 2022. Es el consejero que más tiempo ha estado con la rama.",
+      },
+      {
+        category: "referente",
+        title: "Director del programa de Ingeniería Telemática",
+        detail:
+          "Lideró la acreditación nacional del programa ante el CNA (2017) y su acreditación y reacreditación internacional ante ABET (2016 y 2022). Profesor de Icesi desde 1996.",
+      },
+    ],
+  },
+  {
+    name: "Ángela Villota Gómez",
+    advisorSlug: "angela-villota",
+    reasons: [
+      {
+        category: "primer-consejero",
+        title: "Asesora de la reapertura de IEEE WIE Icesi",
+        unit: "wie",
+        year: "2025",
+        detail: "Dio el sí para reabrir el grupo de afinidad Women in Engineering y lo acompaña desde febrero de 2025.",
+      },
+      {
+        category: "trayectoria",
+        title: "Consejera de la rama",
+        year: "2022–2025",
+        detail: "Acompañó a las juntas de Alexander Sánchez, Mariana Agudelo y Juan Sebastián Díaz, de agosto de 2022 a septiembre de 2025.",
+      },
+      {
+        category: "referente",
+        title: "Doctora en Ciencias de la Computación por la Université Paris 1 Panthéon-Sorbonne",
+        detail: "Becaria Colfuturo, investigadora en pruebas de software y profesora de Icesi desde 2011.",
       },
     ],
   },
@@ -113,18 +216,23 @@ export const hallOfFame: HallOfFamer[] = [
         year: "2026",
         detail: "Dio el sí para abrir el capítulo de CIS en la Universidad Icesi.",
       },
+      {
+        category: "referente",
+        title: "Investigador en inteligencia artificial y procesamiento de señales",
+        detail:
+          "Doctor en Telecomunicaciones del INRS (Montreal) e investigador visitante en el Honda Research Institute Europe. Su trabajo en aprendizaje automático aplicado a la salud y la voz suma más de 560 citas.",
+      },
     ],
   },
   {
-    name: "Ángela Villota Gómez",
-    advisorSlug: "angela-villota",
+    name: "Álvaro Pachón",
     reasons: [
       {
         category: "primer-consejero",
-        title: "Primera asesora de IEEE Women in Engineering Icesi",
-        unit: "wie",
-        year: "2026",
-        detail: "Dio el sí para abrir el grupo de afinidad WIE en la Universidad Icesi.",
+        title: "Primer asesor de IEEE Communications Society Icesi",
+        unit: "comsoc",
+        year: "2014",
+        detail: "Asesor del capítulo de ComSoc desde su apertura en diciembre de 2014 hasta 2018.",
       },
     ],
   },
@@ -142,18 +250,6 @@ export const hallOfFame: HallOfFamer[] = [
     url: "https://www.linkedin.com/in/marianaagudelos/",
     reasons: [
       { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2025" },
-    ],
-  },
-  {
-    name: "Álvaro Pachón",
-    reasons: [
-      {
-        category: "primer-consejero",
-        title: "Primer asesor de IEEE Communications Society Icesi",
-        unit: "comsoc",
-        year: "2014",
-        detail: "Asesor del capítulo de ComSoc desde su apertura en diciembre de 2014 hasta 2018.",
-      },
     ],
   },
   {
