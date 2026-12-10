@@ -35,6 +35,8 @@ import nataliaGPhoto from "../assets/history/natalia-isabel-gonzalez-murillo.jpg
 import albertoPhoto from "../assets/history/alberto-alvarez-herrera.jpg";
 import jessicaPhoto from "../assets/history/jessica-alejandra-sanchez-melo.jpg";
 import alejandraPhoto from "../assets/history/alejandra-ramos-velez.jpg";
+import jorgePhoto from "../assets/history/jorge-andres-moreno-mera.jpg";
+import julianaZPhoto from "../assets/history/juliana-zuniga-osorio.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -260,8 +262,8 @@ export const terms: Term[] = [
   {
     period: "2017–2018",
     officers: [
-      { role: "Presidente", name: "Jorge Moreno Mera", note: "mar. 2017 – jul. 2018" },
-      { role: "Tesorera", name: "Juliana Zúñiga" },
+      { role: "Presidente", name: "Jorge Andrés Moreno Mera", photo: jorgePhoto, href: "https://www.linkedin.com/in/jorgeandres-moreno-mera-86b074161/", note: "mar. 2017 – jul. 2018" },
+      { role: "Tesorera", name: "Juliana Zúñiga Osorio", photo: julianaZPhoto, href: "https://www.linkedin.com/in/julianazuniga/" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR },
