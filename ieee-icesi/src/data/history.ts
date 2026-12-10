@@ -17,6 +17,8 @@
 // ============================================
 import type { ImageMetadata } from "astro";
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
+import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
+const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
 export interface HistorySeat {
   role: string;
@@ -107,7 +109,10 @@ export const terms: Term[] = [
       {
         name: "Women in Engineering",
         href: "/chapters/wie",
-        officers: [{ role: "Presidenta", name: "Mariana Agudelo Salazar", photo: marianaPhoto, href: "https://www.linkedin.com/in/marianaagudelos/" }],
+        officers: [
+          { role: "Presidenta", name: "Mariana Agudelo Salazar", photo: marianaPhoto, href: "https://www.linkedin.com/in/marianaagudelos/" },
+          { role: "Vicepresidenta", ...VANESSA },
+        ],
       },
     ],
   },
@@ -121,6 +126,7 @@ export const terms: Term[] = [
         note: "sept. 2023 – dic. 2024",
         href: "https://www.linkedin.com/in/marianaagudelos/",
       },
+      { role: "Vicepresidenta", ...VANESSA },
     ],
     counselors: [],
   },
