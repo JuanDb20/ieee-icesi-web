@@ -33,6 +33,7 @@ import camiloPhoto from "../assets/history/camilo-campaz-jimenez.jpg";
 import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 import nataliaGPhoto from "../assets/history/natalia-isabel-gonzalez-murillo.jpg";
 import albertoPhoto from "../assets/history/alberto-alvarez-herrera.jpg";
+import jessicaPhoto from "../assets/history/jessica-alejandra-sanchez-melo.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -237,7 +238,7 @@ export const terms: Term[] = [
       { role: "Presidenta", ...ANA },
       { role: "Vicepresidente", ...CHRISTIAN, note: "hasta ene. 2021" },
       { role: "Secretario", name: "Alberto Álvarez Herrera", photo: albertoPhoto, href: "https://www.linkedin.com/in/albertoalvarez-herrera/" },
-      { role: "Tesorera", name: "Jessica Sánchez" },
+      { role: "Tesorera", name: "Jessica Alejandra Sánchez Melo", photo: jessicaPhoto, href: "https://www.linkedin.com/in/alejandrasanchz/" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR },
@@ -249,7 +250,7 @@ export const terms: Term[] = [
       { role: "Presidenta", name: "Alejandra Ramos" },
       { role: "Vicepresidente", ...CHRISTIAN, note: "desde ene. 2020" },
       { role: "Secretaria", ...ANA },
-      { role: "Tesorera", name: "Jessica Sánchez" },
+      { role: "Tesorera", name: "Jessica Alejandra Sánchez Melo", photo: jessicaPhoto, href: "https://www.linkedin.com/in/alejandrasanchz/" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR },
