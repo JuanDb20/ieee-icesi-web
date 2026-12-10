@@ -85,7 +85,12 @@ export const terms: Term[] = [
       {
         name: "Computational Intelligence Society",
         href: "/chapters/cis",
-        officers: [{ role: "Presidenta", name: "Manuela Marín Millán" }],
+        officers: [
+          { role: "Presidenta", name: "Manuela Marín Millán" },
+          { role: "Vicepresidente", name: "Juan Manuel Casanova", note: "desde mar. 2026" },
+          { role: "Secretario", name: "Andrés Felipe Rivas Ospina", note: "desde mar. 2026" },
+          { role: "Tesorero", name: "Fredy Alejandro Cifuentes Pérez", note: "desde abr. 2026" },
+        ],
         counselors: [{ role: "Asesor", name: "Milton Orlando Sarria-Paja" }],
       },
       {
