@@ -7,7 +7,7 @@
  * By: Majumashe - WebMaster 2026
  */
 
-import { navGroups } from "../data/navigation";
+import { navGroups, navContact } from "../data/navigation";
 import logoColor from "../assets/brand/logoColor.svg";
 import logoWhite from "../assets/brand/logoWhite.svg";
 import Button from "./ui/Button.astro";
@@ -167,6 +167,7 @@ const talentOn = !navGroups.some((g) => g.href === "/talento") && navGroups.some
           </svg>
         </button>
 
+        <a href={navContact.href} class:list={["nav-contact", { "is-active": isActiveLink(navContact.href) }]}>{navContact.label}</a>
         <Button href="/join-us" variant="nav">Únete ya</Button>
 
         <!-- Logo de IEEE (como en ieee.org) -->
@@ -227,7 +228,10 @@ const talentOn = !navGroups.some((g) => g.href === "/talento") && navGroups.some
               ),
             )
           }
-          <!-- CTA móvil -->
+          <!-- Contacto y CTA en móvil -->
+          <li class="xl:hidden">
+            <a href={navContact.href} class:list={["nav-link", { "nav-link--active": isActiveLink(navContact.href) }]}>{navContact.label}</a>
+          </li>
           <li class="xl:hidden">
             <a href="/join-us" class="nav-link">Únete ya</a>
           </li>
@@ -544,6 +548,19 @@ const talentOn = !navGroups.some((g) => g.href === "/talento") && navGroups.some
     .nav-dd-btn.nav-link--talent::after {
       display: none;
     }
+  }
+
+  /* Contacto, junto al botón principal */
+  .nav-contact {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--nav-text);
+    text-decoration: none;
+    padding: 6px 4px;
+  }
+  .nav-contact:hover,
+  .nav-contact.is-active {
+    color: var(--nav-text-active);
   }
 
   /* Botones de iconos */
