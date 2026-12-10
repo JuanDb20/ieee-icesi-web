@@ -102,6 +102,19 @@ export interface EventItem {
 // Eventos cargados a mano (con foto, ponentes y textos propios).
 const localEvents: EventItem[] = [
   {
+    slug: "ieee-nexo-2026",
+    title: "IEEE Nexo · Industria y Tecnología 2026",
+    date: "2026-12-04T17:30",
+    location: "Universidad de La Salle, Carrera 5 # 59A-44, Bogotá",
+    description:
+      "Encuentro de Industria y Cierre de Año de IEEE Sección Colombia: una noche para conectar con la industria, compartir experiencias y reconocer a quienes hacen grande la comunidad IEEE. Hubo charla de industria, networking profesional y la cena de Premios y Reconocimientos IEEE 2026, donde Juan Diego Balanta Molina, presidente de la rama Icesi, recibió el primer lugar como Voluntario Estudiantil Ejemplar.",
+    image: "/events/ieee-nexo-2026.jpg",
+    type: "Celebración",
+    modality: "Presencial",
+    organizerName: "IEEE Sección Colombia",
+    externalUrl: "https://ieee.org.co",
+  },
+  {
     // ⚠️ PENDIENTE DE CONFIRMAR: hora. Fecha y lugar salen del afiche oficial.
     slug: "comcom-legacy-2026",
     title: "Com&Com Legacy · 80 años de Computer Society",
