@@ -10,6 +10,8 @@
 // lo que definan los estatutos. Para crear una categoría nueva, agrégala
 // ahí y úsala en `reasons`.
 
+import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
+
 export type HofCategory =
   | "primer-consejero"
   | "primer-presidente"
@@ -80,6 +82,10 @@ export interface HallOfFamer {
   advisorSlug?: string;
   /** /community/<slug> */
   memberSlug?: string;
+  /** Para quien ya no está en la rama: foto, cargo actual y enlace externo */
+  photo?: ImageMetadata;
+  now?: string;
+  url?: string;
 }
 
 export const hallOfFame: HallOfFamer[] = [
@@ -131,6 +137,9 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Mariana Agudelo Salazar",
+    photo: marianaPhoto,
+    now: "Ingeniería de Sistemas y Diseño de Medios Interactivos · Universidad Icesi",
+    url: "https://www.linkedin.com/in/marianaagudelos/",
     reasons: [
       { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2026" },
     ],
