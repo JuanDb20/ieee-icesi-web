@@ -28,6 +28,7 @@ import type { CV } from "./cv";
 import juradoPhoto from "../assets/images/advisors/jose-luis-jurado-munoz.jpg";
 import navarroPhoto from "../assets/images/advisors/andres-navarro-cadavid.jpg";
 import villegasPhoto from "../assets/images/advisors/norha-m-villegas.jpg";
+import arangurenPhoto from "../assets/images/advisors/juan-felipe-aranguren.jpg";
 import sarriaPhoto from "../assets/images/advisors/milton-orlando-sarria-paja.jpg";
 import villotaPhoto from "../assets/images/advisors/angela-villota.jpg";
 
@@ -159,6 +160,46 @@ export const advisors: Advisor[] = [
     name: "Juan Felipe Aranguren",
     role: "Asesor",
     slug: "juan-felipe-aranguren",
+    photo: arangurenPhoto,
+    headline: "Profesor de tiempo completo, Departamento de Computación y Sistemas Inteligentes · Universidad Icesi",
+    bio: "Ingeniero de sistemas y administrador de empresas de la Universidad Icesi, con un Global MBA de Icesi y Tulane University. Profesor de Algoritmos y Programación e Ingeniería de Software, se interesa en el uso de la inteligencia artificial para mejorar la enseñanza en programas STEAM. Antes coordinó durante cinco años el mejoramiento continuo, la calidad y la acreditación de la Facultad Barberi.",
+    url: "https://www.linkedin.com/in/juanfaranguren/",
+    cv: {
+      experiencia: [
+        {
+          cargo: "Profesor de tiempo completo",
+          lugar: "Universidad Icesi",
+          periodo: "2025 – hoy",
+          detalle: "Algoritmos y Programación e Ingeniería de Software para los programas de la Facultad Barberi.",
+        },
+        {
+          cargo: "Coordinador de Mejoramiento Continuo, Calidad y Acreditación",
+          lugar: "Facultad Barberi de Ingeniería, Diseño y Ciencias Aplicadas · Universidad Icesi",
+          periodo: "2020 – 2025",
+        },
+        { cargo: "Profesor hora cátedra", lugar: "Universidad Icesi", periodo: "2021 – 2024" },
+        {
+          cargo: "Asistente de Mejoramiento Continuo, Calidad y Acreditación",
+          lugar: "Facultad de Ciencias Naturales · Universidad Icesi",
+          periodo: "2017 – 2019",
+        },
+        { cargo: "Analista de Acreditación", lugar: "Universidad Icesi", periodo: "2016 – 2017" },
+        { cargo: "Financial Planning Trainee", lugar: "RB", periodo: "2014 – 2015" },
+      ],
+      formacion: [
+        { titulo: "Master of Business Administration (MBA)", lugar: "Tulane University – A.B. Freeman School of Business", periodo: "2018 – 2020" },
+        { titulo: "Global MBA", lugar: "Universidad Icesi", periodo: "2018 – 2020" },
+        { titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2009 – 2015" },
+        { titulo: "Administración de Empresas", lugar: "Universidad Icesi", periodo: "2008 – 2015" },
+      ],
+      certificaciones: [{ nombre: "Diplomado en Docencia Universitaria" }, { nombre: "Duolingo English Fluency: Expert" }],
+      habilidades: ["IA en educación", "E-learning", "Investigación educativa", "Aseguramiento de la calidad", "Acreditación nacional e internacional"],
+      idiomas: [
+        { idioma: "Español", nivel: "Nativo" },
+        { idioma: "Inglés", nivel: "Profesional" },
+        { idioma: "Portugués", nivel: "Básico" },
+      ],
+    },
   },
   {
     unit: "cs",
