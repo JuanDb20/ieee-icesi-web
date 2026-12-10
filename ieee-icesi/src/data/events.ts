@@ -102,6 +102,19 @@ export interface EventItem {
 // Eventos cargados a mano (con foto, ponentes y textos propios).
 const localEvents: EventItem[] = [
   {
+    // ⚠️ PENDIENTE DE CONFIRMAR: hora. Fecha y lugar salen del afiche oficial.
+    slug: "comcom-legacy-2026",
+    title: "Com&Com Legacy · 80 años de Computer Society",
+    date: "2026-12-05T18:00",
+    location: "Universidad del Norte, Barranquilla",
+    description:
+      "Ceremonia de cierre organizada por el capítulo conjunto IEEE Computer Society–ComSoc de la Universidad del Norte para celebrar los 80 años de Computer Society, reconocer las contribuciones destacadas del año y honrar el legado de la comunidad. Contó con el apoyo de IEEE Young Professionals Colombian Caribbean Section. La rama Icesi viajó a Barranquilla a representar a Cali junto a la rama de la Universidad del Valle.",
+    image: "/events/comcom-legacy-2026.jpg",
+    type: "Celebración",
+    modality: "Presencial",
+    organizerName: "IEEE CS–ComSoc Universidad del Norte",
+  },
+  {
     // Evento de IEEE Colombia, NO de la rama. Se anuncia porque es una
     // oportunidad abierta a nuestros miembros. Datos tomados del sitio
     // oficial (ieee.org.co/rnr2026) el 9 de agosto de 2026.
