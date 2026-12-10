@@ -244,11 +244,11 @@ function avatarGradient(id: string) {
 
       <nav class="cm-org" id="cm-chips" aria-label="Organigrama de IEEE ICESI">
         <div class="cm-org-root">
-          <button class="cm-chip cm-org-top is-active" data-filter="juntas" aria-label="IEEE ICESI: juntas directivas">
+          <button class="cm-chip cm-org-top" data-filter="juntas" aria-label="IEEE ICESI: juntas directivas">
             <ThemedLogo logo={branchLogo} alt="" width={360} class="cm-org-toplogo" />
             <span>Juntas directivas</span>
           </button>
-          <button class="cm-chip cm-org-all" data-filter="all">Ver a todos</button>
+          <button class="cm-chip cm-org-all is-active" data-filter="all">Ver a todos</button>
         </div>
         <div class="cm-org-cols">
           <div class="cm-org-col">
@@ -805,9 +805,9 @@ function avatarGradient(id: string) {
   const empty = document.getElementById("cm-empty");
 
   // Grupo inicial: ?grupo=chapter:wie en la URL (lo usan las páginas de
-  // capítulo y el organigrama); si no, las juntas directivas.
+  // capítulo y el organigrama); si no, toda la comunidad.
   const fromUrl = new URLSearchParams(location.search).get("grupo");
-  let activeFilter = fromUrl || "juntas";
+  let activeFilter = fromUrl || "all";
   let query = "";
 
   const applyFilters = () => {
@@ -848,7 +848,7 @@ function avatarGradient(id: string) {
     markChip();
     applyFilters();
     const url = new URL(location.href);
-    if (activeFilter === "juntas") url.searchParams.delete("grupo");
+    if (activeFilter === "all") url.searchParams.delete("grupo");
     else url.searchParams.set("grupo", activeFilter);
     history.replaceState(null, "", url);
     document.querySelector(".cm-sections")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -871,7 +871,7 @@ function avatarGradient(id: string) {
   chipsBox?.addEventListener("click", (e) => {
     const chip = (e.target as HTMLElement).closest<HTMLElement>(".cm-chip");
     if (!chip) return;
-    choose(chip.dataset.filter || "juntas");
+    choose(chip.dataset.filter || "all");
   });
 
   // === Offset sticky del buscador = altura real del header (igual que /events) ===
