@@ -102,6 +102,8 @@ export interface HallOfFamer {
 export const hallOfFame: HallOfFamer[] = [
   {
     name: "Norha M. Villegas",
+    summary:
+      "Ingeniera de software de Icesi y doctora en Ciencias de la Computación de la University of Victoria, en Canadá. Abrió camino para las ingenieras del país al convertirse en la primera mujer en Colombia en recibir el grado de IEEE Senior Member.\n\nComo decana de la Facultad Barberi y directora durante nueve años del programa de Ingeniería de Sistemas, dejó una huella profunda en la formación de ingenieros en Icesi. Hoy dirige el programa de Ingeniería de Software de la University of Victoria. En la rama acompañó los primeros pasos de Women in Engineering y dio el sí para abrir Computer Society.",
     advisorSlug: "norha-m-villegas",
     reasons: [
       {
@@ -141,6 +143,8 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Andrés Navarro Cadavid",
+    summary:
+      "Ingeniero electrónico, magíster en Gestión Tecnológica y doctor en Telecomunicaciones de la Universitat Politècnica de València. Es una de las voces de referencia de IEEE en la región: dirigió IEEE Communications Society para Latinoamérica y lidera la Vehicular Technology Society en Colombia.\n\nFue el primer consejero registrado de la rama y, años después, volvió para reactivar el capítulo de Communications Society, que volvió a tener junta en 2025.",
     advisorSlug: "andres-navarro-cadavid",
     reasons: [
       {
@@ -167,6 +171,8 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Juan Carlos Cuéllar Quiñónez",
+    summary:
+      "Profesor de la Universidad Icesi desde 1996, doctor en Ingeniería Telemática y director del programa de Ingeniería Telemática, al que llevó a la acreditación nacional e internacional.\n\nDurante una década fue el consejero de la rama: acompañó a diez juntas directivas y a generaciones enteras de voluntarios, y sostuvo a IEEE Icesi en sus años de construcción.",
     photo: cuellarPhoto,
     now: "Profesor de tiempo completo · Universidad Icesi",
     url: "https://www.linkedin.com/in/juan-carloscuellar-qui%C3%B1onez-2551911a6/",
@@ -187,6 +193,8 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Ángela Villota Gómez",
+    summary:
+      "Doctora en Ciencias de la Computación de la Université Paris 1 Panthéon-Sorbonne y profesora de Icesi desde 2011, con investigación en pruebas de software.\n\nFue consejera de la rama durante tres años, en los que acompañó a tres juntas directivas, y luego asumió la asesoría de Women in Engineering para reabrir el grupo y darle una nueva etapa.",
     advisorSlug: "angela-villota",
     reasons: [
       {
@@ -211,6 +219,8 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Milton Orlando Sarria-Paja",
+    summary:
+      "Ingeniero electrónico y magíster de la Universidad Nacional, doctor en Telecomunicaciones del INRS de Montreal e investigador visitante en el Honda Research Institute Europe. Su trabajo en aprendizaje automático aplicado a la salud y la voz suma más de 560 citas.\n\nDio el sí para abrir Computational Intelligence Society, el capítulo de inteligencia artificial de la rama, y acompaña a su primera junta.",
     advisorSlug: "milton-orlando-sarria-paja",
     reasons: [
       {
@@ -230,6 +240,8 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Álvaro Pachón",
+    summary:
+      "Jefe del Departamento de TIC de la Universidad Icesi, donde trabaja desde 1992.\n\nFue el primer asesor de Communications Society: acompañó la apertura del capítulo en diciembre de 2014 y sus primeros años, hasta 2018.",
     photo: pachonPhoto,
     now: "Jefe del Departamento de TIC · Universidad Icesi",
     url: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/",
@@ -247,20 +259,21 @@ export const hallOfFame: HallOfFamer[] = [
     name: "Juan Diego Balanta Molina",
     memberSlug: "juan-diego-balanta-molina",
     summary:
-      "Presidente de IEEE Icesi en 2026, en una etapa de crecimiento de la rama que fue fruto del trabajo de todo el equipo de voluntarios.",
+      "Presidente de IEEE Icesi en 2026 y primer presidente de IEEE Computer Society Icesi. Durante su gestión lideró una etapa de crecimiento, consolidación y proyección institucional para la rama, con una visión multidisciplinaria orientada a la investigación, la innovación, el desarrollo tecnológico y la formación de nuevos líderes.\n\nSu legado es una comunidad más activa, interdisciplinaria y ambiciosa, y las bases y oportunidades que deja para las generaciones que continúan. Los resultados de su periodo son reflejo del trabajo colectivo y del compromiso de los voluntarios de la rama.",
     reasons: [
       {
         category: "logros",
         title: "Mejor Voluntario Estudiantil de IEEE Colombia",
         year: "2026",
-        detail: "Primer lugar del Premio Voluntario Estudiantil Ejemplar de IEEE Sección Colombia.",
+        detail:
+          "Primer lugar del Premio Voluntario Estudiantil Ejemplar de IEEE Sección Colombia, entre los voluntarios estudiantiles de todo el país, por su liderazgo y compromiso con las iniciativas estudiantiles de la sección. Lo recibió el 4 de diciembre de 2026 en Bogotá.",
       },
       {
         category: "logros",
-        title: "Presidente de la rama en 2026",
+        title: "Presidente de IEEE Icesi en uno de sus periodos más exitosos",
         year: "2026",
         detail:
-          "Año en que la rama sumó nueve reconocimientos, entre ellos Mejor Evento del Año por TestLab y segundo lugar como Rama Ejemplar, y se abrieron nuevos capítulos.",
+          "En un solo año la rama sumó nueve reconocimientos: primer lugar como Mejor Evento del Año por TestLab 2026, segundo lugar como Rama Ejemplar del Año, segundo lugar en Mejor Sitio Web de Rama Estudiantil, primera rama del Suroccidente y segunda de Colombia en la Reunión Nacional de Ramas, y primer puesto en los Premios Lidera de Icesi. Sus capítulos y equipos también fueron premiados en Women in Engineering, en colaboración entre ramas por LegalHack y en fotografía no técnica.",
       },
       {
         category: "primer-presidente",
@@ -277,23 +290,39 @@ export const hallOfFame: HallOfFamer[] = [
       },
       {
         category: "referente",
-        title: "Legal Tech",
+        title: "Ganador de la Hackathon de Innovación Legal LINXCO",
         year: "2026",
-        detail: "Primer lugar en la Hackathon de Innovación Legal LINXCO y segundo lugar en el Concurso Nacional de Legal Tech \"Germán Cavelier\".",
+        detail: "Primer lugar en la hackathon de la Asociación Cavelier del Derecho y Legal Hackers Bogotá.",
+      },
+      {
+        category: "referente",
+        title: "Segundo lugar en el Concurso Nacional de Legal Tech \"Germán Cavelier\"",
+        year: "2026",
+        detail: "Reconocimiento nacional a su trabajo como desarrollador de soluciones de tecnología legal.",
       },
     ],
   },
   {
     name: "Mariana Agudelo Salazar",
+    summary:
+      "Estudiante de Ingeniería de Sistemas y Diseño de Medios Interactivos de Icesi.\n\nPresidió la rama entre 2023 y 2024 y luego reabrió Women in Engineering como su primera presidenta en esta nueva etapa, con una junta propia y una agenda dedicada a las mujeres en la ingeniería.",
     photo: marianaPhoto,
     now: "Ingeniería de Sistemas y Diseño de Medios Interactivos · Universidad Icesi",
     url: "https://www.linkedin.com/in/marianaagudelos/",
     reasons: [
       { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2025" },
+      {
+        category: "trayectoria",
+        title: "Presidenta de la rama",
+        year: "2023–2024",
+        detail: "Lideró IEEE Icesi de julio de 2023 a diciembre de 2024, junto a Vanessa Sánchez Morales como vicepresidenta.",
+      },
     ],
   },
   {
     name: "Diego Londoño Delgado",
+    summary:
+      "Ingeniero telemático de Icesi y magíster en Ingeniería Eléctrica de la Universidad de Chile. Hoy es Lead Architect en NTT DATA, en Madrid, especializado en comunicaciones móviles y virtualización de redes.\n\nFue el primer presidente de Communications Society Icesi y ganó la competencia de ética de IEEE para estudiantes.",
     photo: diegoPhoto,
     now: "Lead Architect en NTT DATA · Madrid",
     url: "https://www.linkedin.com/in/diegolondel/",
