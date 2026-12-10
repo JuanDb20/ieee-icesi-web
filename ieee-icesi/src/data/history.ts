@@ -20,7 +20,9 @@ import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.
 import sebastianPhoto from "../assets/history/juan-sebastian-diaz-sanchez.jpg";
 import geoffreyPhoto from "../assets/history/geoffrey-pasaje-vidal.jpg";
 import ronyPhoto from "../assets/history/rony-ordonez.jpg";
+import juanJosePhoto from "../assets/history/juan-jose-diaz-parra.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
+const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
 export interface HistorySeat {
@@ -60,7 +62,7 @@ export const terms: Term[] = [
       { role: "Tesorero", name: "Alejandro Londoño" },
       { role: "WebMaster", name: "Maria Juliana Marin Shek" },
     ],
-    counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz", note: "desde nov. de 2025" }],
+    counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz" }],
     units: [
       {
         name: "Computer Society",
@@ -121,6 +123,7 @@ export const terms: Term[] = [
         href: "https://www.linkedin.com/in/geoffreypasaje-data-engineersoftware-engineer/",
       },
       { role: "Secretaria", ...VANESSA },
+      { role: "Tesorero", ...JUANJO },
       {
         role: "Webmaster",
         name: "Rony Ordoñez",
@@ -128,7 +131,7 @@ export const terms: Term[] = [
         href: "https://www.linkedin.com/in/ronyoz/",
       },
     ],
-    counselors: [],
+    counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz" }],
     units: [
       {
         name: "Women in Engineering",
@@ -137,6 +140,7 @@ export const terms: Term[] = [
           { role: "Presidenta", name: "Mariana Agudelo Salazar", photo: marianaPhoto, href: "https://www.linkedin.com/in/marianaagudelos/" },
           { role: "Vicepresidenta", ...VANESSA },
         ],
+        counselors: [{ role: "Asesora", name: "Ángela Villota Gómez" }],
       },
     ],
   },
@@ -151,8 +155,9 @@ export const terms: Term[] = [
         href: "https://www.linkedin.com/in/marianaagudelos/",
       },
       { role: "Vicepresidenta", ...VANESSA },
+      { role: "Tesorero", ...JUANJO, note: "desde ago. 2024" },
     ],
-    counselors: [],
+    counselors: [{ role: "Consejera", name: "Ángela Villota Gómez" }],
   },
 ];
 
