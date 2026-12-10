@@ -81,7 +81,7 @@ type Brick = { x: number; w: number; relief: boolean; tone: number };
 const rows: { y: number; bricks: Brick[] }[] = [];
 const spans = (y: number): [number, number][] => {
   const out: [number, number][] = [];
-  if (y >= 330) out.push([10, 90], [330, 410]); // alas con celosía
+  if (y >= 250) out.push([-40, 90], [330, 460]); // alas con celosía
   if (y >= 120) out.push([90, 330]); // cuerpo del arco
   else if (y >= 110) out.push([80, 340]); // cornisa
   else if (y >= 40) out.push([170, 250]); // torre del reloj
@@ -108,7 +108,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
 ---
 
 <section class="lg">
-  <div class="lg-inner mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-20 lg:grid-cols-[1fr_1fr] lg:px-12">
+  <div class="lg-inner mx-auto grid max-w-screen-xl items-center gap-12 px-6 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
     <div class="lg-copy">
       <p class="lg-kicker"><span></span>Nuestra historia</p>
       <h2 class="lg-title">Desde {firstYear}, <em>ladrillo a ladrillo.</em></h2>
@@ -149,7 +149,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
 
     <figure class="lg-gate" data-gate>
       <svg
-        viewBox="0 0 420 460"
+        viewBox="-50 0 520 460"
         role="img"
         aria-label="La entrada de la Universidad Icesi, un arco de ladrillo con columnas azules y la torre del reloj, se construye ladrillo a ladrillo"
       >
@@ -163,7 +163,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
             <stop offset="0%" stop-color="#ffd77a" stop-opacity="0.85" />
             <stop offset="100%" stop-color="#ffd77a" stop-opacity="0" />
           </radialGradient>
-          <clipPath id="lg-face"><circle cx="210" cy="388" r="34" /></clipPath>
+          <clipPath id="lg-face"><circle cx="210" cy="390" r="44" /></clipPath>
           <pattern id="lg-lattice" width="10" height="10" patternUnits="userSpaceOnUse">
             <rect width="10" height="10" fill="#b25a33" />
             <rect x="2.5" y="2.5" width="5" height="5" fill="#3b1d10" />
@@ -171,7 +171,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
         </defs>
 
         <!-- Sombra en el suelo -->
-        <ellipse class="lg-shadow" cx="210" cy="444" rx="205" ry="9" />
+        <ellipse class="lg-shadow" cx="210" cy="444" rx="258" ry="10" />
 
         <!-- Ladrillos, fila por fila desde el suelo -->
         <g class="lg-bricks">
@@ -198,8 +198,8 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
           <rect x="97" y="126" width="6" height="314" fill="#1d3f8f" />
           <rect x="317" y="126" width="6" height="314" fill="#1d3f8f" />
           <!-- Celosías de las alas -->
-          <rect x="22" y="350" width="56" height="80" fill="url(#lg-lattice)" />
-          <rect x="342" y="350" width="56" height="80" fill="url(#lg-lattice)" />
+          <rect x="-26" y="272" width="50" height="158" fill="url(#lg-lattice)" /><rect x="34" y="272" width="44" height="158" fill="url(#lg-lattice)" />
+          <rect x="342" y="272" width="44" height="158" fill="url(#lg-lattice)" /><rect x="396" y="272" width="50" height="158" fill="url(#lg-lattice)" />
           <!-- Reloj -->
           <circle cx="210" cy="78" r="17" fill="#f4e6d2" stroke="#7a3d1f" stroke-width="3" />
           <g class="lg-hand lg-hand--h"><line x1="210" y1="78" x2="210" y2="68" stroke="#3a2416" stroke-width="2.6" stroke-linecap="round" /></g>
@@ -221,22 +221,22 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
 
         <!-- Quien pasa por el arco -->
         <g class="lg-late lg-faces" style={`--d:${lastDelay + 350}ms`}>
-          <circle cx="210" cy="388" r="46" fill="url(#lg-halo)" />
+          <circle cx="210" cy="390" r="58" fill="url(#lg-halo)" />
           {
             passers.map((p, i) => (
               <image
                 class:list={["lg-face", i === 0 && "is-on"]}
                 href={p.src}
-                x="176"
-                y="354"
-                width="68"
-                height="68"
+                x="166"
+                y="346"
+                width="88"
+                height="88"
                 clip-path="url(#lg-face)"
                 preserveAspectRatio="xMidYMid slice"
               />
             ))
           }
-          <circle cx="210" cy="388" r="34" fill="none" stroke="#f0c25c" stroke-width="2.5" />
+          <circle cx="210" cy="390" r="44" fill="none" stroke="#f0c25c" stroke-width="3" />
         </g>
 
         <!-- La estrella sobre la torre -->
@@ -408,7 +408,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
   .lg-gate {
     margin: 0;
     width: 100%;
-    max-width: 520px;
+    max-width: 720px;
     justify-self: center;
   }
   .lg-gate svg {
@@ -476,7 +476,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
   }
   .lg-face {
     opacity: 0;
-    transition: opacity 0.9s ease;
+    transition: opacity 0.5s ease;
   }
   .lg-face.is-on {
     opacity: 1;
@@ -510,16 +510,16 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     margin-top: 0.35rem;
     color: inherit;
     text-decoration: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.25s ease;
   }
   .lg-caption a.is-fading {
     opacity: 0;
   }
   .lg-caption strong {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
   }
   .lg-caption small {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     color: var(--lg-muted);
   }
   .lg-caption a:hover strong {
@@ -566,7 +566,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
       io.observe(gate);
     }
 
-    // Quien pasa por el arco: cambia cada 3,5 s
+    // Quien pasa por el arco: cambia cada 2 s
     if (faces.length < 2 || !link || !name || !role) return;
     let i = 0;
     let paused = false;
@@ -584,9 +584,9 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
           role.textContent = data[i].caption;
           link.href = data[i].href;
           link.classList.remove("is-fading");
-        }, reduce ? 0 : 400);
+        }, reduce ? 0 : 250);
       },
-      reduce ? 6000 : 3500,
+      reduce ? 5000 : 2000,
     );
   });
 </script>
