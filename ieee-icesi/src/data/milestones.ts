@@ -50,7 +50,7 @@ export const unitHistories: UnitHistory[] = [
     href: "/chapters/comsoc",
     milestones: [
       { date: "dic. 2014", kind: "apertura", text: "Abre el capítulo con Diego Londoño Delgado como presidente y Álvaro Pachón como asesor." },
-      { date: "jun. 2016", text: "William Nauffal asume la presidencia." },
+      { date: "jun. 2016", text: "William Nauffal Vargas asume la presidencia." },
       { date: "jun. 2018", kind: "pausa", text: "Termina la primera etapa del capítulo." },
       { date: "oct. 2024", kind: "reapertura", text: "Se reactiva con Andrés Navarro Cadavid como asesor." },
       { date: "ene. 2025", text: "Sergio Flórez Sanabria asume la presidencia con una junta completa." },
