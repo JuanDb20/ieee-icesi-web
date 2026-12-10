@@ -109,6 +109,7 @@ export const terms: Term[] = [
         role: "Presidente",
         name: "Juan Sebastián Díaz Sánchez",
         photo: sebastianPhoto,
+        note: "ene. – nov. 2025",
         href: "https://www.linkedin.com/in/sebastiandiaz-sanchez/",
       },
       { role: "Secretaria", ...VANESSA },
