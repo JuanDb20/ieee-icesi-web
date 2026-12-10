@@ -42,6 +42,7 @@ import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
 import jesusPhoto from "../assets/history/jesus-antonio-molina-romero.jpg";
 import luisaPhoto from "../assets/history/luisa-maria-vivas.jpg";
 import diegoPhoto from "../assets/history/diego-londono-delgado.jpg";
+import julianPhoto from "../assets/history/julian-alvarez.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -363,7 +364,7 @@ export const terms: Term[] = [
   {
     period: "2012–2013",
     officers: [
-      { role: "Presidente", name: "Julián Álvarez", note: "may. 2012 – ene. 2013" },
+      { role: "Presidente", name: "Julián Álvarez", photo: julianPhoto, href: "https://www.linkedin.com/in/julian-alvarez/", note: "may. 2012 – ene. 2013" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR, note: "desde may. 2012" },
