@@ -102,18 +102,9 @@ const splitBoard = <T extends { displayRole: string }>(section: { group: string;
   return [{ label: "", people: [...board, ...rest] }];
 };
 
-// Secciones: juntas directivas → Grupo General → capítulos y grupos de afinidad.
-// Los comités no salen aquí: tienen su propia página (/comites/<slug>).
+// Todas las secciones en orden: juntas → Grupo General (y sus comités) → capítulos
 const rawSections = [
   ...boardSections,
-  {
-    key: "general:junta",
-    group: "juntas",
-    title: "Junta Directiva del Grupo General",
-    subtitle: "Grupo General",
-    href: "/comites/junta-directiva",
-    people: ggBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
-  },
   {
     key: "general:all",
     group: "",
@@ -121,6 +112,26 @@ const rawSections = [
     subtitle: "Su junta y los integrantes de sus comités",
     people: ggMembers().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
   },
+  {
+    key: "general:junta",
+    group: "",
+    title: "Junta Directiva del Grupo General",
+    subtitle: "Grupo General",
+    href: "/comites/junta-directiva",
+    people: ggBoard().map((s) => ({ ...s.person, displayRole: s.role, displayPhoto: s.photo })),
+  },
+  ...committeeSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
+  ...(generalMembers.length > 0
+    ? [
+        {
+          key: "members",
+          group: "",
+          title: "Voluntarios del Grupo General",
+          subtitle: "Aún no están en un comité ni en un capítulo",
+          people: generalMembers,
+        },
+      ]
+    : []),
   ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
 ];
 // En las tarjetas de Comunidad va la foto profesional (LinkedIn) de quien la tenga;
@@ -145,18 +156,17 @@ const orgTechnical = chapters
   .sort((a, b) => Number(a.status === "en-apertura") - Number(b.status === "en-apertura"))
   .map(unitItem);
 const orgAffinity = chapters.filter((c) => c.kind === "afinidad" && has(`chapter:${c.slug}`)).map(unitItem);
-// Junta del Grupo General (filtra aquí) y comités (llevan a su propia página)
-const orgGeneral = [{ key: "general:junta", label: "Junta" }];
-const orgCommittees = committeeSections.map((c) => ({
-  href: `/comites/${c.key.replace("committee:", "")}`,
-  label: c.title.replace(/^Comité de /, ""),
-}));
+const orgGeneral = [
+  { key: "general:junta", label: "Junta" },
+  ...committeeSections.map((c) => ({ key: c.key, label: c.title.replace(/^Comité de /, "") })),
+  ...(has("members") ? [{ key: "members", label: "Voluntarios sin comité" }] : []),
+];
 
 // Para el menú desplegable en móvil
 const filterGroups = [
   { label: "IEEE ICESI", items: [{ key: "juntas", label: "Juntas directivas" }, { key: "all", label: "Todos" }] },
   { label: "Capítulos técnicos", items: orgTechnical },
-  { label: "Grupo General", items: [{ key: "general:all", label: "Todo el Grupo General" }, { key: "general:junta", label: "Junta del Grupo General" }] },
+  { label: "Grupo General", items: [{ key: "general:all", label: "Todo el Grupo General" }, ...orgGeneral].map((i) => ({ ...i, label: i.key.startsWith("committee:") ? `Comité de ${i.label}` : i.label })) },
   { label: "Grupos de afinidad", items: orgAffinity },
 ];
 
@@ -263,9 +273,6 @@ function avatarGradient(id: string) {
             <div class="cm-org-committees">
               {orgGeneral.map((u) => (
                 <button class="cm-chip" data-filter={u.key}>{u.label}</button>
-              ))}
-              {orgCommittees.map((c) => (
-                <a class="cm-chip" href={c.href}>{c.label} ↗</a>
               ))}
             </div>
           </div>
@@ -897,7 +904,7 @@ function avatarGradient(id: string) {
 
   chipsBox?.addEventListener("click", (e) => {
     const chip = (e.target as HTMLElement).closest<HTMLElement>(".cm-chip");
-    if (!chip || !chip.dataset.filter) return; // los comités son enlaces a su página
+    if (!chip) return;
     choose(chip.dataset.filter || "all");
   });
 
