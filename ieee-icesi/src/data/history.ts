@@ -140,6 +140,12 @@ export const terms: Term[] = [
     ],
     units: [
       {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria" }, { role: "Vicepresidenta", name: "Sara Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
+        counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid" }],
+      },
+      {
         name: "Women in Engineering",
         href: "/chapters/wie",
         officers: [
@@ -171,6 +177,14 @@ export const terms: Term[] = [
       { role: "Tesorero", ...JUANJO, note: "desde sept. 2024" },
     ],
     counselors: [{ role: "Consejera", name: "Ángela Villota Gómez" }],
+    units: [
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [],
+        counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid", note: "desde oct. 2024" }],
+      },
+    ],
   },
   {
     period: "2022–2023",
@@ -230,6 +244,14 @@ export const terms: Term[] = [
     counselors: [
       { role: "Consejero", name: "Juan Cuéllar Q." },
     ],
+    units: [
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [{ role: "Presidente", name: "William Nauffal", note: "hasta jun. 2018" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", note: "hasta jun. 2018" }],
+      },
+    ],
   },
   {
     period: "2016–2017",
@@ -238,6 +260,14 @@ export const terms: Term[] = [
     ],
     counselors: [
       { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+    units: [
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [{ role: "Presidente", name: "William Nauffal", note: "desde jun. 2016" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón" }],
+      },
     ],
   },
   {
@@ -248,6 +278,14 @@ export const terms: Term[] = [
     counselors: [
       { role: "Consejero", name: "Juan Cuéllar Q." },
     ],
+    units: [
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [{ role: "Presidente", name: "Diego Londoño Delgado", note: "hasta may. 2016" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón" }],
+      },
+    ],
   },
   {
     period: "2014–2015",
@@ -256,6 +294,14 @@ export const terms: Term[] = [
     ],
     counselors: [
       { role: "Consejero", name: "Juan Cuéllar Q." },
+    ],
+    units: [
+      {
+        name: "Communications Society",
+        href: "/chapters/comsoc",
+        officers: [{ role: "Presidente", name: "Diego Londoño Delgado", note: "desde dic. 2014" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", note: "desde dic. 2014" }],
+      },
     ],
   },
   {

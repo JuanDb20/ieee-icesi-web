@@ -144,6 +144,30 @@ export const hallOfFame: HallOfFamer[] = [
       { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2025" },
     ],
   },
+  {
+    name: "Álvaro Pachón",
+    reasons: [
+      {
+        category: "primer-consejero",
+        title: "Primer asesor de IEEE Communications Society Icesi",
+        unit: "comsoc",
+        year: "2014",
+        detail: "Asesor del capítulo de ComSoc desde su apertura en diciembre de 2014 hasta 2018.",
+      },
+    ],
+  },
+  {
+    name: "Diego Londoño Delgado",
+    reasons: [
+      {
+        category: "primer-presidente",
+        title: "Primer presidente de IEEE Communications Society Icesi",
+        unit: "comsoc",
+        year: "2014",
+        detail: "Presidió el capítulo de ComSoc de diciembre de 2014 a mayo de 2016.",
+      },
+    ],
+  },
 ];
 
 /** Reglas fijas publicadas (las categorías que tienen `rule`). */
