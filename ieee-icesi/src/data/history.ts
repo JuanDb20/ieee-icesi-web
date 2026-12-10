@@ -30,11 +30,13 @@ import sergioPhoto from "../assets/history/sergio-florez-sanabria.jpg";
 import isabellaOcampoPhoto from "../assets/history/isabella-ocampo-soto.jpg";
 import alexanderPhoto from "../assets/history/alexander-sanchez.jpg";
 import camiloPhoto from "../assets/history/camilo-campaz-jimenez.jpg";
+import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
 const ANA = { name: "Ana María Muñoz", photo: anaPhoto, href: "https://www.linkedin.com/in/anamvgd/" };
 const ALEXANDER = { name: "Alexander Sánchez", photo: alexanderPhoto, href: "https://www.linkedin.com/in/alexandersanchezjr/" };
+const CUELLAR = { name: "Juan Carlos Cuéllar Quiñónez", photo: cuellarPhoto, href: "https://www.linkedin.com/in/juan-carloscuellar-qui%C3%B1onez-2551911a6/" };
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
 export interface HistorySeat {
@@ -211,7 +213,7 @@ export const terms: Term[] = [
       { role: "Tesorero", name: "Juan García Aristizábal" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q.", note: "hasta ago. 2022" },
+      { role: "Consejero", ...CUELLAR, note: "hasta ago. 2022" },
       { role: "Consejera", name: "Ángela Villota Gómez", note: "desde ago. 2022" },
     ],
   },
@@ -224,7 +226,7 @@ export const terms: Term[] = [
       { role: "Tesorera", ...ANA },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
   },
   {
@@ -236,7 +238,7 @@ export const terms: Term[] = [
       { role: "Tesorera", name: "Jessica Sánchez" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
   },
   {
@@ -248,7 +250,7 @@ export const terms: Term[] = [
       { role: "Tesorera", name: "Jessica Sánchez" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
   },
   {
@@ -258,7 +260,7 @@ export const terms: Term[] = [
       { role: "Tesorera", name: "Juliana Zúñiga" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
     units: [
       {
@@ -275,7 +277,7 @@ export const terms: Term[] = [
       { role: "Presidente", name: "Jesús Molina", note: "feb. 2016 – mar. 2017" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
     units: [
       {
@@ -298,7 +300,7 @@ export const terms: Term[] = [
       { role: "Presidenta", name: "Luisa Vivas", note: "dic. 2015 – feb. 2016" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
     units: [
       {
@@ -321,7 +323,7 @@ export const terms: Term[] = [
       { role: "Presidente", name: "Alejandro Mazuera", note: "ene. 2014 – nov. 2015" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
     units: [
       {
@@ -344,7 +346,7 @@ export const terms: Term[] = [
       { role: "Presidente", name: "Andrés Ramos", note: "ene. 2013 – feb. 2014" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q." },
+      { role: "Consejero", ...CUELLAR },
     ],
   },
   {
@@ -353,7 +355,7 @@ export const terms: Term[] = [
       { role: "Presidente", name: "Julián Álvarez", note: "may. 2012 – ene. 2013" },
     ],
     counselors: [
-      { role: "Consejero", name: "Juan Cuéllar Q.", note: "desde may. 2012" },
+      { role: "Consejero", ...CUELLAR, note: "desde may. 2012" },
     ],
   },
   {

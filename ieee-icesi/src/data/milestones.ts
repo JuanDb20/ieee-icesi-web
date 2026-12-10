@@ -35,7 +35,7 @@ export const unitHistories: UnitHistory[] = [
     milestones: [
       { date: "feb. 2009", text: "Primer consejero registrado: Andrés Navarro Cadavid." },
       { date: "nov. 2009", text: "Primera presidenta registrada: Ángela García." },
-      { date: "may. 2012", text: "Juan Cuéllar Q. asume como consejero; acompaña a la rama durante diez años." },
+      { date: "may. 2012", text: "Juan Carlos Cuéllar Quiñónez asume como consejero; acompaña a la rama durante diez años." },
       { date: "ago. 2022", text: "Ángela Villota Gómez asume como consejera." },
       { date: "jul. 2023", text: "Mariana Agudelo Salazar asume la presidencia." },
       { date: "ene. 2025", text: "Juan Sebastián Díaz Sánchez asume la presidencia." },
