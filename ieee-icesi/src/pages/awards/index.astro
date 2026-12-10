@@ -52,6 +52,7 @@ const highlights = [
     </div>
   </section>
 
+  <div class="aw-body">
   <section class="mx-auto max-w-screen-xl px-6 lg:px-12">
     <figure class="aw-photo">
       <Image src={rnrPhoto} alt="Los certificados y la placa que recibió la rama en la RNR 2026" width={1200} />
@@ -64,9 +65,14 @@ const highlights = [
       {list.map((award) => <AwardCard award={award} />)}
     </div>
   </section>
+  </div>
 </Layout>
 
 <style>
+  .aw-body {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
   .awh {
     background: var(--hero-bg);
     color: var(--hero-text);

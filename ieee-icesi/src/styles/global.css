@@ -135,8 +135,9 @@
   body {
     font-family: var(--font-formata);
     font-weight: 400;
-    background-color: var(--color-off-white);
-    color: var(--color-gunmetal);
+    /* Sigue el tema: así ninguna sección sin fondo propio queda clara en modo oscuro */
+    background-color: var(--hero-bg, var(--color-off-white));
+    color: var(--hero-text, var(--color-gunmetal));
   }
 }
 
