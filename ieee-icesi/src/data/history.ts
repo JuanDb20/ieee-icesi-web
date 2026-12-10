@@ -38,6 +38,7 @@ import alejandraPhoto from "../assets/history/alejandra-ramos-velez.jpg";
 import jorgePhoto from "../assets/history/jorge-andres-moreno-mera.jpg";
 import julianaZPhoto from "../assets/history/juliana-zuniga-osorio.jpg";
 import williamPhoto from "../assets/history/william-nauffal-vargas.jpg";
+import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -274,7 +275,7 @@ export const terms: Term[] = [
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "William Nauffal Vargas", photo: williamPhoto, href: "https://www.linkedin.com/in/nauffalwilliam/", note: "hasta jun. 2018" }],
-        counselors: [{ role: "Asesor", name: "Álvaro Pachón", note: "hasta jun. 2018" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", photo: pachonPhoto, href: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/", note: "hasta jun. 2018" }],
       },
     ],
   },
@@ -297,7 +298,7 @@ export const terms: Term[] = [
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "William Nauffal Vargas", photo: williamPhoto, href: "https://www.linkedin.com/in/nauffalwilliam/", note: "desde jun. 2016" }],
-        counselors: [{ role: "Asesor", name: "Álvaro Pachón" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", photo: pachonPhoto, href: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/" }],
       },
     ],
   },
@@ -320,7 +321,7 @@ export const terms: Term[] = [
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "Diego Londoño Delgado", note: "hasta may. 2016" }],
-        counselors: [{ role: "Asesor", name: "Álvaro Pachón" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", photo: pachonPhoto, href: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/" }],
       },
     ],
   },
@@ -343,7 +344,7 @@ export const terms: Term[] = [
         name: "Communications Society",
         href: "/chapters/comsoc",
         officers: [{ role: "Presidente", name: "Diego Londoño Delgado", note: "desde dic. 2014" }],
-        counselors: [{ role: "Asesor", name: "Álvaro Pachón", note: "desde dic. 2014" }],
+        counselors: [{ role: "Asesor", name: "Álvaro Pachón", photo: pachonPhoto, href: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/", note: "desde dic. 2014" }],
       },
     ],
   },
