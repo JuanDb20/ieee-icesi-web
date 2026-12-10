@@ -204,8 +204,13 @@ function avatarGradient(id: string) {
   title="Comunidad"
   description="Conoce al equipo de la Rama Estudiantil IEEE de la Universidad ICESI: junta directiva, capítulos y comités."
 >
-  <!-- Hero: mosaico de Andy -->
-  <AndySection />
+  <header class="cm-hero">
+    <div class="mx-auto max-w-screen-xl px-6 pt-14 pb-6 lg:px-12">
+      <p class="cm-hero-kicker">Nuestra comunidad</p>
+      <h1 class="cm-hero-title">La familia IEEE ICESI</h1>
+      <p class="cm-hero-sub">Juntas directivas, capítulos, grupos de afinidad y comités. Busca a alguien o explora el organigrama.</p>
+    </div>
+  </header>
 
   <!-- Buscador + Filtros -->
   <section class="cm-controls">
@@ -372,9 +377,38 @@ function avatarGradient(id: string) {
 
     <div id="cm-empty" class="cm-empty" hidden>No hay personas que coincidan con tu búsqueda.</div>
   </div>
+
+  <!-- Andy, la mascota: al final de la página -->
+  <AndySection />
 </Layout>
 
 <style>
+  .cm-hero {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    text-align: center;
+  }
+  .cm-hero-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-ieee-blue);
+  }
+  :global([data-theme="dark"]) .cm-hero-kicker {
+    color: var(--brand-accent);
+  }
+  .cm-hero-title {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .cm-hero-sub {
+    max-width: 38rem;
+    margin: 12px auto 0;
+    font-size: 1.05rem;
+    color: var(--hero-text-muted);
+  }
   /* Toda la tarjeta lleva al perfil; el botón de LinkedIn queda por encima */
   .cm-card {
     position: relative;
