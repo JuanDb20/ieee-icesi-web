@@ -51,6 +51,7 @@ export const navGroups: NavGroup[] = [
     cols: 2,
     items: [
       { label: "Sobre la rama", href: "/rama", desc: "Qué es IEEE Icesi y quién la dirige" },
+      { label: "Impacto", href: "/impacto", desc: "Eventos, premios y egresados en cifras" },
       { label: "Estructura", href: "/estructura", desc: "El organigrama completo" },
       { label: "Grupo General", href: "/grupo-general", desc: "La puerta de entrada y sus comités" },
       { label: "Junta directiva", href: "/comites/junta-directiva", desc: "Presidencia, comités y Event Owner" },
@@ -102,6 +103,7 @@ export const navGroupsEn: NavGroup[] = [
     cols: 2,
     items: [
       { label: "About the branch", href: "/rama", desc: "What IEEE Icesi is and who leads it (in Spanish)" },
+      { label: "Impact", href: "/impacto", desc: "Events, awards and alumni in numbers" },
       { label: "Structure", href: "/estructura", desc: "The full org chart" },
       { label: "General Group", href: "/grupo-general", desc: "The entry point and its committees" },
       { label: "Executive board", href: "/comites/junta-directiva", desc: "Presidency, committees and Event Owner" },
