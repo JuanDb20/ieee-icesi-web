@@ -130,7 +130,7 @@ export const terms: Term[] = [
       { role: "Secretaria", ...VANESSA, note: "ene. – ago. 2025" },
       { role: "Secretario", name: "Juan Diego Balanta Molina", note: "desde nov. 2025" },
       { role: "Tesorero", ...JUANJO, note: "ene. – jul. 2025" },
-      { role: "Tesorera", name: "Sara Díaz Puerta", note: "desde jun. 2025" },
+      { role: "Tesorera", name: "Sara Lucía Díaz Puerta", note: "desde jun. 2025" },
       {
         role: "Webmaster",
         name: "Rony Ordoñez",
@@ -147,7 +147,7 @@ export const terms: Term[] = [
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
-        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria" }, { role: "Vicepresidenta", name: "Sara Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
+        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria" }, { role: "Vicepresidenta", name: "Sara Lucía Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
         counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid" }],
       },
       {
