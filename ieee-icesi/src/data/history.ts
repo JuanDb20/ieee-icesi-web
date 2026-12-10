@@ -21,8 +21,12 @@ import sebastianPhoto from "../assets/history/juan-sebastian-diaz-sanchez.jpg";
 import geoffreyPhoto from "../assets/history/geoffrey-pasaje-vidal.jpg";
 import ronyPhoto from "../assets/history/rony-ordonez.jpg";
 import juanJosePhoto from "../assets/history/juan-jose-diaz-parra.jpg";
+import christianPhoto from "../assets/history/christian-felipe-lopez-cleves.jpg";
+import anaPhoto from "../assets/history/ana-maria-munoz.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
+const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
+const ANA = { name: "Ana María Muñoz", photo: anaPhoto, href: "https://www.linkedin.com/in/anamvgd/" };
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
 export interface HistorySeat {
@@ -210,7 +214,7 @@ export const terms: Term[] = [
       { role: "Presidenta", name: "Natalia González Murillo" },
       { role: "Vicepresidente", name: "Alexander Sánchez" },
       { role: "Secretario", name: "Juan García Aristizábal" },
-      { role: "Tesorera", name: "Ana Muñoz" },
+      { role: "Tesorera", ...ANA },
     ],
     counselors: [
       { role: "Consejero", name: "Juan Cuéllar Q." },
@@ -219,8 +223,8 @@ export const terms: Term[] = [
   {
     period: "2020–2021",
     officers: [
-      { role: "Presidenta", name: "Ana Muñoz" },
-      { role: "Vicepresidente", name: "Christian Felipe López Cleves", note: "hasta ene. 2021" },
+      { role: "Presidenta", ...ANA },
+      { role: "Vicepresidente", ...CHRISTIAN, note: "hasta ene. 2021" },
       { role: "Secretario", name: "Alberto Álvarez" },
       { role: "Tesorera", name: "Jessica Sánchez" },
     ],
@@ -232,8 +236,8 @@ export const terms: Term[] = [
     period: "2019–2020",
     officers: [
       { role: "Presidenta", name: "Alejandra Ramos" },
-      { role: "Vicepresidente", name: "Christian Felipe López Cleves", note: "desde ene. 2020" },
-      { role: "Secretaria", name: "Ana Muñoz" },
+      { role: "Vicepresidente", ...CHRISTIAN, note: "desde ene. 2020" },
+      { role: "Secretaria", ...ANA },
       { role: "Tesorera", name: "Jessica Sánchez" },
     ],
     counselors: [
