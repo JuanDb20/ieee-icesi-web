@@ -14,6 +14,9 @@
 //   Si la persona sigue en team.ts, escribe su nombre igual que allá:
 //   así se usa su foto y se enlaza su perfil. Si ya no está, puedes poner
 //   su foto en src/assets/history/ e importarla en `photo`.
+//
+// FUENTE DE VERDAD: el historial de vTools Officer Reporting (Officer Logs).
+// Si LinkedIn u otra fuente dice otra cosa, manda vTools.
 // ============================================
 import type { ImageMetadata } from "astro";
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
@@ -23,6 +26,7 @@ import ronyPhoto from "../assets/history/rony-ordonez.jpg";
 import juanJosePhoto from "../assets/history/juan-jose-diaz-parra.jpg";
 import christianPhoto from "../assets/history/christian-felipe-lopez-cleves.jpg";
 import anaPhoto from "../assets/history/ana-maria-munoz.jpg";
+import sergioPhoto from "../assets/history/sergio-florez-sanabria.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -122,7 +126,6 @@ export const terms: Term[] = [
         role: "Presidente",
         name: "Juan Sebastián Díaz Sánchez",
         photo: sebastianPhoto,
-        note: "ene. – nov. 2025",
         href: "https://www.linkedin.com/in/sebastiandiaz-sanchez/",
       },
       {
@@ -151,7 +154,7 @@ export const terms: Term[] = [
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
-        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria" }, { role: "Vicepresidenta", name: "Sara Lucía Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
+        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria", photo: sergioPhoto, href: "https://www.linkedin.com/in/sergioflorez-3aa627321/" }, { role: "Vicepresidenta", name: "Sara Lucía Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
         counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid" }],
       },
       {
