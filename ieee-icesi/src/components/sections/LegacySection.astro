@@ -117,34 +117,24 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
         una huella que no se borra.
       </p>
 
-      <dl class="lg-stats">
-        <div><dt>juntas</dt><dd>{terms.length}</dd></div>
-        <div><dt>directivos y consejeros</dt><dd>{directives}</dd></div>
-        <div><dt>en el Hall of Fame</dt><dd>{hallOfFame.length}</dd></div>
-      </dl>
-
-      <div class="lg-links">
-        <a href="/salon-de-recuerdos" class="lg-link">
-          <span class="lg-link-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" /></svg>
+      <nav class="lg-index" aria-label="Nuestra historia">
+        <a href="/salon-de-recuerdos" class="lg-entry">
+          <span class="lg-num" aria-hidden="true">I</span>
+          <span class="lg-entry-main">
+            <span class="lg-entry-title">Salón de Recuerdos</span>
+            <span class="lg-entry-sub">Todas las juntas, capítulos y consejeros desde {firstYear}</span>
           </span>
-          <span class="lg-link-text">
-            <strong>Salón de Recuerdos</strong>
-            <small>Todas las juntas, capítulos y consejeros desde {firstYear}</small>
-          </span>
-          <span class="lg-arrow" aria-hidden="true">→</span>
+          <span class="lg-entry-meta">{terms.length} juntas<br />{directives} directivos</span>
         </a>
-        <a href="/hall-of-fame" class="lg-link lg-link--gold">
-          <span class="lg-link-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" /></svg>
+        <a href="/hall-of-fame" class="lg-entry">
+          <span class="lg-num" aria-hidden="true">II</span>
+          <span class="lg-entry-main">
+            <span class="lg-entry-title">Hall of Fame</span>
+            <span class="lg-entry-sub">Fundadores, primeros consejeros y referentes</span>
           </span>
-          <span class="lg-link-text">
-            <strong>Hall of Fame</strong>
-            <small>Fundadores, primeros consejeros y referentes</small>
-          </span>
-          <span class="lg-arrow" aria-hidden="true">→</span>
+          <span class="lg-entry-meta">{hallOfFame.length} personas</span>
         </a>
-      </div>
+      </nav>
     </div>
 
     <figure class="lg-gate" data-gate>
@@ -317,91 +307,60 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     font-size: 1.05rem;
     line-height: 1.6;
   }
-  .lg-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2.2rem;
-    margin: 2rem 0 0;
+  .lg-index {
+    margin-top: 2.6rem;
+    max-width: 34rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--lg-text) 18%, transparent);
   }
-  .lg-stats div {
-    display: flex;
-    flex-direction: column-reverse;
-  }
-  .lg-stats dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 2.3rem;
-    line-height: 1;
-  }
-  .lg-stats dt {
-    margin-top: 0.35rem;
-    font-size: 0.8rem;
-    color: var(--lg-muted);
-  }
-  .lg-links {
+  .lg-entry {
     display: grid;
-    gap: 0.9rem;
-    margin-top: 2.2rem;
-    max-width: 30rem;
-  }
-  .lg-link {
-    --c: var(--lg-blue);
-    display: flex;
-    align-items: center;
+    grid-template-columns: 2.4rem 1fr auto;
+    align-items: baseline;
     gap: 1rem;
-    padding: 1rem 1.2rem;
-    border-radius: 16px;
-    border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
-    background: color-mix(in srgb, var(--c) 7%, transparent);
+    padding: 1.3rem 0;
+    border-top: 1px solid color-mix(in srgb, var(--lg-text) 18%, transparent);
     color: inherit;
     text-decoration: none;
-    transition:
-      transform 0.25s ease,
-      background 0.25s ease,
-      border-color 0.25s ease;
   }
-  .lg-link--gold {
-    --c: var(--lg-gold);
+  .lg-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--lg-gold);
   }
-  .lg-link:hover,
-  .lg-link:focus-visible {
-    transform: translateX(4px);
-    background: color-mix(in srgb, var(--c) 15%, transparent);
-    border-color: var(--c);
-  }
-  .lg-link-icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--c) 18%, transparent);
-    color: var(--c);
-  }
-  .lg-link-icon svg {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-  .lg-link-text {
+  .lg-entry-main {
     display: flex;
     flex-direction: column;
-    flex: 1;
+    gap: 0.3rem;
   }
-  .lg-link-text strong {
-    font-size: 1.08rem;
+  .lg-entry-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: transparent;
+    transition:
+      text-decoration-color 0.2s ease,
+      color 0.2s ease;
   }
-  .lg-link-text small {
-    font-size: 0.82rem;
+  .lg-entry-sub {
+    font-size: 0.9rem;
     color: var(--lg-muted);
   }
-  .lg-arrow {
-    color: var(--c);
-    font-size: 1.3rem;
-    transition: transform 0.25s ease;
+  .lg-entry-meta {
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: right;
+    letter-spacing: 0.04em;
+    color: var(--lg-muted);
+    white-space: nowrap;
   }
-  .lg-link:hover .lg-arrow {
-    transform: translateX(4px);
+  .lg-entry:hover .lg-entry-title,
+  .lg-entry:focus-visible .lg-entry-title {
+    color: var(--lg-gold);
+    text-decoration-color: currentColor;
   }
 
   /* ── La entrada ── */
@@ -535,8 +494,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     }
     .lg-face,
     .lg-caption a,
-    .lg-link,
-    .lg-arrow {
+    .lg-entry-title {
       transition: none;
     }
   }
