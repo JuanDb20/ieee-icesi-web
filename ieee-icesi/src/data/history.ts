@@ -28,10 +28,12 @@ import christianPhoto from "../assets/history/christian-felipe-lopez-cleves.jpg"
 import anaPhoto from "../assets/history/ana-maria-munoz.jpg";
 import sergioPhoto from "../assets/history/sergio-florez-sanabria.jpg";
 import isabellaOcampoPhoto from "../assets/history/isabella-ocampo-soto.jpg";
+import alexanderPhoto from "../assets/history/alexander-sanchez.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
 const ANA = { name: "Ana María Muñoz", photo: anaPhoto, href: "https://www.linkedin.com/in/anamvgd/" };
+const ALEXANDER = { name: "Alexander Sánchez", photo: alexanderPhoto, href: "https://www.linkedin.com/in/alexandersanchezjr/" };
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
 export interface HistorySeat {
@@ -202,7 +204,7 @@ export const terms: Term[] = [
   {
     period: "2022–2023",
     officers: [
-      { role: "Presidente", name: "Alexander Sánchez" },
+      { role: "Presidente", ...ALEXANDER },
       { role: "Vicepresidente", name: "Camilo Campaz Jiménez" },
       { role: "Secretaria", name: "Keren López Córdoba", note: "desde oct. 2022" },
       { role: "Tesorero", name: "Juan García Aristizábal" },
@@ -216,7 +218,7 @@ export const terms: Term[] = [
     period: "2021–2022",
     officers: [
       { role: "Presidenta", name: "Natalia González Murillo" },
-      { role: "Vicepresidente", name: "Alexander Sánchez" },
+      { role: "Vicepresidente", ...ALEXANDER },
       { role: "Secretario", name: "Juan García Aristizábal" },
       { role: "Tesorera", ...ANA },
     ],
