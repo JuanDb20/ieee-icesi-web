@@ -18,6 +18,7 @@
 import type { ImageMetadata } from "astro";
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
 import sebastianPhoto from "../assets/history/juan-sebastian-diaz-sanchez.jpg";
+import geoffreyPhoto from "../assets/history/geoffrey-pasaje-vidal.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
@@ -111,6 +112,12 @@ export const terms: Term[] = [
         photo: sebastianPhoto,
         note: "ene. – nov. 2025",
         href: "https://www.linkedin.com/in/sebastiandiaz-sanchez/",
+      },
+      {
+        role: "Vicepresidente",
+        name: "Geoffrey Pasaje Vidal",
+        photo: geoffreyPhoto,
+        href: "https://www.linkedin.com/in/geoffreypasaje-data-engineersoftware-engineer/",
       },
       { role: "Secretaria", ...VANESSA },
     ],
