@@ -37,6 +37,7 @@ const [ca, cb] = avatarColors(a.name);
           <p class="ad-kicker">{a.role} · {where}</p>
           <h1 class="ad-name">{a.name}</h1>
           {a.headline && <p class="ad-headline">{a.headline}</p>}
+          {a.former && <a class="ad-hof" href="/hall-of-fame">★ Hall of Fame de IEEE Icesi</a>}
           {
             a.url && (
               <a class="ad-link" href={a.url} target="_blank" rel="noopener">
@@ -117,6 +118,16 @@ const [ca, cb] = avatarColors(a.name);
     margin-top: 8px;
     font-size: 1.05rem;
     font-weight: 500;
+  }
+  .ad-hof {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border: 1px solid #b8860b;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #b8860b;
+    text-decoration: none;
   }
   .ad-link {
     display: inline-block;

@@ -61,7 +61,7 @@ export const terms: Term[] = [
           { role: "Presidente", name: "Juan Diego Balanta Molina" },
           { role: "WebMaster", name: "Maria Juliana Marin Shek" },
         ],
-        counselors: [{ role: "Asesora", name: "Norha M. Villegas" }],
+        counselors: [{ role: "Asesor", name: "Juan Felipe Aranguren" }],
       },
       {
         name: "Communications Society",
