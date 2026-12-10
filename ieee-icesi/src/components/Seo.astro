@@ -13,6 +13,7 @@
 //   · favicons + theme-color
 //   · JSON-LD de la organización (datos estructurados para Google)
 // ============================================
+import { langOf, counterpart } from "../i18n";
 import { SITE } from "../data/site";
 import { socialLinks } from "../data/social";
 
@@ -42,7 +43,7 @@ const {
 // La home usa su título completo tal cual. El resto pasa por el
 // patrón "%s | IEEE ICESI" para que la marca salga en cada pestaña
 // y en cada resultado de búsqueda.
-const pageTitle = isHome || !title ? SITE.defaultTitle : SITE.titleTemplate.replace("%s", title);
+const pageTitle = isHome || !title ? (langOf(Astro.url.pathname) === "en" ? "IEEE ICESI — Student Branch at Universidad Icesi" : SITE.defaultTitle) : SITE.titleTemplate.replace("%s", title);
 
 const pageDescription = description ?? SITE.defaultDescription;
 
@@ -57,6 +58,13 @@ const pageDescription = description ?? SITE.defaultDescription;
 // lo que escribe el sitemap.
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalURL = new URL(path, SITE.url).href;
+
+// ── Idiomas (hreflang) ──────────────────────────
+// Solo las páginas con traducción declaran su par (ver src/i18n.ts).
+const lang = langOf(path);
+const other = counterpart(path);
+const esURL = lang === "es" ? canonicalURL : other && new URL(other, SITE.url).href;
+const enURL = lang === "en" ? canonicalURL : other && new URL(other, SITE.url).href;
 
 // ── Imagen para compartir ───────────────────────
 // Open Graph exige URL ABSOLUTA (https://...), no rutas relativas.
@@ -106,6 +114,15 @@ const organizationSchema = {
 
 {/* ── Canónica ──────────────────────────────── */}
 <link rel="canonical" href={canonicalURL} />
+{
+  esURL && enURL && (
+    <>
+      <link rel="alternate" hreflang="es" href={esURL} />
+      <link rel="alternate" hreflang="en" href={enURL} />
+      <link rel="alternate" hreflang="x-default" href={esURL} />
+    </>
+  )
+}
 
 {/* ── Indexación ────────────────────────────── */}
 {
@@ -119,7 +136,7 @@ const organizationSchema = {
 {/* ── Open Graph (WhatsApp, Facebook, LinkedIn, Discord) ── */}
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:locale" content={SITE.locale} />
+<meta property="og:locale" content={lang === "en" ? "en_US" : SITE.locale} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={pageDescription} />
 <meta property="og:url" content={canonicalURL} />

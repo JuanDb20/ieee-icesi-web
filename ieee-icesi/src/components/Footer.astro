@@ -8,6 +8,10 @@
  */
 
 import { chapters } from "../data/chapters";
+import type { Lang } from "../i18n";
+
+interface Props { lang?: Lang }
+const en = (Astro.props.lang ?? "es") === "en";
 import { socialLinks } from "../data/social";
 import { ieeeResources } from "../data/resources";
 import logoWhite from "../assets/brand/logoWhite.svg";
@@ -42,7 +46,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
     <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
       <!-- Columna 1: marca + redes -->
       <div>
-        <a href="/" class="mb-5 inline-flex items-center gap-2">
+        <a href={en ? "/en/" : "/"} class="mb-5 inline-flex items-center gap-2">
           <img
             src={logoWhite.src}
             alt="IEEE ICESI Student Branch"
@@ -77,7 +81,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
 
       <!-- Columna 2: capítulos (oculta en móvil para no recargar) -->
       <div class="hidden md:block">
-        <h3 class="mb-4 text-sm font-medium text-white">Capítulos</h3>
+        <h3 class="mb-4 text-sm font-medium text-white">{en ? "Chapters" : "Capítulos"}</h3>
         <ul class="flex flex-col gap-2.5">
           {
             chapters.map((chapter) => (
@@ -93,7 +97,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
 
       <!-- Columna 3: recursos del ecosistema IEEE (externos) -->
       <div>
-        <h3 class="mb-4 text-sm font-medium text-white">Recursos IEEE</h3>
+        <h3 class="mb-4 text-sm font-medium text-white">{en ? "IEEE resources" : "Recursos IEEE"}</h3>
         <ul class="flex flex-col gap-2.5">
           {
             ieeeResources.map((resource) => (
@@ -114,7 +118,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
 
       <!-- Columna 4: contacto -->
       <div>
-        <h3 class="mb-4 text-sm font-medium text-white">Contacto</h3>
+        <h3 class="mb-4 text-sm font-medium text-white">{en ? "Contact" : "Contacto"}</h3>
         <ul class="flex flex-col gap-3">
           <li>
             <a href={`mailto:${contactEmail}`} class="footer-link flex items-center gap-2">
@@ -161,13 +165,13 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
       class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 sm:flex-row"
     >
       <p class="text-xs text-cool-grey">
-        © {currentYear} IEEE ICESI Student Branch. Todos los derechos reservados.
-        · <a href="/privacidad" class="footer-link underline underline-offset-2">Tratamiento de datos</a>
+        © {currentYear} IEEE ICESI Student Branch. {en ? "All rights reserved." : "Todos los derechos reservados."}
+        · <a href={en ? "/en/privacy/" : "/privacidad"} class="footer-link underline underline-offset-2">{en ? "Privacy policy" : "Tratamiento de datos"}</a>
       </p>
 
       <div class="flex flex-col items-center gap-1 sm:items-end">
         <p class="font-mono text-xs footer-mono">
-          // hecho con café y TypeScript por
+          {en ? "// made with coffee and TypeScript by" : "// hecho con café y TypeScript por"}
           <a
             href={portfolioUrl}
             target="_blank"
@@ -178,7 +182,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
           </a>
         </p>
         <p class="font-mono text-xs footer-mono">
-          // actualizado con mucha fe por
+          {en ? "// updated with a lot of faith by" : "// actualizado con mucha fe por"}
           <a
             href="https://github.com/JuanDb20"
             target="_blank"
@@ -207,7 +211,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
         ></path>
       </svg>
       <span class="font-mono text-[11px] text-cool-grey">
-        tip: abre la consola del navegador (F12) — hay un mensaje para ti
+        {en ? "tip: open the browser console (F12) — there is a message for you" : "tip: abre la consola del navegador (F12) — hay un mensaje para ti"}
       </span>
     </div>
   </div>

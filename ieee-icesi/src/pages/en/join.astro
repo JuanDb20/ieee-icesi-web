@@ -1,0 +1,222 @@
+---
+/** /en/join/ — English version of /join-us. */
+import Layout from "../../layouts/Layout.astro";
+
+const benefits = [
+  { t: "Global network", d: "Connect with the world's largest technical professional organization: students, faculty and engineers." },
+  { t: "Real projects", d: "Put what you learn to work on technical projects with real impact, not just theory." },
+  { t: "Community", d: "More than studying: events, get-togethers and a group of people who have your back." },
+  { t: "Career growth", d: "Certificates, leadership and experience that make a difference on your résumé." },
+  { t: "Learning resources", d: "Digital libraries, courses, magazines and IEEE technical material." },
+  { t: "Hackathons and competitions", d: "Test your skills in contests, hackathons and research groups." },
+];
+const volunteer = [
+  "Join a committee and help organize activities and workshops",
+  "Represent IEEE Icesi at events, competitions and congresses",
+  "Run for a chapter or branch board position",
+  "Receive official certificates for service and leadership",
+  "Build a strong professional portfolio (résumé, LinkedIn, GitHub)",
+];
+const member = [
+  "International IEEE membership number and certificate",
+  "Access to global resources, digital libraries and magazines",
+  "Priority in technical talks, workshops and specialized events",
+  "Scholarships, contests, research groups and academic travel",
+  "Membership in the university's technical chapters",
+];
+const steps = [
+  { t: "Tell us who you are", d: "What you study and which chapter or committee interests you." },
+  { t: "We get in touch", d: "The team writes back with next steps and a welcome." },
+  { t: "You're in", d: "Join the groups, come to events and start contributing." },
+];
+const faqs = [
+  { q: "Does it cost anything?", a: "Volunteering with the branch is free and open. Official IEEE membership has a yearly fee with a student discount, and it is optional to get started." },
+  { q: "Do I need to study engineering?", a: "No. Any Icesi student interested in technology is welcome, whatever their major." },
+  { q: "How much time does it take?", a: "You decide: from attending events to leading a committee. There is no required minimum." },
+  { q: "What is a chapter?", a: "Chapters are groups by area (computing, energy, women in engineering…). You can try several before choosing, or stay in the branch's General Group." },
+];
+---
+
+<Layout title="Join" description="Join the IEEE Student Branch at Universidad Icesi: projects, events, community and professional growth.">
+  <section class="jn">
+    <div class="mx-auto max-w-screen-lg px-6 py-16 lg:px-12">
+      <p class="jn-kicker">Join IEEE Icesi</p>
+      <h1 class="jn-h1">Your career needs more than classes.</h1>
+      <p class="jn-lead">
+        The branch is open to every Icesi student. You can start as a volunteer today and become an IEEE member whenever
+        you want.
+      </p>
+      <div class="jn-ctas">
+        <a class="jn-btn jn-btn--primary" href="/contact">Tell us you want to join</a>
+        <a class="jn-btn" href="https://www.ieee.org/membership/join" target="_blank" rel="noopener">Become an IEEE member ↗</a>
+      </div>
+
+      <h2 class="jn-h2">Why join</h2>
+      <div class="jn-grid">
+        {benefits.map((b) => (
+          <div class="jn-card"><h3>{b.t}</h3><p>{b.d}</p></div>
+        ))}
+      </div>
+
+      <h2 class="jn-h2">Two ways to take part</h2>
+      <div class="jn-tiers">
+        <div class="jn-tier">
+          <h3>IEEE volunteer</h3>
+          <p class="jn-price">Free</p>
+          <ul>{volunteer.map((v) => <li>{v}</li>)}</ul>
+        </div>
+        <div class="jn-tier jn-tier--hi">
+          <h3>IEEE member</h3>
+          <p class="jn-price">Yearly fee with student discount</p>
+          <ul>{member.map((v) => <li>{v}</li>)}</ul>
+        </div>
+      </div>
+
+      <h2 class="jn-h2">How it works</h2>
+      <ol class="jn-steps">
+        {steps.map((s, i) => (
+          <li><span>{i + 1}</span><div><h3>{s.t}</h3><p>{s.d}</p></div></li>
+        ))}
+      </ol>
+
+      <h2 class="jn-h2">Questions</h2>
+      <div class="jn-faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .jn {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .jn-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .jn-h1 {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.08;
+  }
+  .jn-lead {
+    margin-top: 16px;
+    max-width: 58ch;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .jn-ctas {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .jn-btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--hero-text);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 25%, transparent);
+  }
+  .jn-btn:hover {
+    border-color: var(--brand-accent);
+  }
+  .jn-btn--primary {
+    background: var(--color-ieee-blue, #00629b);
+    border-color: transparent;
+    color: #fff;
+  }
+  .jn-h2 {
+    margin: 56px 0 18px;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  .jn-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .jn-card,
+  .jn-tier {
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .jn-card h3,
+  .jn-tier h3,
+  .jn-steps h3 {
+    font-weight: 600;
+  }
+  .jn-card p,
+  .jn-steps p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--hero-text-muted);
+  }
+  .jn-tiers {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  .jn-tier--hi {
+    border-color: var(--brand-accent);
+    background: color-mix(in srgb, var(--brand-accent) 6%, transparent);
+  }
+  .jn-price {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--brand-accent);
+    font-weight: 600;
+  }
+  .jn-tier ul {
+    margin-top: 14px;
+    padding-left: 1.2em;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 15px;
+  }
+  .jn-steps {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .jn-steps li {
+    display: flex;
+    gap: 14px;
+  }
+  .jn-steps span {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-ieee-blue, #00629b);
+    color: #fff;
+    font-weight: 700;
+  }
+  .jn-faq details {
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    padding: 14px 0;
+  }
+  .jn-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .jn-faq p {
+    margin-top: 8px;
+    color: var(--hero-text-muted);
+    line-height: 1.6;
+  }
+</style>
