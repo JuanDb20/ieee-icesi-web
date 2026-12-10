@@ -160,13 +160,13 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
     <div
       class="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 sm:flex-row"
     >
-      <p class="text-xs text-slate-blue">
+      <p class="text-xs text-cool-grey">
         © {currentYear} IEEE ICESI Student Branch. Todos los derechos reservados.
         · <a href="/privacidad" class="footer-link underline underline-offset-2">Tratamiento de datos</a>
       </p>
 
       <div class="flex flex-col items-center gap-1 sm:items-end">
-        <p class="font-mono text-xs text-teal">
+        <p class="font-mono text-xs footer-mono">
           // hecho con café y TypeScript por
           <a
             href={portfolioUrl}
@@ -177,7 +177,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
             Maria Juliana Marin Shek (@majumashe)
           </a>
         </p>
-        <p class="font-mono text-xs text-teal">
+        <p class="font-mono text-xs footer-mono">
           // actualizado con mucha fe por
           <a
             href="https://github.com/JuanDb20"
@@ -206,7 +206,7 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
           d="M8 9l3 3-3 3m5 0h3M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z"
         ></path>
       </svg>
-      <span class="font-mono text-[11px] text-slate-blue">
+      <span class="font-mono text-[11px] text-cool-grey">
         tip: abre la consola del navegador (F12) — hay un mensaje para ti
       </span>
     </div>
@@ -217,6 +217,10 @@ const portfolioUrl = "https://www.linkedin.com/in/maria-juliana-marin-shek/";
   /* Footer con fondo oscuro fijo (convención que cierra la página) */
   .footer-themed {
     background-color: var(--color-gunmetal);
+  }
+  .footer-mono,
+  .footer-mono a {
+    color: #4fd6cc; /* teal aclarado: contraste AA sobre gunmetal */
   }
 
   /* Links del footer con hover de marca */

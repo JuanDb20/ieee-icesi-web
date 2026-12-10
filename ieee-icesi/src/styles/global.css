@@ -44,7 +44,7 @@
 :root {
   --hero-bg: #f7f9fc; /* off-white */
   --hero-text: #212121; /* title-black */
-  --hero-text-muted: #737a87; /* slate-blue */
+  --hero-text-muted: #5b6370; /* slate-blue oscurecido: contraste AA sobre --hero-bg */
 
   /* Acento: cae al azul IEEE si la página no define capítulo */
   --brand-accent: var(--acc-light, #00629b);
