@@ -7,7 +7,7 @@
  * By: Majumashe - WebMaster 2026
  */
 
-import { navLinks } from "../data/navigation";
+import { navGroups } from "../data/navigation";
 import logoColor from "../assets/brand/logoColor.svg";
 import logoWhite from "../assets/brand/logoWhite.svg";
 import Button from "./ui/Button.astro";
@@ -37,8 +37,12 @@ const currentPath = Astro.url.pathname;
  */
 function isActiveLink(href: string) {
   if (href === "/") return currentPath === "/";
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const path = currentPath.replace(/\/$/, "") || "/";
+  return path === href || path.startsWith(`${href}/`);
 }
+const groupActive = (g: (typeof navGroups)[number]) =>
+  g.href ? isActiveLink(g.href) : (g.items ?? []).some((i) => isActiveLink(i.href));
+const talentOn = !navGroups.some((g) => g.href === "/talento") && navGroups.some((g) => g.items?.some((i) => i.highlight));
 ---
 
 <!-- Header principal (sticky) -->
@@ -181,20 +185,47 @@ function isActiveLink(href: string) {
           class="nav-menu-mobile mt-4 flex flex-col gap-1 rounded-lg p-4 font-medium xl:mt-0 xl:flex-row xl:gap-2 xl:bg-transparent xl:p-0"
         >
           {
-            navLinks.map((link) => {
-              const isActive = isActiveLink(link.href);
-              return (
+            navGroups.map((g, gi) =>
+              g.href ? (
                 <li>
                   <a
-                    href={link.href}
-                    class:list={["nav-link", { "nav-link--active": isActive, "nav-link--talent": link.href === "/talento" }]}
-                    aria-current={isActive ? "page" : undefined}
+                    href={g.href}
+                    class:list={["nav-link", { "nav-link--active": groupActive(g), "nav-link--talent": g.href === "/talento" }]}
+                    aria-current={groupActive(g) ? "page" : undefined}
                   >
-                    {link.label}
+                    {g.label}
                   </a>
                 </li>
-              );
-            })
+              ) : (
+                <li class="nav-dd" data-dd>
+                  <button
+                    type="button"
+                    class:list={["nav-link nav-dd-btn", { "nav-link--active": groupActive(g), "nav-link--talent": talentOn && g.label === "Comunidad" }]}
+                    aria-expanded="false"
+                    aria-controls={`nav-dd-${gi}`}
+                  >
+                    {g.label}
+                    <svg class="nav-dd-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                  <div class="nav-dd-panel" id={`nav-dd-${gi}`} style={`--cols:${g.cols ?? 1}`}>
+                    <ul>
+                      {(g.items ?? []).map((it) => (
+                        <li>
+                          <a
+                            href={it.href}
+                            class:list={["nav-dd-item", { "is-current": isActiveLink(it.href), "is-highlight": it.highlight }]}
+                            aria-current={isActiveLink(it.href) ? "page" : undefined}
+                          >
+                            <span class="nav-dd-label">{it.label}</span>
+                            {it.desc && <span class="nav-dd-desc">{it.desc}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ),
+            )
           }
           <!-- CTA móvil -->
           <li class="xl:hidden">
@@ -380,6 +411,141 @@ function isActiveLink(href: string) {
     }
   }
 
+  /* ===== Desplegables ===== */
+  .nav-dd {
+    position: relative;
+  }
+  .nav-dd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    background: none;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .nav-dd-caret {
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s ease;
+  }
+  .nav-dd.is-open .nav-dd-caret {
+    transform: rotate(180deg);
+  }
+  .nav-dd-panel {
+    display: none;
+  }
+  .nav-dd.is-open .nav-dd-panel {
+    display: block;
+  }
+  .nav-dd-panel ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .nav-dd-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: var(--nav-text);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .nav-dd-item:hover,
+  .nav-dd-item:focus-visible {
+    background: color-mix(in srgb, var(--nav-text-active) 10%, transparent);
+  }
+  .nav-dd-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .nav-dd-desc {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: color-mix(in srgb, var(--nav-text) 65%, transparent);
+  }
+  .nav-dd-item.is-current .nav-dd-label {
+    color: var(--nav-text-active);
+  }
+  .nav-dd-item.is-highlight .nav-dd-label::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: #00b5e2;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #00b5e2 25%, transparent);
+  }
+  /* Móvil: acordeón dentro del menú */
+  @media (max-width: 1279px) {
+    .nav-dd-btn {
+      justify-content: space-between;
+    }
+    .nav-dd-panel {
+      padding: 2px 0 8px 10px;
+      border-left: 2px solid color-mix(in srgb, var(--nav-text-active) 35%, transparent);
+      margin-left: 12px;
+    }
+  }
+  /* Computador: panel flotante bajo el botón */
+  @media (min-width: 1280px) {
+    .nav-dd-btn {
+      width: auto;
+    }
+    .nav-dd-panel {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      z-index: 60;
+      width: max-content;
+      min-width: 260px;
+      max-width: min(620px, 90vw);
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--nav-bg);
+      border: 1px solid color-mix(in srgb, var(--nav-text) 12%, transparent);
+      box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.35);
+      transform: translateX(-50%);
+    }
+    .nav-dd-panel ul {
+      grid-template-columns: repeat(var(--cols), minmax(240px, 1fr));
+    }
+    /* Puente invisible para que el mouse no "caiga" entre botón y panel */
+    .nav-dd-panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -10px;
+      height: 10px;
+    }
+    .nav-dd:hover .nav-dd-panel,
+    .nav-dd:focus-within .nav-dd-panel {
+      display: block;
+    }
+  }
+  /* El punto de Talento en el botón de Comunidad (en móvil ya está junto a "Talento") */
+  .nav-dd-btn.nav-link--talent::after {
+    right: 18px;
+  }
+  @media (max-width: 1279px) {
+    .nav-dd-btn.nav-link--talent::after {
+      display: none;
+    }
+  }
+
   /* Botones de iconos */
   .theme-toggle-btn,
   .nav-toggle-btn {
@@ -403,6 +569,37 @@ function isActiveLink(href: string) {
       navbarMenu.classList.toggle("hidden");
     });
   }
+
+  // === Desplegables: clic para abrir/cerrar (táctil y móvil); Esc y clic afuera cierran ===
+  const dds = [...document.querySelectorAll<HTMLElement>("[data-dd]")];
+  const closeAll = (except?: HTMLElement) =>
+    dds.forEach((d) => {
+      if (d === except) return;
+      d.classList.remove("is-open");
+      d.querySelector(".nav-dd-btn")?.setAttribute("aria-expanded", "false");
+    });
+  dds.forEach((dd) => {
+    const btn = dd.querySelector<HTMLButtonElement>(".nav-dd-btn");
+    btn?.addEventListener("click", () => {
+      const open = !dd.classList.contains("is-open");
+      closeAll(dd);
+      dd.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    dd.addEventListener("mouseleave", () => {
+      if (window.matchMedia("(min-width: 1280px)").matches) {
+        dd.classList.remove("is-open");
+        btn?.setAttribute("aria-expanded", "false");
+        btn?.blur();
+      }
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (!(e.target as HTMLElement).closest("[data-dd]")) closeAll();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAll();
+  });
 
   // === Toggle de tema (la "lunita") ===
   const themeToggle = document.getElementById("theme-toggle");
