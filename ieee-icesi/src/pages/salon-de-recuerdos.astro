@@ -37,22 +37,22 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
           <article class="sr-term">
             <div class="sr-period">
               <span>Junta</span>
-              <strong>{t.period}</strong>
+              <strong class:list={[t.period.length > 5 && "is-long"]}>{t.period}</strong>
             </div>
             <div>
-              <div class="sr-grid">
+              {t.officers.length > 0 && <div class="sr-grid">
                 {t.officers.map((s) => {
                   const p = lookup(s.name);
                   return (
                     <PersonTile
                       name={s.name}
-                      role={s.role}
+                      role={s.note ? `${s.role} · ${s.note}` : s.role}
                       photo={s.photo ?? (p ? photoFor(p, "rama") : undefined)}
-                      href={p ? `/community/${personSlug(p)}` : undefined}
+                      href={p ? `/community/${personSlug(p)}` : s.href}
                     />
                   );
                 })}
-              </div>
+              </div>}
               {t.counselors.length > 0 && (
                 <div class="sr-counselors">
                   <span class="sr-label">Consejería</span>
@@ -83,7 +83,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                           name={s.name}
                           role={s.role}
                           photo={s.photo ?? (p ? photoFor(p) : undefined)}
-                          href={p ? `/community/${personSlug(p)}` : undefined}
+                          href={p ? `/community/${personSlug(p)}` : s.href}
                           size="sm"
                         />
                       );
@@ -158,6 +158,10 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
     font-size: 56px;
     font-weight: 400;
     line-height: 1;
+  }
+  .sr-period strong.is-long {
+    font-size: 34px;
+    white-space: nowrap;
   }
   .sr-grid {
     display: grid;
