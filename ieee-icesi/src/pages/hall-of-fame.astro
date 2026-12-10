@@ -21,8 +21,8 @@ const entries = hallOfFame.map((h) => {
   const mem = h.memberSlug ? team.find((p) => personSlug(p) === h.memberSlug) : undefined;
   return {
     ...h,
-    photo: adv?.photo ?? (mem ? photoFor(mem) : undefined),
-    href: adv ? `/consejeros/${adv.slug}` : mem ? `/community/${personSlug(mem)}` : undefined,
+    photo: h.photo ?? adv?.photo ?? (mem ? photoFor(mem) : undefined),
+    href: adv ? `/consejeros/${adv.slug}` : mem ? `/community/${personSlug(mem)}` : h.url,
     cats: [...new Set(h.reasons.map((r) => r.category))],
     lead: h.reasons[0],
   };
@@ -83,6 +83,10 @@ const otherCats = (Object.keys(HOF_CATEGORIES) as HofCategory[]).filter((c) => !
                   </li>
                 ))}
               </ul>
+              {e.now && <p class="hof-now">Hoy: {e.now}</p>}
+              {e.url && !e.memberSlug && !e.advisorSlug && (
+                <a class="hof-ext" href={e.url} target="_blank" rel="noopener">LinkedIn ↗</a>
+              )}
             </article>
           ))
         }
@@ -234,6 +238,18 @@ const otherCats = (Object.keys(HOF_CATEGORIES) as HofCategory[]).filter((c) => !
     margin-top: 6px;
     font-size: 12.5px;
     color: var(--hero-text-muted);
+  }
+  .hof-now {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--hero-text-muted);
+  }
+  .hof-ext {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--brand-accent);
+    text-decoration: none;
   }
   .hof-rules {
     max-width: 42rem;
