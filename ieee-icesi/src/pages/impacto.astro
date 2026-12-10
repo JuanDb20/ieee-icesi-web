@@ -1,0 +1,388 @@
+---
+/**
+ * /impacto — Informe de impacto de la rama. Todo sale de los archivos de datos
+ * (branch.ts, events.ts, awards.ts, history.ts, alumni.ts), así que se
+ * actualiza solo cuando se agregan eventos, premios o exdirectivos.
+ */
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import { BRANCH } from "../data/branch";
+import { events } from "../data/events";
+import { awards } from "../data/awards";
+import { terms } from "../data/history";
+import { alumni, alumnusPhoto, alumnusHref } from "../data/alumni";
+import { chapters } from "../data/chapters";
+import { initials, avatarColors } from "../data/structure";
+
+const YEAR = Number(BRANCH.asOf.slice(0, 4));
+const now = new Date(`${BRANCH.asOf}T23:59`);
+const yearEvents = events.filter((e) => e.date.startsWith(String(YEAR)) && new Date(e.date) <= now);
+const yearAwards = awards.filter((a) => a.date.startsWith(String(YEAR)));
+const speakers = new Set(yearEvents.flatMap((e) => (e.speakers ?? []).map((s) => s.name))).size;
+const rated = yearEvents.filter((e) => typeof e.rating === "number");
+const avgRating = rated.length ? rated.reduce((s, e) => s + (e.rating ?? 0), 0) / rated.length : null;
+
+const byType = Object.entries(
+  yearEvents.reduce<Record<string, number>>((acc, e) => {
+    const t = e.type ?? "Otro";
+    acc[t] = (acc[t] ?? 0) + 1;
+    return acc;
+  }, {}),
+).sort((a, b) => b[1] - a[1]);
+const maxType = Math.max(...byType.map(([, n]) => n), 1);
+
+const CITY = /Rionegro|Bogotá|Guadalajara|Bucaramanga|Medellín|Popayán|Pasto|Barranquilla|Cartagena/i;
+const cities = new Set(
+  yearEvents
+    .filter((e) => !/icesi/i.test(e.location))
+    .map((e) => e.location.match(CITY)?.[0])
+    .filter(Boolean),
+);
+
+const s = BRANCH.social;
+const followersGrowth = Math.round(((s.followersNow - s.followersBefore) / s.followersBefore) * 100);
+const viewsX = (s.monthlyViewsNow / s.monthlyViewsBefore).toFixed(1).replace(".", ",");
+
+const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const people = new Set<string>();
+for (const t of terms) {
+  for (const p of [...t.officers, ...(t.units ?? []).flatMap((u) => u.officers)]) people.add(norm(p.name));
+}
+const firstYear = 2009;
+
+const alumniList = alumni
+  .filter((a) => !/universidad icesi/i.test(a.headline))
+  .map((a) => ({ ...a, photo: alumnusPhoto(a.slug), href: alumnusHref(a.name) ?? `/salon-de-recuerdos/${a.slug}` }));
+
+const kpis = [
+  { n: BRANCH.ieeeMembers, l: "miembros IEEE activos" },
+  { n: BRANCH.volunteers, l: "voluntarios, con y sin membresía" },
+  { n: yearEvents.length, l: `eventos realizados en ${YEAR}` },
+  { n: yearAwards.length, l: `premios en ${YEAR}` },
+];
+---
+
+<Layout
+  title="Impacto"
+  description={`Informe de impacto de la Rama Estudiantil IEEE Icesi: ${yearEvents.length} eventos y ${yearAwards.length} premios en ${YEAR}, ${BRANCH.ieeeMembers} miembros IEEE y egresados en la industria.`}
+>
+  <section class="im">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <p class="im-kicker">Informe de impacto · corte {BRANCH.asOf.split("-").reverse().join("/")}</p>
+      <h1 class="im-h1">Lo que la rama ha construido, en cifras.</h1>
+      <p class="im-lead">
+        Cada número de esta página sale de los registros de la rama: IEEE OU Analytics, vTools, la agenda de eventos y
+        los perfiles de quienes han pasado por aquí.
+      </p>
+
+      <div class="im-kpis">
+        {kpis.map((k) => (
+          <div class="im-kpi"><strong>{k.n}</strong><span>{k.l}</span></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="im im--alt">
+    <div class="mx-auto grid max-w-screen-xl gap-12 px-6 py-16 lg:grid-cols-2 lg:px-12">
+      <div>
+        <p class="im-kicker">{YEAR} en eventos</p>
+        <h2 class="im-h2">Eventos realizados en {YEAR}, por tipo</h2>
+        <ul class="im-bars" role="list">
+          {byType.map(([t, n]) => (
+            <li title={`${t}: ${n} ${n === 1 ? "evento" : "eventos"}`}>
+              <span class="im-bar-label">{t}</span>
+              <span class="im-bar-track"><span class="im-bar" style={`width:${(n / maxType) * 100}%`}></span></span>
+              <span class="im-bar-n">{n}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="im-cap">Fuente: agenda de la rama y vTools. Solo eventos ya realizados.</p>
+      </div>
+      <div class="im-facts">
+        <div><strong>{speakers}</strong><span>ponentes invitados en {YEAR}</span></div>
+        {avgRating && <div><strong>{avgRating.toFixed(1).replace(".", ",")}<small>/5</small></strong><span>calificación promedio de los eventos encuestados</span></div>}
+        <div><strong>{chapters.filter((c) => c.status === "activo").length}</strong><span>capítulos y grupos de afinidad activos, {chapters.filter((c) => c.status !== "activo").length} en apertura</span></div>
+        {cities.size > 0 && <div><strong>{cities.size}</strong><span>ciudades fuera de Cali donde representamos a la rama ({[...cities].join(", ")})</span></div>}
+      </div>
+    </div>
+  </section>
+
+  <section class="im">
+    <div class="mx-auto grid max-w-screen-xl gap-12 px-6 py-16 lg:grid-cols-2 lg:px-12">
+      <div>
+        <p class="im-kicker">Comunidad digital</p>
+        <h2 class="im-h2">Más gente nos ve</h2>
+        <div class="im-facts im-facts--2">
+          <div><strong>+{followersGrowth} %</strong><span>seguidores en un año ({s.followersBefore.toLocaleString("es-CO")} → {s.followersNow.toLocaleString("es-CO")})</span></div>
+          <div><strong>×{viewsX}</strong><span>vistas mensuales ({(s.monthlyViewsBefore / 1000).toFixed(0)} mil → {(s.monthlyViewsNow / 1000).toFixed(0)} mil)</span></div>
+        </div>
+        <p class="im-cap">Fuente: métricas de Instagram y LinkedIn de la rama, mismo periodo.</p>
+      </div>
+      <div>
+        <p class="im-kicker">Una rama con historia</p>
+        <h2 class="im-h2">Desde {firstYear}</h2>
+        <div class="im-facts im-facts--2">
+          <div><strong>{terms.length}</strong><span>juntas directivas registradas en vTools</span></div>
+          <div><strong>{people.size}</strong><span>personas han ocupado un cargo directivo</span></div>
+        </div>
+        <a class="im-link" href="/salon-de-recuerdos">Ver el Salón de Recuerdos →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="im im--alt">
+    <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+      <p class="im-kicker">¿Dónde están hoy?</p>
+      <h2 class="im-h2">Quienes dirigieron la rama hoy construyen la industria.</h2>
+      <p class="im-lead">Cargo actual según su perfil profesional público.</p>
+      <div class="im-alumni">
+        {alumniList.map((a) => {
+          const [ca, cb] = avatarColors(a.name);
+          return (
+            <a class="im-al" href={a.href}>
+              {a.photo ? (
+                <Image src={a.photo} alt="" width={96} height={96} loading="lazy" />
+              ) : (
+                <span class="im-av" style={`--a:${ca};--b:${cb}`}>{initials(a.name)}</span>
+              )}
+              <span>
+                <strong>{a.name}</strong>
+                <small>{a.headline}</small>
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="im">
+    <div class="mx-auto grid max-w-screen-xl gap-10 px-6 py-16 lg:grid-cols-[1fr_1.3fr] lg:px-12">
+      <div>
+        <p class="im-kicker">Reconocimientos {YEAR}</p>
+        <h2 class="im-h2">{yearAwards.length} premios en un año</h2>
+        <p class="im-lead">Entregados por IEEE Sección Colombia, su Comité de Actividades Estudiantiles y la Universidad Icesi.</p>
+        <div class="im-ctas">
+          <a class="im-btn im-btn--primary" href="/join-us">Súmate a la rama</a>
+          <a class="im-btn" href="/contact">Quiero ser aliado</a>
+        </div>
+      </div>
+      <ol class="im-awards">
+        {yearAwards.map((a) => (
+          <li><a href={`/awards/${a.slug}`}><span>{a.title}</span><small>{a.place}</small></a></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .im {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .im--alt {
+    background: color-mix(in srgb, var(--brand-accent) 6%, var(--hero-bg));
+  }
+  .im-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .im-h1 {
+    margin-top: 10px;
+    max-width: 18ch;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1.05;
+  }
+  .im-h2 {
+    margin-top: 8px;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.12;
+  }
+  .im-lead {
+    margin-top: 14px;
+    max-width: 60ch;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .im-kpis {
+    margin-top: 44px;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 14%, transparent);
+    padding-top: 28px;
+  }
+  .im-kpi strong,
+  .im-facts strong {
+    display: block;
+    font-size: clamp(2.4rem, 5vw, 3.4rem);
+    line-height: 1;
+    font-weight: 600;
+  }
+  .im-facts small {
+    font-size: 0.45em;
+    color: var(--hero-text-muted);
+  }
+  .im-kpi span,
+  .im-facts span {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--hero-text-muted);
+  }
+  .im-facts {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: center;
+  }
+  .im-facts--2 {
+    margin-top: 24px;
+  }
+  .im-bars {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .im-bars li {
+    display: grid;
+    grid-template-columns: 110px 1fr 28px;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .im-bar-track {
+    height: 14px;
+  }
+  .im-bar {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--brand-accent);
+  }
+  .im-bar-n {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .im-cap {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .im-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--brand-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .im-alumni {
+    margin-top: 32px;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .im-al {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    color: var(--hero-text);
+    text-decoration: none;
+    border: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    background: var(--hero-bg);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .im-al:hover {
+    border-color: var(--brand-accent);
+    transform: translateY(-2px);
+  }
+  .im-al :global(img),
+  .im-av {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .im-av {
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--a), var(--b));
+  }
+  .im-al strong {
+    display: block;
+    font-size: 15px;
+  }
+  .im-al small {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--hero-text-muted);
+  }
+  .im-awards {
+    display: flex;
+    flex-direction: column;
+  }
+  .im-awards li {
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .im-awards a {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    color: var(--hero-text);
+    text-decoration: none;
+  }
+  .im-awards a:hover span {
+    color: var(--brand-accent);
+  }
+  .im-awards small {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--hero-text-muted);
+  }
+  .im-ctas {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .im-btn {
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--hero-text);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 25%, transparent);
+  }
+  .im-btn:hover {
+    border-color: var(--brand-accent);
+  }
+  .im-btn--primary {
+    background: var(--color-ieee-blue, #00629b);
+    border-color: transparent;
+    color: #fff;
+  }
+  @media (max-width: 640px) {
+    .im-facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
