@@ -93,6 +93,8 @@ export interface HallOfFamer {
   memberSlug?: string;
   /** Para quien ya no está en la rama: foto, cargo actual y enlace externo */
   photo?: ImageMetadata;
+  /** Semblanza: el legado de la persona en un párrafo o dos (la tarjeta se ensancha) */
+  summary?: string;
   now?: string;
   url?: string;
 }
@@ -244,8 +246,48 @@ export const hallOfFame: HallOfFamer[] = [
   {
     name: "Juan Diego Balanta Molina",
     memberSlug: "juan-diego-balanta-molina",
+    summary:
+      "Presidente de IEEE Icesi en 2026 y primer presidente de IEEE Computer Society Icesi. Durante su gestión lideró una etapa de crecimiento, consolidación y proyección institucional para la rama, con una visión multidisciplinaria orientada a la investigación, la innovación, el desarrollo tecnológico y la formación de nuevos líderes.\n\nSu legado es una comunidad más activa, interdisciplinaria y ambiciosa, y las bases y oportunidades que deja para las generaciones que continúan. Los resultados de su periodo son reflejo del trabajo colectivo y del compromiso de los voluntarios de la rama.",
     reasons: [
-      { category: "primer-presidente", title: "Primer presidente de IEEE Computer Society Icesi", unit: "cs", year: "2026" },
+      {
+        category: "logros",
+        title: "Mejor Voluntario Estudiantil de IEEE Colombia",
+        year: "2026",
+        detail:
+          "Primer lugar del Premio Voluntario Estudiantil Ejemplar de IEEE Sección Colombia, entre los voluntarios estudiantiles de todo el país, por su liderazgo y compromiso con las iniciativas estudiantiles de la sección. Lo recibió el 4 de diciembre de 2026 en Bogotá.",
+      },
+      {
+        category: "logros",
+        title: "Presidente de IEEE Icesi en uno de sus periodos más exitosos",
+        year: "2026",
+        detail:
+          "En un solo año la rama sumó nueve reconocimientos: primer lugar como Mejor Evento del Año por TestLab 2026, segundo lugar como Rama Ejemplar del Año, segundo lugar en Mejor Sitio Web de Rama Estudiantil, primera rama del Suroccidente y segunda de Colombia en la Reunión Nacional de Ramas, y primer puesto en los Premios Lidera de Icesi. Sus capítulos y equipos también fueron premiados en Women in Engineering, en colaboración entre ramas por LegalHack y en fotografía no técnica. A eso se suma la apertura de dos capítulos nuevos, Computer Society y Computational Intelligence Society.",
+      },
+      {
+        category: "primer-presidente",
+        title: "Primer presidente de IEEE Computer Society Icesi",
+        unit: "cs",
+        year: "2026",
+      },
+      {
+        category: "fundacion",
+        title: "Reestructuró la rama en capítulos y grupos de afinidad",
+        year: "2026",
+        detail:
+          "Organizó la rama en un Grupo General con comités, capítulos técnicos y grupos de afinidad, e impulsó la apertura de Computer Society y Computational Intelligence Society.",
+      },
+      {
+        category: "referente",
+        title: "Ganador de la Hackathon de Innovación Legal LINXCO",
+        year: "2026",
+        detail: "Primer lugar en la hackathon de la Asociación Cavelier del Derecho y Legal Hackers Bogotá.",
+      },
+      {
+        category: "referente",
+        title: "Segundo lugar en el Concurso Nacional de Legal Tech \"Germán Cavelier\"",
+        year: "2026",
+        detail: "Reconocimiento nacional a su trabajo como desarrollador de soluciones de tecnología legal.",
+      },
     ],
   },
   {
