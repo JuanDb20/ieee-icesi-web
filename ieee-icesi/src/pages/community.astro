@@ -102,10 +102,9 @@ const splitBoard = <T extends { displayRole: string }>(section: { group: string;
   return [{ label: "", people: [...board, ...rest] }];
 };
 
-// Todas las secciones en orden: juntas → capítulos → comités → resto
+// Todas las secciones en orden: juntas → Grupo General (y sus comités) → capítulos
 const rawSections = [
   ...boardSections,
-  ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
   {
     key: "general:all",
     group: "",
@@ -133,6 +132,7 @@ const rawSections = [
         },
       ]
     : []),
+  ...chapterSections.map((s) => ({ ...s, group: "", people: officersFirst(s.people) })),
 ];
 // En las tarjetas de Comunidad va la foto profesional (LinkedIn) de quien la tenga;
 // las fotos de la sesión 2026 quedan para las páginas de cada comité.
