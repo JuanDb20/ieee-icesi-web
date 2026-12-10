@@ -55,16 +55,6 @@ export const terms: Term[] = [
     counselors: [{ role: "Consejero", name: "José Luis Jurado Muñoz", note: "desde nov. de 2025" }],
     units: [
       {
-        name: "Grupo General",
-        href: "/comites/junta-directiva",
-        officers: [
-          { role: "Líder de Comunidad y Alianzas", name: "Valeria Valencia" },
-          { role: "Líder de Innovación y Desarrollo", name: "Miguel Correa" },
-          { role: "Líder de Marketing e Identidad", name: "Luis Felipe Cadena Cortés" },
-          { role: "Event Owner", name: "Faiber Stiven Piedrahíta" },
-        ],
-      },
-      {
         name: "Computer Society",
         href: "/chapters/cs",
         officers: [
