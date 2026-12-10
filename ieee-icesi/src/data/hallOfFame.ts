@@ -11,6 +11,7 @@
 // ahí y úsala en `reasons`.
 
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
+import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
 import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 
 export type HofCategory =
@@ -226,6 +227,9 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Álvaro Pachón",
+    photo: pachonPhoto,
+    now: "Jefe del Departamento de TIC · Universidad Icesi",
+    url: "https://www.linkedin.com/in/%C3%A1lvaropach%C3%B3n-9a14b248/",
     reasons: [
       {
         category: "primer-consejero",
