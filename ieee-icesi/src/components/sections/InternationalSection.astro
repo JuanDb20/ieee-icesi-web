@@ -5,7 +5,7 @@
  * Reemplaza en la página de inicio al video "What is IEEE?".
  */
 import { Image } from "astro:assets";
-import main from "../../assets/events/sbrm-2026-guadalajara/00.jpg";
+import main from "../../assets/events/sbrm-2026-guadalajara/21.jpg";
 import side1 from "../../assets/events/sbrm-2026-guadalajara/04.jpg";
 import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
 ---
@@ -13,7 +13,7 @@ import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
 <section class="intl">
   <div class="mx-auto grid max-w-screen-xl items-center gap-10 px-6 py-16 lg:grid-cols-[1.15fr_1fr] lg:px-12 lg:py-24">
     <a href="/events/sbrm-2026-guadalajara" class="intl-photos" aria-label="Ver la SBRM 2026 en Guadalajara">
-      <Image src={main} alt="Delegación de la rama IEEE Icesi con la bandera de Colombia en la SBRM 2026" widths={[700, 1100]} sizes="(max-width: 1024px) 90vw, 45vw" class="intl-main" />
+      <Image src={main} alt="Delegaciones de Colombia y Argentina con sus banderas en la SBRM 2026, Guadalajara" widths={[700, 1100]} sizes="(max-width: 1024px) 90vw, 45vw" class="intl-main" />
       <Image src={side1} alt="Visita a Intel Guadalajara durante la SBRM 2026" widths={[400, 700]} sizes="(max-width: 1024px) 45vw, 20vw" class="intl-side intl-side-1" />
       <Image src={side2} alt="Ramas de Latinoamérica reunidas en la SBRM 2026" widths={[400, 700]} sizes="(max-width: 1024px) 45vw, 20vw" class="intl-side intl-side-2" />
       <span class="intl-tag">Guadalajara · México</span>
@@ -49,10 +49,8 @@ import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
   .intl-photos {
     position: relative;
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 12px;
-    aspect-ratio: 16 / 10;
   }
   .intl-photos :global(img) {
     width: 100%;
@@ -66,12 +64,16 @@ import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
     transform: scale(1.015);
   }
   .intl-photos :global(.intl-main) {
-    grid-row: 1 / 3;
+    grid-column: 1 / 3;
+    aspect-ratio: 4 / 3;
+  }
+  .intl-photos :global(.intl-side) {
+    aspect-ratio: 16 / 10;
   }
   .intl-tag {
     position: absolute;
     left: 14px;
-    bottom: 14px;
+    top: 14px;
     padding: 6px 12px;
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.65);
@@ -135,9 +137,5 @@ import side2 from "../../assets/events/sbrm-2026-guadalajara/01.jpg";
     background: transparent;
     color: var(--brand-accent);
   }
-  @media (max-width: 640px) {
-    .intl-photos {
-      aspect-ratio: 4 / 3;
-    }
-  }
+
 </style>
