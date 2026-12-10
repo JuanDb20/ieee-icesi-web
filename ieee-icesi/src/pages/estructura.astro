@@ -144,7 +144,7 @@ const general = ggBoard();
           <p>Profesores de la Universidad Icesi que acompañan a la rama y a cada capítulo.</p>
         </div>
         <div class="gov-grid">
-          {advisors.map((a) => {
+          {advisors.filter((a) => !a.former).map((a) => {
             const unit = chapters.find((c) => c.slug === a.unit);
             return <PersonTile name={a.name} role={unit ? `${a.role} · ${unit.name}` : a.role} photo={a.photo} href={a.slug ? `/consejeros/${a.slug}` : undefined} size="sm" />;
           })}

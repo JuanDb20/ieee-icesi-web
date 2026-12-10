@@ -43,6 +43,8 @@ export const GENERAL_GROUP = {
 export interface Advisor {
   /** "rama" o el slug del capítulo/grupo en chapters.ts */
   unit: string;
+  /** true = ya no acompaña a la unidad (conserva su página en /consejeros) */
+  former?: boolean;
   name: string;
   role: string;
   photo?: ImageMetadata;
@@ -154,9 +156,16 @@ export const advisors: Advisor[] = [
   },
   {
     unit: "cs",
+    name: "Juan Felipe Aranguren",
+    role: "Asesor",
+    slug: "juan-felipe-aranguren",
+  },
+  {
+    unit: "cs",
+    former: true,
     slug: "norha-m-villegas",
     name: "Norha M. Villegas",
-    role: "Asesora",
+    role: "Primera asesora de Computer Society",
     bio: "Ingeniera de software de Icesi y doctora en Ciencias de la Computación (University of Victoria, Canadá). Fue decana de la Facultad Barberi de Ingeniería de Icesi y la primera mujer en Colombia en ser IEEE Senior Member. Hoy dirige el programa de Ingeniería de Software de la University of Victoria.",
     url: "https://www.uvic.ca/ecs/software/research/our-researchers/villegas-norha-m.php",
     photo: villegasPhoto,
@@ -384,7 +393,7 @@ export function extendedCommittee(): BoardSeat[] {
 }
 
 export function advisorsOf(unit: string): Advisor[] {
-  return advisors.filter((a) => a.unit === unit);
+  return advisors.filter((a) => a.unit === unit && !a.former);
 }
 
 /** Iniciales y color estable para quien no tiene foto. */

@@ -1,32 +1,67 @@
 ---
 /**
- * /hall-of-fame — Miembros que dejaron una huella indiscutible en la rama.
- * Por ahora en construcción: los requisitos los definirán los presidentes
- * de la rama en los estatutos. Cuando existan, aquí se listan los elegidos.
+ * /hall-of-fame — Personas que dejaron una huella indiscutible en la rama.
+ * Datos y reglas en src/data/hallOfFame.ts.
  */
 import Layout from "../layouts/Layout.astro";
 import Button from "../components/ui/Button.astro";
+import PersonTile from "../components/PersonTile.astro";
+import { hallOfFame, HOF_RULES } from "../data/hallOfFame";
+import { advisors } from "../data/structure";
+import { team, personSlug } from "../data/team";
+import { photoFor } from "../data/photos";
+import { chapters } from "../data/chapters";
+
+const entries = hallOfFame.map((h) => {
+  const adv = h.advisorSlug ? advisors.find((a) => a.slug === h.advisorSlug) : undefined;
+  const mem = h.memberSlug ? team.find((p) => personSlug(p) === h.memberSlug) : undefined;
+  const unit = chapters.find((c) => c.slug === h.unit);
+  return {
+    ...h,
+    unitName: unit?.fullName ?? "Rama Estudiantil IEEE Icesi",
+    photo: adv?.photo ?? (mem ? photoFor(mem) : undefined),
+    href: adv ? `/consejeros/${adv.slug}` : mem ? `/community/${personSlug(mem)}` : undefined,
+  };
+});
 ---
 
 <Layout
   title="Hall of Fame"
-  description="El Hall of Fame de IEEE Icesi reconocerá a los miembros que dejaron una huella indiscutible en la rama. Próximamente."
+  description="El Hall of Fame de IEEE Icesi reconoce a quienes dejaron una huella indiscutible en la rama: los primeros consejeros y presidentes de cada capítulo."
 >
   <section class="hof">
-    <div class="mx-auto max-w-screen-md px-6 py-24 text-center lg:px-12">
-      <svg class="hof-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-        <path d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5L32 6Z" />
-      </svg>
-      <span class="hof-kicker">Próximamente</span>
-      <h1 class="hof-title">Hall of Fame</h1>
-      <p class="hof-lead">
-        Un lugar para los miembros que dejaron una huella indiscutible en IEEE Icesi: quienes
-        abrieron caminos, sostuvieron la rama en los momentos difíciles y la hicieron crecer.
-      </p>
-      <p class="hof-lead">
-        Los presidentes de la rama están definiendo en los estatutos los requisitos para entrar.
-        Cuando estén listos, aquí aparecerán los primeros nombres.
-      </p>
+    <div class="mx-auto max-w-screen-lg px-6 py-20 lg:px-12">
+      <header class="text-center">
+        <svg class="hof-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 6l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 44.8l-15.2 8 2.9-16.9-12.3-12 17-2.5L32 6Z" />
+        </svg>
+        <h1 class="hof-title">Hall of Fame</h1>
+        <p class="hof-lead">
+          Un lugar para quienes dejaron una huella indiscutible en IEEE Icesi: quienes abrieron caminos, sostuvieron la
+          rama en los momentos difíciles y la hicieron crecer.
+        </p>
+      </header>
+
+      <div class="hof-grid">
+        {
+          entries.map((e) => (
+            <article class="hof-card">
+              <PersonTile name={e.name} role={e.title} photo={e.photo} href={e.href} />
+              {e.note && <p class="hof-note">{e.note}</p>}
+              <p class="hof-since">{e.unitName} · {e.since}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <aside class="hof-rules">
+        <h2>¿Quién entra al Hall of Fame?</h2>
+        <ul>
+          {HOF_RULES.map((r) => <li>{r}</li>)}
+        </ul>
+        <p>Los demás requisitos los están definiendo los presidentes de la rama en los estatutos.</p>
+      </aside>
+
       <div class="mt-10 flex flex-wrap justify-center gap-3">
         <Button href="/salon-de-recuerdos" variant="primary">Ver el Salón de Recuerdos</Button>
         <Button href="/awards" variant="outline">Ver los premios</Button>
@@ -41,28 +76,70 @@ import Button from "../components/ui/Button.astro";
     color: var(--hero-text);
   }
   .hof-icon {
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 18px;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
     color: #b8860b;
   }
-  .hof-kicker {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--hero-text-muted);
-  }
   .hof-title {
-    margin: 8px 0 20px;
+    margin: 0 0 18px;
     font-size: clamp(3rem, 7vw, 5rem);
     line-height: 1;
   }
   .hof-lead {
     max-width: 36rem;
-    margin: 0 auto 12px;
+    margin: 0 auto;
     font-size: 1.1rem;
     font-weight: 300;
     line-height: 1.65;
+    color: var(--hero-text-muted);
+  }
+  .hof-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .hof-card {
+    width: min(100%, 300px);
+    padding: 28px 22px 22px;
+    border: 1px solid color-mix(in srgb, #b8860b 45%, transparent);
+    border-radius: 18px;
+    background: linear-gradient(180deg, color-mix(in srgb, #b8860b 10%, transparent), transparent 60%);
+    text-align: center;
+  }
+  .hof-note {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .hof-since {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--hero-text-muted);
+  }
+  .hof-rules {
+    max-width: 40rem;
+    margin: 56px auto 0;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--hero-text) 5%, transparent);
+  }
+  .hof-rules h2 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+  }
+  .hof-rules ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+    list-style: disc;
+  }
+  .hof-rules li {
+    margin-bottom: 6px;
+  }
+  .hof-rules p {
+    font-size: 14px;
     color: var(--hero-text-muted);
   }
 </style>
