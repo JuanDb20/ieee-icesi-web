@@ -509,7 +509,13 @@ export const cvs: Record<string, CV> = {
         periodo: "2026 – hoy",
         detalle: "Lidera la junta directiva, la visión estratégica de la rama y su representación ante IEEE y la universidad. También preside el capítulo IEEE Computer Society.",
       },
-      { cargo: "Embajador IEEE CS SYP TechX y líder del AWS Student Builder Group Icesi", lugar: "IEEE Computer Society · AWS", periodo: "2026 – hoy" },
+      {
+        cargo: "IEEE Computer Society SYP TechX Ambassador",
+        lugar: "IEEE Computer Society · Students and Young Professionals",
+        periodo: "jun. 2026 – hoy",
+        detalle: "Seleccionado como embajador de TechX 2026 para representar y promover el programa en Colombia.",
+      },
+      { cargo: "Líder del AWS Student Builder Group Icesi", lugar: "Amazon Web Services", periodo: "2026 – hoy" },
       {
         cargo: "Software Developer Intern – Quality and Support",
         lugar: "Seed Program, Universidad Icesi",
