@@ -13,7 +13,8 @@ const short = (c = "") => (c.length > 110 ? c.slice(0, 110).trimEnd() + "…" : 
 const followers = BRANCH.social.followersNow.toLocaleString("es-CO");
 ---
 
-<section id="instagram" class="ig mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
+<section id="instagram" class="ig-wrap">
+<div class="ig mx-auto max-w-screen-xl px-6 py-20 lg:px-12">
   <div class="ig-head">
     <div>
       <p class="ig-kicker">En Instagram</p>
@@ -70,9 +71,15 @@ const followers = BRANCH.social.followersNow.toLocaleString("es-CO");
       </a>
     )
   }
+</div>
 </section>
 
 <style>
+  .ig-wrap {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    transition: background-color 0.3s ease;
+  }
   .ig-head {
     display: flex;
     flex-wrap: wrap;
