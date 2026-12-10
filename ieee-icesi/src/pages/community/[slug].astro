@@ -64,6 +64,7 @@ const socials = [
   person.github && { label: "GitHub", href: person.github },
   person.website && { label: "Sitio web", href: person.website },
 ].filter(Boolean) as { label: string; href: string }[];
+import { inHallOfFame } from "../../data/hallOfFame";
 ---
 
 <Layout title={person.name} description={`${person.name}: ${headline}. Rama Estudiantil IEEE Universidad Icesi.`}>
@@ -89,6 +90,7 @@ const socials = [
         <div class="pf-id">
           <h1 class="pf-name">{person.name}</h1>
           <p class="pf-headline">{headline}</p>
+          {inHallOfFame(slug) && <a class="pf-hof" href="/hall-of-fame">★ Hall of Fame de IEEE Icesi</a>}
           <p class="pf-meta">
             {person.career && <span>{person.career}</span>}
             {person.semester && <span>{person.semester}.º semestre</span>}
@@ -282,6 +284,16 @@ const socials = [
   .pf-name {
     font-size: clamp(2.2rem, 4.5vw, 3.2rem);
     line-height: 1.05;
+  }
+  .pf-hof {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border: 1px solid #b8860b;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #b8860b;
+    text-decoration: none;
   }
   .pf-headline {
     margin-top: 8px;
