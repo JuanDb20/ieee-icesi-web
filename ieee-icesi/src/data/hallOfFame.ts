@@ -1,76 +1,146 @@
 // src/data/hallOfFame.ts
 // Hall of Fame de IEEE Icesi: personas que dejaron una huella indiscutible.
 //
-// REGLAS FIJAS (además de las que definan los estatutos):
-//   1. El primer consejero o asesor de cada capítulo o grupo de afinidad,
-//      quien dio el sí para abrirlo, tiene su lugar en el Hall of Fame.
-//   2. También el primer presidente de cada capítulo o grupo de afinidad.
+// Cada persona tiene UNA entrada y puede tener VARIAS razones (reasons).
+// Para reconocer algo nuevo a alguien que ya está, agrega otra razón a su
+// lista; para sumar a alguien, copia una entrada.
 //
-// Para agregar a alguien: copia una entrada. `advisorSlug` enlaza a
-// /consejeros/<slug>; `memberSlug` a /community/<slug>.
+// Las CATEGORÍAS están abajo (HOF_CATEGORIES). Las que tienen `rule`
+// son reglas fijas (entran automáticamente); las demás se otorgan según
+// lo que definan los estatutos. Para crear una categoría nueva, agrégala
+// ahí y úsala en `reasons`.
+
+export type HofCategory =
+  | "primer-consejero"
+  | "primer-presidente"
+  | "fundacion"
+  | "logros"
+  | "trayectoria"
+  | "servicio";
+
+export interface HofCategoryInfo {
+  label: string;
+  /** Qué reconoce, en una línea (se muestra como pie de la categoría) */
+  description: string;
+  /** Si existe, es una regla fija y se publica en "¿Quién entra?" */
+  rule?: string;
+  icon: string;
+}
+
+export const HOF_CATEGORIES: Record<HofCategory, HofCategoryInfo> = {
+  "primer-consejero": {
+    label: "Primer consejero",
+    description: "Dio el sí para abrir un capítulo o grupo de afinidad.",
+    rule: "El primer consejero o asesor de cada capítulo y grupo de afinidad: la persona que dio el sí para abrirlo.",
+    icon: "🎓",
+  },
+  "primer-presidente": {
+    label: "Primer presidente",
+    description: "Lideró por primera vez un capítulo o grupo de afinidad.",
+    rule: "El primer presidente de cada capítulo y grupo de afinidad.",
+    icon: "🚩",
+  },
+  fundacion: {
+    label: "Fundación",
+    description: "Abrió caminos: fundó la rama, un capítulo, un comité o un programa.",
+    icon: "🧱",
+  },
+  logros: {
+    label: "Logros y reconocimientos",
+    description: "Llevó a la rama a otro nivel con premios y reconocimientos.",
+    icon: "🏆",
+  },
+  trayectoria: {
+    label: "Trayectoria",
+    description: "Años de compromiso sostenido con la rama.",
+    icon: "⏳",
+  },
+  servicio: {
+    label: "Servicio excepcional",
+    description: "Un aporte que marcó a la comunidad: un evento, un proyecto, una crisis superada.",
+    icon: "✦",
+  },
+};
+
+export interface HofReason {
+  category: HofCategory;
+  /** Título corto, p. ej. "Primera asesora de IEEE WIE Icesi" */
+  title: string;
+  /** Slug de chapters.ts si la razón es de una unidad */
+  unit?: string;
+  year: string;
+  /** Una o dos líneas que cuentan la historia */
+  detail?: string;
+}
 
 export interface HallOfFamer {
   name: string;
-  /** Por qué está aquí, en una línea */
-  title: string;
-  /** Unidad (slug de chapters.ts) */
-  unit: string;
-  reason: "primer-consejero" | "primer-presidente" | "estatutos";
-  since: string;
-  note?: string;
+  reasons: HofReason[];
+  /** /consejeros/<slug> */
   advisorSlug?: string;
+  /** /community/<slug> */
   memberSlug?: string;
 }
-
-export const HOF_RULES = [
-  "El primer consejero o asesor de cada capítulo y grupo de afinidad: la persona que dio el sí para abrirlo.",
-  "El primer presidente de cada capítulo y grupo de afinidad.",
-];
 
 export const hallOfFame: HallOfFamer[] = [
   {
     name: "Norha M. Villegas",
-    title: "Primera asesora de IEEE Computer Society Icesi",
-    unit: "cs",
-    reason: "primer-consejero",
-    since: "2026",
-    note: "Dio el sí para abrir el capítulo de Computer Society en la Universidad Icesi.",
     advisorSlug: "norha-m-villegas",
+    reasons: [
+      {
+        category: "primer-consejero",
+        title: "Primera asesora de IEEE Computer Society Icesi",
+        unit: "cs",
+        year: "2026",
+        detail: "Dio el sí para abrir el capítulo de Computer Society en la Universidad Icesi.",
+      },
+    ],
   },
   {
     name: "Milton Orlando Sarria-Paja",
-    title: "Primer asesor de IEEE Computational Intelligence Society Icesi",
-    unit: "cis",
-    reason: "primer-consejero",
-    since: "2026",
-    note: "Dio el sí para abrir el capítulo de CIS en la Universidad Icesi.",
     advisorSlug: "milton-orlando-sarria-paja",
+    reasons: [
+      {
+        category: "primer-consejero",
+        title: "Primer asesor de IEEE Computational Intelligence Society Icesi",
+        unit: "cis",
+        year: "2026",
+        detail: "Dio el sí para abrir el capítulo de CIS en la Universidad Icesi.",
+      },
+    ],
   },
   {
     name: "Ángela Villota Gómez",
-    title: "Primera asesora de IEEE Women in Engineering Icesi",
-    unit: "wie",
-    reason: "primer-consejero",
-    since: "2026",
-    note: "Dio el sí para abrir el grupo de afinidad WIE en la Universidad Icesi.",
     advisorSlug: "angela-villota",
+    reasons: [
+      {
+        category: "primer-consejero",
+        title: "Primera asesora de IEEE Women in Engineering Icesi",
+        unit: "wie",
+        year: "2026",
+        detail: "Dio el sí para abrir el grupo de afinidad WIE en la Universidad Icesi.",
+      },
+    ],
   },
   {
     name: "Juan Diego Balanta Molina",
-    title: "Primer presidente de IEEE Computer Society Icesi",
-    unit: "cs",
-    reason: "primer-presidente",
-    since: "2026",
     memberSlug: "juan-diego-balanta-molina",
+    reasons: [
+      { category: "primer-presidente", title: "Primer presidente de IEEE Computer Society Icesi", unit: "cs", year: "2026" },
+    ],
   },
   {
     name: "Mariana Agudelo Salazar",
-    title: "Primera presidenta de IEEE Women in Engineering Icesi",
-    unit: "wie",
-    reason: "primer-presidente",
-    since: "2026",
+    reasons: [
+      { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2026" },
+    ],
   },
 ];
+
+/** Reglas fijas publicadas (las categorías que tienen `rule`). */
+export const HOF_RULES = Object.values(HOF_CATEGORIES)
+  .map((c) => c.rule)
+  .filter(Boolean) as string[];
 
 /** ¿Está esta persona en el Hall of Fame? (por slug de consejero o de miembro) */
 export function inHallOfFame(slug: string): boolean {
