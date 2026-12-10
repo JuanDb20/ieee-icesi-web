@@ -31,7 +31,7 @@ export const achievements: Record<string, Achievement[]> = {
   "juan-diego-balanta-molina": [
     {
       slug: "voluntario-del-ano-2026",
-      title: "Mejor Voluntario del Año IEEE Colombia 2026",
+      title: "Voluntario Estudiantil Ejemplar 2026 · IEEE Colombia",
       place: "1.er lugar",
       issuer: "IEEE Sección Colombia · Premio Voluntario Estudiantil Ejemplar",
       date: "2026-12-04",
