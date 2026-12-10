@@ -122,17 +122,19 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
           <span class="lg-num" aria-hidden="true">I</span>
           <span class="lg-entry-main">
             <span class="lg-entry-title">Salón de Recuerdos</span>
-            <span class="lg-entry-sub">Todas las juntas, capítulos y consejeros desde {firstYear}</span>
+            <span class="lg-entry-sub">{terms.length} juntas y {directives} directivos y consejeros desde {firstYear}</span>
+            <span class="lg-entry-cta">Recorrer el salón</span>
           </span>
-          <span class="lg-entry-meta">{terms.length} juntas<br />{directives} directivos</span>
+          <span class="lg-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
         </a>
         <a href="/hall-of-fame" class="lg-entry">
           <span class="lg-num" aria-hidden="true">II</span>
           <span class="lg-entry-main">
             <span class="lg-entry-title">Hall of Fame</span>
-            <span class="lg-entry-sub">Fundadores, primeros consejeros y referentes</span>
+            <span class="lg-entry-sub">{hallOfFame.length} fundadores, primeros consejeros y referentes</span>
+            <span class="lg-entry-cta">Ver el Hall of Fame</span>
           </span>
-          <span class="lg-entry-meta">{hallOfFame.length} personas</span>
+          <span class="lg-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
         </a>
       </nav>
     </div>
@@ -258,6 +260,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     --lg-gold: #9b6b12;
     --lg-glow: rgba(214, 150, 48, 0.18);
     --lg-shadow: rgba(60, 35, 15, 0.18);
+    --lg-bg-solid: #faf6ef;
     position: relative;
     overflow: hidden;
     background:
@@ -273,6 +276,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     --lg-gold: #e2b450;
     --lg-glow: rgba(226, 180, 80, 0.14);
     --lg-shadow: rgba(0, 0, 0, 0.45);
+    --lg-bg-solid: #0f1a2b;
   }
   .lg-kicker {
     display: inline-flex;
@@ -317,7 +321,7 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     grid-template-columns: 2.4rem 1fr auto;
     align-items: baseline;
     gap: 1rem;
-    padding: 1.3rem 0;
+    padding: 1.3rem 0.75rem 1.3rem 0;
     border-top: 1px solid color-mix(in srgb, var(--lg-text) 18%, transparent);
     color: inherit;
     text-decoration: none;
@@ -337,30 +341,54 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.4vw, 1.9rem);
     line-height: 1.1;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    text-decoration-color: transparent;
-    transition:
-      text-decoration-color 0.2s ease,
-      color 0.2s ease;
+    transition: color 0.2s ease;
   }
   .lg-entry-sub {
     font-size: 0.9rem;
     color: var(--lg-muted);
   }
-  .lg-entry-meta {
-    font-size: 0.78rem;
-    line-height: 1.5;
-    text-align: right;
-    letter-spacing: 0.04em;
-    color: var(--lg-muted);
-    white-space: nowrap;
+  .lg-entry-cta {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lg-gold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .lg-go {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--lg-gold) 70%, transparent);
+    color: var(--lg-gold);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .lg-go svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  .lg-entry {
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  .lg-entry:hover,
+  .lg-entry:focus-visible {
+    background: color-mix(in srgb, var(--lg-gold) 7%, transparent);
+  }
+  .lg-entry:hover .lg-go,
+  .lg-entry:focus-visible .lg-go {
+    background: var(--lg-gold);
+    color: var(--lg-bg-solid);
   }
   .lg-entry:hover .lg-entry-title,
   .lg-entry:focus-visible .lg-entry-title {
     color: var(--lg-gold);
-    text-decoration-color: currentColor;
   }
 
   /* ── La entrada ── */
@@ -494,7 +522,9 @@ const TONES = ["#c4683f", "#bb5f37", "#c97048", "#b9603a", "#c06441"];
     }
     .lg-face,
     .lg-caption a,
-    .lg-entry-title {
+    .lg-entry,
+    .lg-entry-title,
+    .lg-go {
       transition: none;
     }
   }
