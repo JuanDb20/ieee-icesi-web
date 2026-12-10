@@ -39,6 +39,7 @@ import jorgePhoto from "../assets/history/jorge-andres-moreno-mera.jpg";
 import julianaZPhoto from "../assets/history/juliana-zuniga-osorio.jpg";
 import williamPhoto from "../assets/history/william-nauffal-vargas.jpg";
 import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
+import jesusPhoto from "../assets/history/jesus-antonio-molina-romero.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -282,7 +283,7 @@ export const terms: Term[] = [
   {
     period: "2016–2017",
     officers: [
-      { role: "Presidente", name: "Jesús Molina", note: "feb. 2016 – mar. 2017" },
+      { role: "Presidente", name: "Jesús Antonio Molina Romero", photo: jesusPhoto, href: "https://www.linkedin.com/in/jesusantoniomolina/", note: "feb. 2016 – mar. 2017" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR },
