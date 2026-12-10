@@ -34,6 +34,7 @@ import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 import nataliaGPhoto from "../assets/history/natalia-isabel-gonzalez-murillo.jpg";
 import albertoPhoto from "../assets/history/alberto-alvarez-herrera.jpg";
 import jessicaPhoto from "../assets/history/jessica-alejandra-sanchez-melo.jpg";
+import alejandraPhoto from "../assets/history/alejandra-ramos-velez.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -247,7 +248,7 @@ export const terms: Term[] = [
   {
     period: "2019–2020",
     officers: [
-      { role: "Presidenta", name: "Alejandra Ramos" },
+      { role: "Presidenta", name: "Alejandra Ramos Vélez", photo: alejandraPhoto, href: "https://www.linkedin.com/in/alejandraramos-velez/" },
       { role: "Vicepresidente", ...CHRISTIAN, note: "desde ene. 2020" },
       { role: "Secretaria", ...ANA },
       { role: "Tesorera", name: "Jessica Alejandra Sánchez Melo", photo: jessicaPhoto, href: "https://www.linkedin.com/in/alejandrasanchz/" },
