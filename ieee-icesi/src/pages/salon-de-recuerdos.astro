@@ -9,6 +9,7 @@ import { terms } from "../data/history";
 import { team, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
 import { advisors } from "../data/structure";
+import { alumnusHref } from "../data/alumni";
 import { unitHistories } from "../data/milestones";
 import UnitTimeline from "../components/history/UnitTimeline.astro";
 
@@ -58,7 +59,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                       name={s.name}
                       role={s.note ? `${s.role} · ${s.note}` : s.role}
                       photo={s.photo ?? (p ? photoFor(p, "rama") : undefined)}
-                      href={p ? `/community/${personSlug(p)}` : s.href}
+                      href={p ? `/community/${personSlug(p)}` : (alumnusHref(s.name) ?? s.href)}
                     />
                   );
                 })}
@@ -74,7 +75,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                           name={s.name}
                           role={s.note ? `${s.role} · ${s.note}` : s.role}
                           photo={s.photo ?? a?.photo}
-                          href={a?.slug ? `/consejeros/${a.slug}` : undefined}
+                          href={a?.slug ? `/consejeros/${a.slug}` : (alumnusHref(s.name) ?? s.href)}
                           size="sm"
                         />
                       );
@@ -93,7 +94,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                           name={s.name}
                           role={s.role}
                           photo={s.photo ?? (p ? photoFor(p) : undefined)}
-                          href={p ? `/community/${personSlug(p)}` : s.href}
+                          href={p ? `/community/${personSlug(p)}` : (alumnusHref(s.name) ?? s.href)}
                           size="sm"
                         />
                       );
@@ -105,7 +106,7 @@ const sorted = [...terms].sort((a, b) => b.period.localeCompare(a.period));
                           name={s.name}
                           role={s.role}
                           photo={s.photo ?? a?.photo}
-                          href={a?.slug ? `/consejeros/${a.slug}` : undefined}
+                          href={a?.slug ? `/consejeros/${a.slug}` : (alumnusHref(s.name) ?? s.href)}
                           size="sm"
                         />
                       );
