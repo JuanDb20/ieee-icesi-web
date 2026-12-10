@@ -56,6 +56,14 @@ export const achievements: Record<string, Achievement[]> = {
         "Completó el programa de formación en liderazgo Leadership Lab 2026, que prepara a los voluntarios para impulsar el desarrollo de la comunidad IEEE en Colombia.",
     },
     {
+      slug: "cs-syp-techx-ambassador-2026",
+      title: "IEEE Computer Society SYP TechX Ambassador 2026",
+      issuer: "IEEE Computer Society · Students and Young Professionals (SYP)",
+      date: "2026-06",
+      description:
+        "Seleccionado como embajador de TechX 2026, el programa de IEEE Computer Society para estudiantes y jóvenes profesionales, para representarlo y promoverlo.",
+    },
+    {
       slug: "linxco-2026",
       title: "Hackathon de Innovación Legal LINXCO",
       place: "1.er lugar",
