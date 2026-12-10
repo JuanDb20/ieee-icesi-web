@@ -67,7 +67,7 @@ const otherCats = (Object.keys(HOF_CATEGORIES) as HofCategory[]).filter((c) => !
       <div class="hof-grid">
         {
           entries.map((e) => (
-            <article class:list={["hof-card", e.summary && "hof-card--wide"]} data-cats={e.cats.join("|")}>
+            <article class="hof-card" data-cats={e.cats.join("|")}>
               <PersonTile name={e.name} role={e.lead.title} photo={e.photo} href={e.href} />
               {e.summary && (
                 <div class="hof-summary">
@@ -201,21 +201,13 @@ const otherCats = (Object.keys(HOF_CATEGORIES) as HofCategory[]).filter((c) => !
     padding: 28px 22px 22px;
     border: 1px solid color-mix(in srgb, #b8860b 45%, transparent);
     border-radius: 18px;
-    background: linear-gradient(180deg, color-mix(in srgb, #b8860b 10%, transparent), transparent 60%);
+    background: linear-gradient(180deg, color-mix(in srgb, #b8860b 10%, transparent), transparent 260px);
     text-align: center;
   }
-  .hof-card--wide {
-    width: min(100%, 640px);
-  }
-  .hof-card--wide .hof-reasons {
-    text-align: left;
-  }
   .hof-summary {
-    margin: 14px auto 0;
-    max-width: 52ch;
-    font-size: 15px;
-    line-height: 1.6;
-    font-style: italic;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.55;
     color: var(--hero-text-muted);
   }
   .hof-summary p + p {
