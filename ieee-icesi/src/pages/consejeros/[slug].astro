@@ -7,6 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import CvSection from "../../components/profile/CvSection.astro";
 import { advisors, initials, avatarColors } from "../../data/structure";
 import { chapters } from "../../data/chapters";
+import { inHallOfFame } from "../../data/hallOfFame";
 
 export function getStaticPaths() {
   return advisors.filter((a) => a.slug).map((a) => ({ params: { slug: a.slug! }, props: { advisor: a } }));
@@ -37,7 +38,7 @@ const [ca, cb] = avatarColors(a.name);
           <p class="ad-kicker">{a.role} · {where}</p>
           <h1 class="ad-name">{a.name}</h1>
           {a.headline && <p class="ad-headline">{a.headline}</p>}
-          {a.former && <a class="ad-hof" href="/hall-of-fame">★ Hall of Fame de IEEE Icesi</a>}
+          {inHallOfFame(a.slug!) && <a class="ad-hof" href="/hall-of-fame">★ Hall of Fame de IEEE Icesi</a>}
           {
             a.url && (
               <a class="ad-link" href={a.url} target="_blank" rel="noopener">
