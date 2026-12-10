@@ -17,6 +17,7 @@
 // ============================================
 import type { ImageMetadata } from "astro";
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
+import sebastianPhoto from "../assets/history/juan-sebastian-diaz-sanchez.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const VANESSA = { name: "Vanessa Sánchez Morales", photo: vanessaPhoto, href: "https://www.linkedin.com/in/vanessa-s%C3%A1nchez-morales/" };
 
@@ -103,7 +104,15 @@ export const terms: Term[] = [
   },
   {
     period: "2025",
-    officers: [{ role: "Secretaria", ...VANESSA }],
+    officers: [
+      {
+        role: "Presidente",
+        name: "Juan Sebastián Díaz Sánchez",
+        photo: sebastianPhoto,
+        href: "https://www.linkedin.com/in/sebastiandiaz-sanchez/",
+      },
+      { role: "Secretaria", ...VANESSA },
+    ],
     counselors: [],
     units: [
       {
