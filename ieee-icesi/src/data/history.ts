@@ -31,6 +31,7 @@ import isabellaOcampoPhoto from "../assets/history/isabella-ocampo-soto.jpg";
 import alexanderPhoto from "../assets/history/alexander-sanchez.jpg";
 import camiloPhoto from "../assets/history/camilo-campaz-jimenez.jpg";
 import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
+import nataliaGPhoto from "../assets/history/natalia-isabel-gonzalez-murillo.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -220,7 +221,7 @@ export const terms: Term[] = [
   {
     period: "2021–2022",
     officers: [
-      { role: "Presidenta", name: "Natalia González Murillo" },
+      { role: "Presidenta", name: "Natalia Isabel González Murillo", photo: nataliaGPhoto, href: "https://www.linkedin.com/in/natalia-isagonzalez/" },
       { role: "Vicepresidente", ...ALEXANDER },
       { role: "Secretario", name: "Juan García Aristizábal" },
       { role: "Tesorera", ...ANA },
