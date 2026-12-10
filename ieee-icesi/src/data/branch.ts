@@ -44,7 +44,7 @@ export const BRANCH = {
    * Ciudades fuera de Cali donde la rama ha estado representada (congresos,
    * reuniones nacionales, premiaciones). Se suman a las que salen de events.ts.
    */
-  citiesRepresented: ["Rionegro", "Guadalajara", "Bogotá", "Medellín", "Barranquilla"],
+  citiesRepresented: ["Rionegro", "Guadalajara", "Bogotá", "Medellín", "Barranquilla", "Bucaramanga"],
 
   /** Crecimiento en redes (un año, mismo periodo). */
   social: {
