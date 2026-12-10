@@ -21,6 +21,8 @@ import ActivityIcon from "../../components/chapters/ActivityIcon.astro";
 import Button from "../../components/ui/Button.astro";
 import { chapters } from "../../data/chapters";
 import { events } from "../../data/events";
+import UnitTimeline from "../../components/history/UnitTimeline.astro";
+import { historyOf } from "../../data/milestones";
 import BoardSection from "../../components/sections/BoardSection.astro";
 import { unitMembers, advisorsOf } from "../../data/structure";
 
@@ -76,6 +78,7 @@ function eventDate(date: string) {
 const seoDescription = metaDescription(`${chapter.fullName} — IEEE ICESI. ${chapter.description}`);
 
 const members = unitMembers(chapter.slug);
+const unitHistory = historyOf(chapter.slug);
 const chapterAdvisors = advisorsOf(chapter.slug);
 ---
 
@@ -199,6 +202,21 @@ const chapterAdvisors = advisorsOf(chapter.slug);
       </div>
     </div>
   </section>
+
+  <!-- ===== Fechas importantes (src/data/milestones.ts) ===== -->
+  {
+    unitHistory && (
+      <section class="cp-section">
+        <div class="mx-auto max-w-screen-xl px-6 py-16 lg:px-12">
+          <div class="cp-kicker"><span>Nuestra historia</span></div>
+          <h2 class="cp-h2">Fechas importantes</h2>
+          <div class="cp-history" style={`--ut-accent:${chapter.accent}`}>
+            <UnitTimeline unit={unitHistory} showName={false} />
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- ===== Eventos del capítulo (solo si hay) ===== -->
   {
@@ -447,6 +465,10 @@ const chapterAdvisors = advisorsOf(chapter.slug);
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--brand-accent);
+  }
+  .cp-history {
+    max-width: 46rem;
+    margin-top: 1.5rem;
   }
   .cp-h2 {
     font-size: clamp(22px, 3vw, 30px);

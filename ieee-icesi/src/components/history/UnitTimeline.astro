@@ -1,0 +1,118 @@
+---
+/** Línea de tiempo de fechas importantes de una unidad (src/data/milestones.ts). */
+import type { UnitHistory } from "../../data/milestones";
+interface Props {
+  unit: UnitHistory;
+  /** Muestra el nombre de la unidad como encabezado */
+  showName?: boolean;
+}
+const { unit, showName = true } = Astro.props;
+const KIND: Record<string, string> = { apertura: "Apertura", reapertura: "Reapertura", pausa: "Pausa" };
+---
+
+<div class="ut">
+  {
+    showName && (
+      <header class="ut-head">
+        {unit.href ? <a href={unit.href}>{unit.name}</a> : <span>{unit.name}</span>}
+        {unit.code && <small>{unit.code}</small>}
+      </header>
+    )
+  }
+  <ol class="ut-list">
+    {
+      unit.milestones.map((m) => (
+        <li class:list={["ut-item", m.kind && `is-${m.kind}`]}>
+          <span class="ut-date">{m.date}</span>
+          {m.kind && KIND[m.kind] && <span class="ut-kind">{KIND[m.kind]}</span>}
+          <p class="ut-text">{m.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .ut {
+    --ut-line: color-mix(in srgb, currentColor 16%, transparent);
+    --ut-dot: var(--ut-accent, #00629b);
+  }
+  .ut-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  .ut-head a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ut-head a:hover {
+    text-decoration: underline;
+  }
+  .ut-head small {
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    opacity: 0.55;
+  }
+  .ut-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--ut-line);
+  }
+  .ut-item {
+    position: relative;
+    padding: 0 0 1.1rem 1.15rem;
+  }
+  .ut-item:last-child {
+    padding-bottom: 0;
+  }
+  .ut-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0.35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ut-dot);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ut-dot) 18%, transparent);
+  }
+  .ut-item.is-pausa::before {
+    background: transparent;
+    border: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+    box-shadow: none;
+  }
+  .ut-date {
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+  }
+  .ut-kind {
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: color-mix(in srgb, var(--ut-dot) 14%, transparent);
+    color: var(--ut-dot);
+  }
+  .is-pausa .ut-kind {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: inherit;
+    opacity: 0.7;
+  }
+  .ut-text {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    opacity: 0.8;
+  }
+</style>
