@@ -27,6 +27,7 @@ import juanJosePhoto from "../assets/history/juan-jose-diaz-parra.jpg";
 import christianPhoto from "../assets/history/christian-felipe-lopez-cleves.jpg";
 import anaPhoto from "../assets/history/ana-maria-munoz.jpg";
 import sergioPhoto from "../assets/history/sergio-florez-sanabria.jpg";
+import isabellaOcampoPhoto from "../assets/history/isabella-ocampo-soto.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -154,7 +155,7 @@ export const terms: Term[] = [
       {
         name: "Communications Society",
         href: "/chapters/comsoc",
-        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria", photo: sergioPhoto, href: "https://www.linkedin.com/in/sergioflorez-3aa627321/" }, { role: "Vicepresidenta", name: "Sara Lucía Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo" }],
+        officers: [{ role: "Presidente", name: "Sergio Flórez Sanabria", photo: sergioPhoto, href: "https://www.linkedin.com/in/sergioflorez-3aa627321/" }, { role: "Vicepresidenta", name: "Sara Lucía Díaz Puerta" }, { role: "Tesorero", name: "Felipe Rojas Prado" }, { role: "Secretaria", name: "Isabella Ocampo Soto", photo: isabellaOcampoPhoto, href: "https://www.linkedin.com/in/isabellaocampo-soto-63841229b/" }],
         counselors: [{ role: "Asesor", name: "Andrés Navarro Cadavid" }],
       },
       {
