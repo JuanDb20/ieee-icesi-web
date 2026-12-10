@@ -294,7 +294,7 @@ function avatarGradient(id: string) {
   <!-- Secciones -->
   <div class="cm-sections">
     {
-      sections.map((section) => (
+      sections.map((section, si) => (
         <section class="cm-group" data-section={section.key} data-group={section.group}>
           <div class="mx-auto max-w-screen-xl px-6 py-14 lg:px-12">
             <div class="cm-group-head">
@@ -306,11 +306,11 @@ function avatarGradient(id: string) {
               <span class="cm-count">{section.people.length}</span>
             </div>
 
-            {splitBoard(section).map((part) => (
+            {splitBoard(section).map((part, pi) => (
               <>
                 {part.label && <p class="cm-part-label">{part.label}</p>}
                 <div class="cm-grid">
-              {part.people.map((person) => (
+              {part.people.map((person, i) => (
                 <article
                   class="cm-card"
                   data-person
@@ -323,7 +323,8 @@ function avatarGradient(id: string) {
                         alt={person.name}
                         width={360}
                         height={480}
-                        loading="lazy"
+                        loading={si === 0 && pi === 0 && i < 4 ? "eager" : "lazy"}
+                        fetchpriority={si === 0 && pi === 0 && i < 2 ? "high" : "auto"}
                         decoding="async"
                       />
                     ) : (
@@ -341,7 +342,7 @@ function avatarGradient(id: string) {
                           const logo = chapterLogo(membershipSlug(m));
                           return logo ? (
                             <span class="cm-badge" title={logo.name}>
-                              <img src={logo.src} alt={logo.name} />
+                              <img src={logo.src} alt={logo.name} width="16" height="16" />
                             </span>
                           ) : null;
                         })}
