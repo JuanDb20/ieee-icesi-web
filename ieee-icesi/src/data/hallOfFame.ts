@@ -12,6 +12,7 @@
 
 import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
 import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
+import diegoPhoto from "../assets/history/diego-londono-delgado.jpg";
 import cuellarPhoto from "../assets/history/juan-carlos-cuellar-quinonez.jpg";
 
 export type HofCategory =
@@ -258,6 +259,9 @@ export const hallOfFame: HallOfFamer[] = [
   },
   {
     name: "Diego Londoño Delgado",
+    photo: diegoPhoto,
+    now: "Lead Architect en NTT DATA · Madrid",
+    url: "https://www.linkedin.com/in/diegolondel/",
     reasons: [
       {
         category: "primer-presidente",
@@ -265,6 +269,11 @@ export const hallOfFame: HallOfFamer[] = [
         unit: "comsoc",
         year: "2014",
         detail: "Presidió el capítulo de ComSoc de diciembre de 2014 a mayo de 2016.",
+      },
+      {
+        category: "logros",
+        title: "Primer lugar en la IEEE Students Ethics Competition",
+        detail: "Ganó la competencia de ética de IEEE para estudiantes.",
       },
     ],
   },
