@@ -6,6 +6,7 @@
 import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import CvSection from "../../components/profile/CvSection.astro";
+import PrivacyNote from "../../components/profile/PrivacyNote.astro";
 import { alumni, alumnusPhoto } from "../../data/alumni";
 import { directivesOf } from "../../data/history";
 import { hallOfFame } from "../../data/hallOfFame";
@@ -72,6 +73,7 @@ const [ca, cb] = avatarColors(a.name);
       }
 
       <CvSection cv={a.cv} slug={a.slug} />
+      <PrivacyNote name={a.name} />
     </div>
   </section>
 </Layout>

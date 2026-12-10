@@ -1,0 +1,276 @@
+---
+/**
+ * /privacidad — Política de tratamiento de datos personales (Ley 1581 de 2012,
+ * Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
+ * Canal único para consultas, correcciones y retiros: PRIVACY_EMAIL.
+ */
+import Layout from "../layouts/Layout.astro";
+
+const PRIVACY_EMAIL = "juanbalanta@ieee.org";
+const UPDATED = "10 de diciembre de 2026";
+const subject = encodeURIComponent("Datos personales — solicitud");
+const mail = `mailto:${PRIVACY_EMAIL}?subject=${subject}`;
+
+const toc = [
+  ["responsable", "Responsable"],
+  ["datos", "Qué datos publicamos"],
+  ["finalidades", "Para qué los usamos"],
+  ["fuentes", "De dónde salen"],
+  ["derechos", "Tus derechos"],
+  ["solicitudes", "Cómo pedir un cambio o retiro"],
+  ["no-hacemos", "Lo que no hacemos"],
+  ["seguridad", "Seguridad y vigencia"],
+];
+---
+
+<Layout
+  title="Política de tratamiento de datos · IEEE Icesi"
+  description="Cómo la Rama Estudiantil IEEE Icesi trata los datos personales que aparecen en su sitio web y cómo pedir su corrección o retiro."
+>
+  <section class="pv">
+    <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
+      <p class="pv-kicker">Ley 1581 de 2012 · Habeas data</p>
+      <h1 class="pv-title">Política de tratamiento de datos personales</h1>
+      <p class="pv-lead">
+        En este sitio mostramos a las personas que han construido la rama: directivos, exdirectivos,
+        consejeros, voluntarios y ganadores de premios. Aquí explicamos qué datos usamos, para qué y cómo
+        puedes pedir que los corrijamos o los quitemos.
+      </p>
+
+      <a class="pv-cta" href={mail}>
+        <span>¿Quieres corregir o retirar tus datos?</span>
+        <strong>{PRIVACY_EMAIL}</strong>
+      </a>
+
+      <div class="pv-grid">
+        <nav class="pv-toc" aria-label="Contenido">
+          <p>Contenido</p>
+          <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
+        </nav>
+
+        <div class="pv-body">
+          <section id="responsable">
+            <h2>1. Responsable del tratamiento</h2>
+            <p>
+              <strong>Rama Estudiantil IEEE Universidad Icesi</strong> (código IEEE STB02571), grupo estudiantil de
+              la Universidad Icesi, Calle 18 n.º 122-135, Cali, Colombia. Correo para todo lo relacionado con datos
+              personales: <a href={mail}>{PRIVACY_EMAIL}</a>.
+            </p>
+          </section>
+
+          <section id="datos">
+            <h2>2. Qué datos publicamos</h2>
+            <ul>
+              <li>Nombre, cargo en la rama o en sus capítulos y el periodo en que lo ejerció.</li>
+              <li>Fotografía de perfil.</li>
+              <li>Información profesional y académica: formación, experiencia, logros, premios y enlaces a perfiles públicos (LinkedIn, GitHub, portafolio).</li>
+              <li>Fotografías de eventos de la rama.</li>
+            </ul>
+            <p>
+              <strong>No publicamos</strong> correos personales, teléfonos, documentos de identidad, números de
+              membresía IEEE ni datos sensibles (salud, origen étnico, creencias, etc.).
+            </p>
+          </section>
+
+          <section id="finalidades">
+            <h2>3. Para qué los usamos</h2>
+            <ul>
+              <li>Reconocer y preservar la historia de la rama (Salón de Recuerdos, Hall of Fame, premios).</li>
+              <li>Mostrar quién integra hoy la rama, sus capítulos y sus comités.</li>
+              <li>Dar visibilidad profesional a miembros y egresados (sección Talento), cuando la persona lo ha aceptado.</li>
+              <li>Divulgar los eventos y actividades de la rama.</li>
+            </ul>
+            <p>No usamos estos datos con fines comerciales ni los vendemos o cedemos a terceros.</p>
+          </section>
+
+          <section id="fuentes">
+            <h2>4. De dónde salen</h2>
+            <p>
+              Los cargos y periodos provienen de los registros oficiales de IEEE (vTools Officer Reporting). Los
+              perfiles y fotografías provienen de la propia persona o de la información que ella publicó en su
+              perfil profesional (por ejemplo, LinkedIn).
+            </p>
+            <p>
+              Que un dato esté publicado en una red social no lo convierte automáticamente en un dato de libre uso.
+              Por eso tratamos esta información como dato personal: la usamos solo para las finalidades de arriba y
+              la retiramos cuando su titular lo pide.
+            </p>
+          </section>
+
+          <section id="derechos">
+            <h2>5. Tus derechos</h2>
+            <p>Como titular de los datos puedes, en cualquier momento y sin costo:</p>
+            <ul>
+              <li><strong>Conocer</strong> qué datos tuyos aparecen en el sitio.</li>
+              <li><strong>Actualizar y rectificar</strong> información incompleta o equivocada.</li>
+              <li><strong>Pedir la supresión</strong> de tu perfil, foto o cualquier dato, y <strong>revocar</strong> la autorización.</li>
+              <li><strong>Pedir prueba</strong> de la autorización, cuando aplique.</li>
+              <li>Presentar quejas ante la <strong>Superintendencia de Industria y Comercio</strong>, después de haber acudido a nosotros.</li>
+            </ul>
+          </section>
+
+          <section id="solicitudes">
+            <h2>6. Cómo pedir un cambio o retiro</h2>
+            <ol>
+              <li>Escribe a <a href={mail}>{PRIVACY_EMAIL}</a> con el asunto «Datos personales».</li>
+              <li>Indica tu nombre, la página donde aparece el dato (el enlace sirve) y qué quieres: corregir, actualizar o retirar.</li>
+              <li>Si lo pide un tercero, debe acreditar que te representa.</li>
+            </ol>
+            <p>
+              Respondemos las <strong>consultas</strong> en máximo 10 días hábiles y los <strong>reclamos</strong>
+              (corrección o retiro) en máximo 15 días hábiles. Si pides el retiro, en la práctica quitamos el dato
+              en la siguiente publicación del sitio, normalmente en pocos días.
+            </p>
+          </section>
+
+          <section id="no-hacemos">
+            <h2>7. Lo que no hacemos</h2>
+            <ul>
+              <li>No usamos cookies publicitarias ni rastreadores de terceros con fines comerciales.</li>
+              <li>Si una foto de evento muestra a un menor de edad, la retiramos.</li>
+              <li>No tomamos fotografías de redes sociales personales (como Instagram) sin consentimiento.</li>
+            </ul>
+            <p>
+              El formulario de contacto envía tu nombre, correo y mensaje a la rama a través del servicio Web3Forms; este sitio no los almacena.
+            </p>
+          </section>
+
+          <section id="seguridad">
+            <h2>8. Seguridad y vigencia</h2>
+            <p>
+              El sitio es estático: no tiene bases de datos ni cuentas de usuario. El código y los datos los
+              administran los webmasters de la rama. Los datos se mantienen mientras cumplan la finalidad
+              histórica o hasta que su titular pida retirarlos.
+            </p>
+            <p>Esta política rige desde el {UPDATED}. Cualquier cambio se publicará en esta misma página.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pv {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .pv-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+    font-weight: 600;
+  }
+  .pv-title {
+    margin-top: 10px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+  }
+  .pv-lead {
+    margin-top: 16px;
+    max-width: 62ch;
+    font-size: 1.08rem;
+    color: var(--hero-text-muted);
+  }
+  .pv-cta {
+    margin-top: 28px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, var(--brand-accent) 40%, transparent);
+    background: color-mix(in srgb, var(--brand-accent) 9%, transparent);
+    color: var(--hero-text);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .pv-cta strong {
+    color: var(--brand-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .pv-cta:hover {
+    background: color-mix(in srgb, var(--brand-accent) 16%, transparent);
+  }
+  .pv-grid {
+    margin-top: 48px;
+    display: grid;
+    gap: 40px;
+  }
+  @media (min-width: 900px) {
+    .pv-grid {
+      grid-template-columns: 220px 1fr;
+    }
+    .pv-toc {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+    }
+  }
+  .pv-toc p {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--hero-text-muted);
+    margin-bottom: 10px;
+  }
+  .pv-toc ol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: decimal inside;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .pv-toc a {
+    color: var(--hero-text);
+    text-decoration: none;
+  }
+  .pv-toc a:hover {
+    color: var(--brand-accent);
+    text-decoration: underline;
+  }
+  .pv-body section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    scroll-margin-top: 96px;
+  }
+  .pv-body section:last-child {
+    border-bottom: 0;
+  }
+  .pv-body h2 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+  .pv-body p,
+  .pv-body li {
+    line-height: 1.7;
+    color: var(--hero-text);
+  }
+  .pv-body p + p {
+    margin-top: 10px;
+  }
+  .pv-body ul,
+  .pv-body ol {
+    margin: 10px 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pv-body ul {
+    list-style: disc;
+  }
+  .pv-body ol {
+    list-style: decimal;
+  }
+  .pv-body a {
+    color: var(--brand-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
