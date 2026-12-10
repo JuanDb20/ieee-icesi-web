@@ -40,6 +40,7 @@ import julianaZPhoto from "../assets/history/juliana-zuniga-osorio.jpg";
 import williamPhoto from "../assets/history/william-nauffal-vargas.jpg";
 import pachonPhoto from "../assets/history/alvaro-pachon.jpg";
 import jesusPhoto from "../assets/history/jesus-antonio-molina-romero.jpg";
+import luisaPhoto from "../assets/history/luisa-maria-vivas.jpg";
 import vanessaPhoto from "../assets/history/vanessa-sanchez-morales.jpg";
 const JUANJO = { name: "Juan José Díaz Parra", photo: juanJosePhoto, href: "https://www.linkedin.com/in/juan-josediaz-parra/" };
 const CHRISTIAN = { name: "Christian Felipe López Cleves", photo: christianPhoto, href: "https://www.linkedin.com/in/christianfelipe-lopez-cleves/" };
@@ -306,7 +307,7 @@ export const terms: Term[] = [
   {
     period: "2015–2016",
     officers: [
-      { role: "Presidenta", name: "Luisa Vivas", note: "dic. 2015 – feb. 2016" },
+      { role: "Presidenta", name: "Luisa María Vivas", photo: luisaPhoto, href: "https://www.linkedin.com/in/luisavivasmayor/", note: "dic. 2015 – feb. 2016" },
     ],
     counselors: [
       { role: "Consejero", ...CUELLAR },
