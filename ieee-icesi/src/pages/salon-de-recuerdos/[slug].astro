@@ -1,0 +1,187 @@
+---
+/**
+ * /salon-de-recuerdos/[slug] — Perfil de un exdirectivo o exconsejero de la rama.
+ * Datos en src/data/alumni.ts; los cargos salen de history.ts.
+ */
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import CvSection from "../../components/profile/CvSection.astro";
+import { alumni, alumnusPhoto } from "../../data/alumni";
+import { directivesOf } from "../../data/history";
+import { hallOfFame } from "../../data/hallOfFame";
+import { initials, avatarColors } from "../../data/structure";
+
+export function getStaticPaths() {
+  return alumni.map((a) => ({ params: { slug: a.slug }, props: { person: a } }));
+}
+const { person: a } = Astro.props;
+const photo = alumnusPhoto(a.slug);
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const roles = directivesOf(a.name);
+const famer = hallOfFame.some((h) => norm(h.name) === norm(a.name));
+const counselor = roles.some((r) => /consejer|asesor/i.test(r.role));
+const fem = roles.some((r) => /^(presidenta|vicepresidenta|secretaria|tesorera|consejera|asesora)/i.test(r.role));
+const kicker = `${counselor ? (fem ? "Exconsejera" : "Exconsejero") : fem ? "Exdirectiva" : "Exdirectivo"} de IEEE Icesi`;
+const [ca, cb] = avatarColors(a.name);
+---
+
+<Layout title={`${a.name} · Salón de Recuerdos`} description={`${a.name}, ${a.headline}. ${kicker}.`}>
+  <section class="ad">
+    <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
+      <a href="/salon-de-recuerdos" class="ad-back">← Salón de Recuerdos</a>
+
+      <header class="ad-head">
+        <div class="ad-photo">
+          {
+            photo ? (
+              <Image src={photo} alt={a.name} width={360} height={360} />
+            ) : (
+              <span class="ad-avatar" style={`--a:${ca};--b:${cb}`}>{initials(a.name)}</span>
+            )
+          }
+        </div>
+        <div>
+          <p class="ad-kicker">{kicker}</p>
+          <h1 class="ad-name">{a.name}</h1>
+          <p class="ad-headline">{a.headline}</p>
+          {famer && <a class="ad-hof" href="/hall-of-fame">★ Hall of Fame de IEEE Icesi</a>}
+          {
+            a.linkedin && (
+              <a class="ad-link" href={a.linkedin} target="_blank" rel="noopener">
+                LinkedIn ↗
+              </a>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        roles.length > 0 && (
+          <section class="ad-block">
+            <h2>En IEEE Icesi</h2>
+            <ul class="ad-roles">
+              {roles.map((r) => (
+                <li>
+                  <span>{r.role}</span>
+                  <small>{r.period}</small>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <CvSection cv={a.cv} slug={a.slug} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ad {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .ad-back {
+    font-size: 14px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .ad-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    align-items: center;
+    margin-top: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .ad-photo {
+    overflow: hidden;
+    width: 168px;
+    height: 168px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--hero-text) 12%, transparent);
+  }
+  .ad-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ad-avatar {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: linear-gradient(135deg, var(--a), var(--b));
+    color: #fff;
+    font-size: 48px;
+  }
+  .ad-kicker {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+  }
+  .ad-name {
+    margin-top: 6px;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.05;
+  }
+  .ad-headline {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+  .ad-hof {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 12px;
+    border: 1px solid #b8860b;
+    border-radius: 999px;
+    font-size: 13px;
+    color: #b8860b;
+    text-decoration: none;
+  }
+  .ad-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--brand-accent);
+    text-decoration: none;
+  }
+  .ad-block {
+    margin-top: 36px;
+  }
+  .ad-block h2 {
+    margin-bottom: 14px;
+    font-size: 1.9rem;
+  }
+  .ad-empty {
+    margin-top: 32px;
+    color: var(--hero-text-muted);
+  }
+  .ad-bio {
+    font-size: 1.08rem;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+  .ad-roles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .ad-roles li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+    font-size: 1.02rem;
+  }
+  .ad-roles small {
+    font-size: 0.9rem;
+    color: var(--hero-text-muted);
+    white-space: nowrap;
+  }
+</style>

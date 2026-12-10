@@ -10,6 +10,7 @@ import Button from "../components/ui/Button.astro";
 import PersonTile from "../components/PersonTile.astro";
 import { hallOfFame, HOF_RULES, HOF_CATEGORIES, type HofCategory } from "../data/hallOfFame";
 import { advisors } from "../data/structure";
+import { alumnusHref } from "../data/alumni";
 import { team, personSlug } from "../data/team";
 import { photoFor } from "../data/photos";
 import { chapters } from "../data/chapters";
@@ -22,7 +23,8 @@ const entries = hallOfFame.map((h) => {
   return {
     ...h,
     photo: h.photo ?? adv?.photo ?? (mem ? photoFor(mem) : undefined),
-    href: adv ? `/consejeros/${adv.slug}` : mem ? `/community/${personSlug(mem)}` : h.url,
+    href: adv ? `/consejeros/${adv.slug}` : mem ? `/community/${personSlug(mem)}` : (alumnusHref(h.name) ?? h.url),
+    internal: !!(adv || mem || alumnusHref(h.name)),
     cats: [...new Set(h.reasons.map((r) => r.category))],
     lead: h.reasons[0],
   };
@@ -97,7 +99,7 @@ const otherCats = (Object.keys(HOF_CATEGORIES) as HofCategory[]).filter((c) => !
                 ))}
               </ul>
               {e.now && <p class="hof-now">Hoy: {e.now}</p>}
-              {e.url && !e.memberSlug && !e.advisorSlug && (
+              {e.url && !e.internal && (
                 <a class="hof-ext" href={e.url} target="_blank" rel="noopener">LinkedIn ↗</a>
               )}
             </article>
