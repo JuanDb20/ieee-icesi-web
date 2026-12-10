@@ -16,6 +16,7 @@
 //   su foto en src/assets/history/ e importarla en `photo`.
 // ============================================
 import type { ImageMetadata } from "astro";
+import marianaPhoto from "../assets/images/hall-of-fame/mariana-agudelo-salazar.jpg";
 
 export interface HistorySeat {
   role: string;
@@ -23,6 +24,8 @@ export interface HistorySeat {
   photo?: ImageMetadata;
   /** Desde cuándo, si no fue todo el periodo (ej. "desde nov. de 2025"). */
   note?: string;
+  /** Enlace externo (LinkedIn) para quien ya no está en la rama */
+  href?: string;
 }
 
 export interface TermUnit {
@@ -95,6 +98,31 @@ export const terms: Term[] = [
         counselors: [{ role: "Asesora", name: "Ángela Villota Gómez" }],
       },
     ],
+  },
+  {
+    period: "2025",
+    officers: [],
+    counselors: [],
+    units: [
+      {
+        name: "Women in Engineering",
+        href: "/chapters/wie",
+        officers: [{ role: "Presidenta", name: "Mariana Agudelo Salazar", photo: marianaPhoto, href: "https://www.linkedin.com/in/marianaagudelos/" }],
+      },
+    ],
+  },
+  {
+    period: "2023–2024",
+    officers: [
+      {
+        role: "Presidenta",
+        name: "Mariana Agudelo Salazar",
+        photo: marianaPhoto,
+        note: "sept. 2023 – dic. 2024",
+        href: "https://www.linkedin.com/in/marianaagudelos/",
+      },
+    ],
+    counselors: [],
   },
 ];
 

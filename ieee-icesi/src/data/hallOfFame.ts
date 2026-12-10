@@ -141,7 +141,7 @@ export const hallOfFame: HallOfFamer[] = [
     now: "Ingeniería de Sistemas y Diseño de Medios Interactivos · Universidad Icesi",
     url: "https://www.linkedin.com/in/marianaagudelos/",
     reasons: [
-      { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2026" },
+      { category: "primer-presidente", title: "Primera presidenta de IEEE Women in Engineering Icesi", unit: "wie", year: "2025" },
     ],
   },
 ];
