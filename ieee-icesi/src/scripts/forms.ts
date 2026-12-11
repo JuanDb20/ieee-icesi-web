@@ -5,7 +5,7 @@
  */
 export interface ConvStatus {
   miembros: { abierta: boolean; cierre: string; texto: string };
-  junta: { abierta: boolean; cierre: string; cargos: string[] };
+  junta: { abierta: boolean; cierre: string; unidades: { slug: string; cargos: string[] }[] };
 }
 
 let cache: Promise<ConvStatus | null> | null = null;

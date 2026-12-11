@@ -60,12 +60,19 @@ const steps = [
       top: 110px;
     }
   }
+  .pj {
+    --pj-c: var(--pj-u, var(--brand-accent));
+  }
+  :global([data-theme="dark"]) .pj {
+    --pj-c: var(--pj-ud, var(--brand-accent));
+  }
   .pj-kicker {
     font-size: 12px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     font-weight: 600;
-    color: var(--brand-accent);
+    color: var(--pj-c);
+    transition: color 0.3s;
   }
   .pj-h1 {
     margin-top: 10px;
@@ -95,10 +102,11 @@ const steps = [
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--color-ieee-blue, #00629b);
+    background: var(--pj-u, var(--color-ieee-blue, #00629b));
     color: #fff;
     font-weight: 700;
     font-size: 14px;
+    transition: background 0.3s;
   }
   .pj-steps h2 {
     font-size: 1rem;
@@ -116,7 +124,7 @@ const steps = [
     color: var(--hero-text-muted);
   }
   .pj-more a {
-    color: var(--brand-accent);
+    color: var(--pj-c);
     text-decoration: underline;
     text-underline-offset: 2px;
   }
