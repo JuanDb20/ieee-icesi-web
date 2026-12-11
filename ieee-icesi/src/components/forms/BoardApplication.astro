@@ -97,6 +97,17 @@ import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
         <input type="checkbox" name="confirmaMembresia" required />
         <span data-req-check>Confirmo que tengo membresía IEEE activa. <span class="fx-req">*</span></span>
       </label>
+      <fieldset class="fx-field bx-extra" data-req-cis hidden>
+        <legend>Requisito de CIS: ¿has participado antes como miembro activo de CIS Icesi? <span class="fx-req">*</span></legend>
+        <div class="fx-checks">
+          <label class="fx-chip"><input type="radio" name="previoCis" value="Sí" /><span>Sí</span></label>
+          <label class="fx-chip"><input type="radio" name="previoCis" value="No" /><span>No</span></label>
+        </div>
+        <p class="bx-extra-no" data-cis-no hidden>
+          CIS pide haber participado antes como miembro activo del capítulo. Puedes enviar tu postulación, pero la junta
+          de CIS la revisará con ese requisito.
+        </p>
+      </fieldset>
     </div>
     <div class="fx-row">
       <div class="fx-field">
@@ -228,12 +239,20 @@ import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
           : "Debes tener membresía IEEE activa. Solo así puedes ser elegido y votar en vTools.";
         box.querySelector<HTMLElement>("[data-req-check]")!.innerHTML =
           `Confirmo que tengo membresía IEEE activa${soc ? ` y membresía de ${soc}` : ""}. <span class="fx-req">*</span>`;
+        const cisBox = box.querySelector<HTMLElement>("[data-req-cis]")!;
+        cisBox.hidden = slug !== "cis";
+        cisBox.querySelectorAll<HTMLInputElement>("input").forEach((i) => (i.required = slug === "cis"));
         rest.hidden = false;
       }),
     );
 
     const err = form.querySelector<HTMLElement>("[data-error]")!;
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    form.querySelectorAll<HTMLInputElement>("input[name=previoCis]").forEach((r) =>
+      r.addEventListener("change", () => {
+        box.querySelector<HTMLElement>("[data-cis-no]")!.hidden = r.value !== "No";
+      }),
+    );
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       err.textContent = "";
@@ -255,7 +274,9 @@ import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
       data.tipo = "postulacion";
       const soc = SOCIETY[String(data.unidad)];
       data.miembroIeee = `Confirmó membresía IEEE activa${soc ? ` + ${soc}` : ""}`;
+      if (data.unidad === "cis") data.miembroIeee += ` · Participó antes como miembro activo de CIS Icesi: ${data.previoCis ?? "sin respuesta"}`;
       delete data.confirmaMembresia;
+      delete data.previoCis;
       data.autoriza = (form.elements.namedItem("autoriza") as HTMLInputElement).checked;
       btn.disabled = true;
       btn.textContent = "Enviando…";
@@ -407,6 +428,26 @@ import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
     color: var(--hero-text);
     font-weight: 600;
   }
+  .bx-extra {
+    margin-top: 6px;
+    padding-top: 14px;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, #d97706 40%, transparent);
+  }
+  .bx-extra[hidden] {
+    display: none;
+  }
+  .bx-extra legend {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .bx-extra-no {
+    font-size: 13px;
+    color: #b45309;
+  }
+  :global([data-theme="dark"]) .bx-extra-no {
+    color: #fbbf24;
+  }
   .bx-rest {
     display: flex;
     flex-direction: column;
@@ -439,6 +480,9 @@ import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
   }
   .bx :global(.fx-consent input) {
     accent-color: var(--uc);
+  }
+  .bx :global(.fx-chip input:checked + span) {
+    background: var(--uc);
   }
   .bx[data-unit="cs"] :global(.fx-submit) {
     color: #1a1a1a;
