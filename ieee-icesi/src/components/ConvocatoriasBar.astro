@@ -1,0 +1,101 @@
+---
+/**
+ * Barra de convocatorias: aparece sola cuando en la hoja (pestaña Config) hay
+ * una convocatoria abierta, y desaparece cuando se cierra. Ver src/data/forms.ts.
+ */
+import { FORMS_ENDPOINT } from "../data/forms";
+---
+
+<div class="cvb" data-endpoint={FORMS_ENDPOINT} hidden>
+  <p class="cvb-text" data-text></p>
+  <button class="cvb-x" type="button" aria-label="Cerrar aviso">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+  </button>
+</div>
+
+<script>
+  import { getStatus, longDate } from "../scripts/forms";
+
+  const bar = document.querySelector<HTMLElement>(".cvb");
+  const KEY = "convocatorias-bar-cerrada";
+  const closed = () => {
+    try {
+      return sessionStorage.getItem(KEY) === "1";
+    } catch {
+      return false;
+    }
+  };
+  if (bar && !closed()) {
+    getStatus(bar.dataset.endpoint ?? "").then((st) => {
+      if (!st) return;
+      const here = location.pathname.replace(/\/$/, "");
+      const parts: string[] = [];
+      if (st.junta.abierta && here !== "/postulaciones") {
+        parts.push(
+          `Postulaciones a la junta abiertas${st.junta.cierre ? ` hasta el ${longDate(st.junta.cierre).replace(/ de \d{4}$/, "")}` : ""} · <a href="/postulaciones">Postúlate</a>`,
+        );
+      }
+      if (st.miembros.abierta && here !== "/join-us") {
+        parts.push(`Inscripciones a la rama abiertas · <a href="/join-us#inscripcion">Únete</a>`);
+      }
+      if (!parts.length) return;
+      bar.querySelector<HTMLElement>("[data-text]")!.innerHTML = parts.join('<span class="cvb-sep" aria-hidden="true">|</span>');
+      bar.hidden = false;
+    });
+    bar.querySelector(".cvb-x")?.addEventListener("click", () => {
+      bar.hidden = true;
+      try {
+        sessionStorage.setItem(KEY, "1");
+      } catch {
+        /* sin almacenamiento: solo se oculta en esta página */
+      }
+    });
+  }
+</script>
+
+<style>
+  .cvb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 44px;
+    background: linear-gradient(90deg, #00629b, #007a8a);
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+  }
+  .cvb[hidden] {
+    display: none;
+  }
+  .cvb-text :global(a) {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: #fff;
+  }
+  .cvb-text :global(.cvb-sep) {
+    margin: 0 12px;
+    opacity: 0.5;
+  }
+  @media (max-width: 640px) {
+    .cvb {
+      font-size: 13px;
+      padding: 8px 38px 8px 14px;
+    }
+  }
+  .cvb-x {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 6px;
+    color: rgb(255 255 255 / 0.8);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .cvb-x:hover {
+    color: #fff;
+  }
+</style>

@@ -21,6 +21,7 @@ import logoColor from "../assets/brand/logoColor.svg";
 import logoWhite from "../assets/brand/logoWhite.svg";
 import Button from "./ui/Button.astro";
 import AnnouncementBar from "./AnnouncementBar.astro";
+import ConvocatoriasBar from "./ConvocatoriasBar.astro";
 import ieeeBlue from "../assets/brand/ieeeBlue.svg";
 import ieeeWhite from "../assets/brand/ieeeWhite.svg";
 
@@ -98,6 +99,8 @@ const talentOn = !navGroups.some((g) => g.href === "/talento") && navGroups.some
 
   <!-- Barra de anuncios con gradiente de marca -->
   {/* Barra de anuncio desactivada. Para reactivarla: <AnnouncementBar endDate="AAAA-MM-DD" /> */}
+  {/* Convocatorias abiertas (se muestra sola según la hoja de convocatorias) */}
+  <ConvocatoriasBar />
 
   <!-- Contenedor del nav: usa --nav-bg (cambia según el tema) -->
   <nav class="nav-themed w-full" aria-label={en ? "Main navigation" : "Navegación principal"}>
