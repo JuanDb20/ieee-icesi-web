@@ -198,7 +198,7 @@ function doPost(e) {
 
     if (tipo === "inscripcion") {
       sh.appendRow([
-        now, nombre, correo, clean_(d.celular, 30), clean_(d.carrera, 120), clean_(d.semestre, 10),
+        now, nombre, correo, txt_(d.celular, 30), clean_(d.carrera, 120), clean_(d.semestre, 10),
         clean_(d.miembroIeee, 40), list_(d.capitulos), list_(d.comites), clean_(d.motivacion, MAX_TEXT),
         clean_(d.origen, 200), auth,
       ]);
@@ -225,7 +225,7 @@ function doPost(e) {
       cvUrl = "https://drive.google.com/file/d/" + file.id + "/view";
     }
     sh.appendRow([
-      now, nombre, correo, clean_(d.celular, 30), clean_(d.codigo, 20), clean_(d.carrera, 120),
+      now, nombre, correo, txt_(d.celular, 30), txt_(d.codigo, 20), clean_(d.carrera, 120),
       clean_(d.semestre, 10), clean_(d.miembroIeee, 40), cargo1, clean_(d.cargo2, 120),
       clean_(d.experiencia, MAX_TEXT), clean_(d.motivacion, MAX_TEXT), clean_(d.propuesta, MAX_TEXT),
       clean_(d.horas, 20), clean_(d.enlaces, 500), cvUrl, auth,
@@ -285,6 +285,12 @@ function clean_(v, max) {
   let s = String(v == null ? "" : v).replace(/\s+\n/g, "\n").trim().slice(0, max || 500);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
+}
+
+/** Para celulares y códigos: que Sheets no los convierta en número (y pierda ceros o el +). */
+function txt_(v, max) {
+  const s = clean_(v, max);
+  return s && !s.startsWith("'") ? "'" + s : s;
 }
 
 function list_(v) {
