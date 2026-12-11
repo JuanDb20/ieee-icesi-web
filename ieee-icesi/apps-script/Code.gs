@@ -88,10 +88,14 @@ function setup() {
   if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
 
   if (!props.getProperty("CV_FOLDER_ID")) {
-    // Con el permiso drive.file el script no puede ver otras carpetas, así que la
-    // crea en "Mi unidad". Después puedes moverla a "IEEE Icesi — Formularios".
-    const folder = DriveApp.createFolder("Postulaciones Junta — Hojas de vida");
-    props.setProperty("CV_FOLDER_ID", folder.getId());
+    // DriveApp exige acceso a TODO el Drive; por eso se usa la API de Drive
+    // (servicio avanzado "Drive"), que funciona con el permiso reducido drive.file.
+    // La carpeta queda en "Mi unidad"; después puedes moverla a "IEEE Icesi — Formularios".
+    const folder = Drive.Files.create({
+      name: "Postulaciones Junta — Hojas de vida",
+      mimeType: "application/vnd.google-apps.folder",
+    });
+    props.setProperty("CV_FOLDER_ID", folder.id);
   }
   SpreadsheetApp.getUi().alert(
     "Listo. Se creó la carpeta 'Postulaciones Junta — Hojas de vida' en Mi unidad (puedes moverla a 'IEEE Icesi — Formularios').\n\nAhora: Implementar → Nueva implementación → Aplicación web."
@@ -211,9 +215,14 @@ function doPost(e) {
       const bytes = Utilities.base64Decode(String(d.cv.base64));
       if (bytes.length > MAX_CV_BYTES) return json_({ ok: false, error: "archivo" });
       if (String(d.cv.tipo) !== "application/pdf") return json_({ ok: false, error: "archivo" });
-      const folder = DriveApp.getFolderById(PropertiesService.getScriptProperties().getProperty("CV_FOLDER_ID"));
+      const folderId = PropertiesService.getScriptProperties().getProperty("CV_FOLDER_ID");
       const name = `${now.slice(0, 10)} — ${nombre} — ${cargo1}.pdf`.replace(/[\\/:*?"<>|]/g, "-");
-      cvUrl = folder.createFile(Utilities.newBlob(bytes, "application/pdf", name)).getUrl();
+      const file = Drive.Files.create(
+        { name: name, parents: [folderId], mimeType: "application/pdf" },
+        Utilities.newBlob(bytes, "application/pdf", name),
+        { fields: "id" }
+      );
+      cvUrl = "https://drive.google.com/file/d/" + file.id + "/view";
     }
     sh.appendRow([
       now, nombre, correo, clean_(d.celular, 30), clean_(d.codigo, 20), clean_(d.carrera, 120),
