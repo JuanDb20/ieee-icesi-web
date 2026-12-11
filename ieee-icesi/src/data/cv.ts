@@ -614,7 +614,7 @@ export const cvs: Record<string, CV> = {
     formacion: [{ titulo: "Ingeniería de Sistemas", lugar: "Universidad Icesi", periodo: "2022 – 2026" }],
     certificaciones: [{ nombre: "Asistente KCD Colombia", anio: "2025" }],
     habilidades: ["Django", "Express.js", "NestJS", "Next.js", "GraphQL", "Automatización", "DevOps"],
-    reconocimientos: ["Cuadro de honor de Icesi en todos los semestres"],
+    reconocimientos: ["Cuadro de honor de Icesi en todos los semestres de la carrera"],
     actualizado: "2026-12",
   },
   "maria-juliana-marin-shek": {
