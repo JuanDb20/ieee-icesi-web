@@ -6,7 +6,7 @@
  */
 import "../../styles/forms.css";
 import { Image } from "astro:assets";
-import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
+import { FORMS_ENDPOINT, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
 ---
 
 <div class="fx bx" id="postulacion" data-endpoint={FORMS_ENDPOINT} data-board>
@@ -90,12 +90,13 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from 
         </div>
       </div>
     </div>
-    <div class="fx-field">
-      <label for="po-ieee">¿Eres miembro IEEE? <span class="fx-req">*</span></label>
-      <select id="po-ieee" name="miembroIeee" required>
-        <option value="">Elige una opción</option>
-        {IEEE_MEMBER_OPTIONS.map((o) => <option>{o}</option>)}
-      </select>
+    <div class="bx-warn" role="note">
+      <strong>Requisito para postularte</strong>
+      <p data-req-text>Debes tener membresía IEEE activa.</p>
+      <label class="fx-consent">
+        <input type="checkbox" name="confirmaMembresia" required />
+        <span data-req-check>Confirmo que tengo membresía IEEE activa. <span class="fx-req">*</span></span>
+      </label>
     </div>
     <div class="fx-row">
       <div class="fx-field">
@@ -147,6 +148,13 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from 
   import { getStatus, send, ERRORS, longDate, formData } from "../../scripts/forms";
 
   const MAX = 5 * 1024 * 1024;
+  /** Membresía adicional que exige cada capítulo o grupo de afinidad. */
+  const SOCIETY: Record<string, string> = {
+    cs: "IEEE Computer Society",
+    comsoc: "IEEE Communications Society (ComSoc)",
+    cis: "IEEE Computational Intelligence Society",
+    wie: "IEEE Women in Engineering (WIE)",
+  };
   const toBase64 = (f: File) =>
     new Promise<string>((ok, ko) => {
       const r = new FileReader();
@@ -214,6 +222,12 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from 
         });
         if (cargos.length === 1) sel1.value = cargos[0];
         sel2.closest<HTMLElement>(".fx-field")!.hidden = cargos.length < 2;
+        const soc = SOCIETY[slug];
+        box.querySelector<HTMLElement>("[data-req-text]")!.textContent = soc
+          ? `Debes tener membresía IEEE activa y, además, membresía de ${soc}. Solo así puedes ser elegido y votar en vTools.`
+          : "Debes tener membresía IEEE activa. Solo así puedes ser elegido y votar en vTools.";
+        box.querySelector<HTMLElement>("[data-req-check]")!.innerHTML =
+          `Confirmo que tengo membresía IEEE activa${soc ? ` y membresía de ${soc}` : ""}. <span class="fx-req">*</span>`;
         rest.hidden = false;
       }),
     );
@@ -239,6 +253,9 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from 
         return;
       }
       data.tipo = "postulacion";
+      const soc = SOCIETY[String(data.unidad)];
+      data.miembroIeee = `Confirmó membresía IEEE activa${soc ? ` + ${soc}` : ""}`;
+      delete data.confirmaMembresia;
       data.autoriza = (form.elements.namedItem("autoriza") as HTMLInputElement).checked;
       btn.disabled = true;
       btn.textContent = "Enviando…";
@@ -363,6 +380,32 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from 
   }
   :global([data-theme="dark"]) .bx-unit-txt em {
     color: var(--cd);
+  }
+  .bx-warn {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid color-mix(in srgb, #d97706 45%, transparent);
+    border-left: 5px solid #d97706;
+    background: color-mix(in srgb, #f59e0b 12%, var(--hero-bg));
+  }
+  .bx-warn strong {
+    font-size: 14px;
+    color: #b45309;
+  }
+  :global([data-theme="dark"]) .bx-warn strong {
+    color: #fbbf24;
+  }
+  .bx-warn p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--hero-text);
+  }
+  .bx-warn :global(.fx-consent) {
+    color: var(--hero-text);
+    font-weight: 600;
   }
   .bx-rest {
     display: flex;
