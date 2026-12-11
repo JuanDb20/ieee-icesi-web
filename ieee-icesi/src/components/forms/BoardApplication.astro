@@ -1,0 +1,182 @@
+---
+/**
+ * Postulación a cargos de la junta directiva. Se abre o cierra desde la
+ * pestaña Config de la hoja (postulaciones_junta) y los cargos salen de
+ * cargos_junta. La hoja de vida (PDF) queda en una carpeta privada del Drive IEEE.
+ */
+import "../../styles/forms.css";
+import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/forms";
+---
+
+<div class="fx" id="postulacion" data-endpoint={FORMS_ENDPOINT} data-board>
+  <div class="fx-head">
+    <span class="fx-badge" data-badge>Consultando convocatoria…</span>
+    <h2 class="fx-title">Postúlate a la junta directiva</h2>
+    <p class="fx-lead" data-lead>Estamos revisando si las postulaciones están abiertas.</p>
+  </div>
+
+  <noscript><p class="fx-off">Activa JavaScript para postularte.</p></noscript>
+
+  <form class="fx-form" data-form="postulacion" hidden novalidate>
+    <label class="fx-hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="po-nombre">Nombre completo <span class="fx-req">*</span></label>
+        <input id="po-nombre" name="nombre" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="fx-field">
+        <label for="po-correo">Correo institucional <span class="fx-req">*</span></label>
+        <input id="po-correo" name="correo" type="email" autocomplete="email" required placeholder="tucorreo@u.icesi.edu.co" />
+      </div>
+    </div>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="po-celular">Celular <span class="fx-req">*</span></label>
+        <input id="po-celular" name="celular" type="tel" autocomplete="tel" required maxlength="30" />
+      </div>
+      <div class="fx-field">
+        <label for="po-codigo">Código estudiantil <span class="fx-req">*</span></label>
+        <input id="po-codigo" name="codigo" required maxlength="20" placeholder="A00…" />
+      </div>
+    </div>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="po-carrera">Carrera <span class="fx-req">*</span></label>
+        <input id="po-carrera" name="carrera" required maxlength="120" />
+      </div>
+      <div class="fx-row">
+        <div class="fx-field">
+          <label for="po-semestre">Semestre <span class="fx-req">*</span></label>
+          <input id="po-semestre" name="semestre" type="number" min="1" max="12" required inputmode="numeric" />
+        </div>
+        <div class="fx-field">
+          <label for="po-horas">Horas/semana <span class="fx-req">*</span></label>
+          <select id="po-horas" name="horas" required>
+            <option value="">Elige</option>
+            {HOURS_OPTIONS.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="fx-field">
+      <label for="po-ieee">¿Eres miembro IEEE? <span class="fx-req">*</span></label>
+      <select id="po-ieee" name="miembroIeee" required>
+        <option value="">Elige una opción</option>
+        {IEEE_MEMBER_OPTIONS.map((o) => <option>{o}</option>)}
+      </select>
+    </div>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="po-cargo1">Cargo al que te postulas <span class="fx-req">*</span></label>
+        <select id="po-cargo1" name="cargo1" required data-cargos><option value="">Elige un cargo</option></select>
+      </div>
+      <div class="fx-field">
+        <label for="po-cargo2">Segunda opción <small>(opcional)</small></label>
+        <select id="po-cargo2" name="cargo2" data-cargos><option value="">Ninguna</option></select>
+      </div>
+    </div>
+    <div class="fx-field">
+      <label for="po-exp">Experiencia en IEEE, grupos estudiantiles o liderazgo <span class="fx-req">*</span></label>
+      <textarea id="po-exp" name="experiencia" required maxlength="3000" placeholder="Cargos, actividades, qué lograste. Si no tienes, cuéntanos qué te prepara para el cargo."></textarea>
+    </div>
+    <div class="fx-field">
+      <label for="po-mot">¿Por qué quieres este cargo? <span class="fx-req">*</span></label>
+      <textarea id="po-mot" name="motivacion" required maxlength="3000"></textarea>
+    </div>
+    <div class="fx-field">
+      <label for="po-prop">¿Qué harías en tu periodo? <span class="fx-req">*</span></label>
+      <textarea id="po-prop" name="propuesta" required maxlength="3000" placeholder="Tres o cuatro ideas concretas que te gustaría sacar adelante."></textarea>
+    </div>
+    <div class="fx-field">
+      <label for="po-links">Enlaces <small>(LinkedIn, portafolio, GitHub · opcional)</small></label>
+      <input id="po-links" name="enlaces" maxlength="500" />
+    </div>
+    <div class="fx-field">
+      <label for="po-cv">Hoja de vida en PDF <small>(opcional, máx. 5 MB)</small></label>
+      <input id="po-cv" name="cv" type="file" accept="application/pdf" />
+    </div>
+    <label class="fx-consent">
+      <input type="checkbox" name="autoriza" required />
+      <span>Autorizo a la Rama Estudiantil IEEE Icesi a tratar mis datos y mi hoja de vida para evaluar mi postulación, según la <a href="/privacidad" target="_blank">política de tratamiento de datos</a>. <span class="fx-req">*</span></span>
+    </label>
+    <p class="fx-error" data-error role="alert"></p>
+    <button class="fx-submit" type="submit">Enviar postulación</button>
+  </form>
+
+  <div class="fx-done" data-done hidden role="status">
+    <strong>¡Postulación recibida!</strong>
+    Te llegará un correo de confirmación. El equipo revisará las postulaciones y te contactará para los siguientes pasos.
+  </div>
+  <p class="fx-off" data-off hidden></p>
+</div>
+
+<script>
+  import { getStatus, send, ERRORS, longDate, formData } from "../../scripts/forms";
+
+  const MAX = 5 * 1024 * 1024;
+  const toBase64 = (f: File) =>
+    new Promise<string>((ok, ko) => {
+      const r = new FileReader();
+      r.onload = () => ok(String(r.result).split(",")[1] ?? "");
+      r.onerror = ko;
+      r.readAsDataURL(f);
+    });
+
+  document.querySelectorAll<HTMLElement>("[data-board]").forEach(async (box) => {
+    const endpoint = box.dataset.endpoint ?? "";
+    const badge = box.querySelector<HTMLElement>("[data-badge]")!;
+    const lead = box.querySelector<HTMLElement>("[data-lead]")!;
+    const off = box.querySelector<HTMLElement>("[data-off]")!;
+    const form = box.querySelector<HTMLFormElement>("form")!;
+
+    const st = await getStatus(endpoint);
+    if (!st || !st.junta.abierta) {
+      badge.dataset.state = "closed";
+      badge.textContent = "Postulaciones cerradas";
+      lead.textContent = "";
+      off.hidden = false;
+      off.innerHTML =
+        "En este momento no hay postulaciones abiertas a la junta directiva. Las anunciaremos en nuestras redes y en esta página.";
+      return;
+    }
+    badge.dataset.state = "open";
+    badge.textContent = `Postulaciones abiertas${st.junta.cierre ? ` · hasta el ${longDate(st.junta.cierre)}` : ""}`;
+    lead.textContent = "Llena el formulario con calma: el equipo lee cada postulación antes de las entrevistas.";
+    form.querySelectorAll<HTMLSelectElement>("[data-cargos]").forEach((sel) => {
+      st.junta.cargos.forEach((c) => sel.add(new Option(c, c)));
+    });
+    form.hidden = false;
+
+    const err = form.querySelector<HTMLElement>("[data-error]")!;
+    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      err.textContent = "";
+      if (!form.reportValidity()) return;
+      const data = formData(form);
+      if (data.cargo1 && data.cargo1 === data.cargo2) data.cargo2 = "";
+      const file = (form.elements.namedItem("cv") as HTMLInputElement).files?.[0];
+      if (file) {
+        if (file.type !== "application/pdf" || file.size > MAX) {
+          err.textContent = ERRORS.archivo;
+          return;
+        }
+        data.cv = { nombre: file.name, tipo: file.type, base64: await toBase64(file) };
+      }
+      data.tipo = "postulacion";
+      data.autoriza = (form.elements.namedItem("autoriza") as HTMLInputElement).checked;
+      btn.disabled = true;
+      btn.textContent = "Enviando…";
+      const r = await send(endpoint, data);
+      btn.disabled = false;
+      btn.textContent = "Enviar postulación";
+      if (!r.ok) {
+        err.textContent = ERRORS[r.error ?? "servidor"] ?? ERRORS.servidor;
+        return;
+      }
+      form.hidden = true;
+      box.querySelector<HTMLElement>("[data-done]")!.hidden = false;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+</script>

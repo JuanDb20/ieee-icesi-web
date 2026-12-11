@@ -1,0 +1,199 @@
+---
+/**
+ * Inscripción a la rama. Según la pestaña Config de la hoja:
+ *   convocatoria abierta  → formulario de inscripción completo
+ *   convocatoria cerrada  → formulario corto de "avísame cuando abra"
+ * Los envíos se guardan en el Drive de la cuenta IEEE (apps-script/README.md).
+ */
+import "../../styles/forms.css";
+import {
+  FORMS_ENDPOINT,
+  CHAPTER_OPTIONS,
+  COMMITTEE_OPTIONS,
+  IEEE_MEMBER_OPTIONS,
+  SOURCE_OPTIONS,
+} from "../../data/forms";
+---
+
+<div class="fx" id="inscripcion" data-endpoint={FORMS_ENDPOINT} data-signup>
+  <div class="fx-head">
+    <span class="fx-badge" data-badge>Consultando convocatoria…</span>
+    <h2 class="fx-title" data-title>Únete a IEEE Icesi</h2>
+    <p class="fx-lead" data-lead>Estamos revisando si la convocatoria está abierta.</p>
+  </div>
+
+  <noscript><p class="fx-off">Activa JavaScript para inscribirte, o escríbenos desde <a href="/contact">Contacto</a>.</p></noscript>
+
+  <!-- Inscripción (convocatoria abierta) -->
+  <form class="fx-form" data-form="inscripcion" hidden novalidate>
+    <label class="fx-hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="in-nombre">Nombre completo <span class="fx-req">*</span></label>
+        <input id="in-nombre" name="nombre" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="fx-field">
+        <label for="in-correo">Correo <span class="fx-req">*</span></label>
+        <input id="in-correo" name="correo" type="email" autocomplete="email" required placeholder="tucorreo@u.icesi.edu.co" />
+      </div>
+    </div>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="in-carrera">Carrera <span class="fx-req">*</span></label>
+        <input id="in-carrera" name="carrera" required maxlength="120" placeholder="Ej. Ingeniería de Sistemas" />
+      </div>
+      <div class="fx-row">
+        <div class="fx-field">
+          <label for="in-semestre">Semestre <span class="fx-req">*</span></label>
+          <input id="in-semestre" name="semestre" type="number" min="1" max="12" required inputmode="numeric" />
+        </div>
+        <div class="fx-field">
+          <label for="in-celular">Celular <small>(opcional)</small></label>
+          <input id="in-celular" name="celular" type="tel" autocomplete="tel" maxlength="30" />
+        </div>
+      </div>
+    </div>
+    <div class="fx-field">
+      <label for="in-ieee">¿Eres miembro IEEE? <span class="fx-req">*</span></label>
+      <select id="in-ieee" name="miembroIeee" required>
+        <option value="">Elige una opción</option>
+        {IEEE_MEMBER_OPTIONS.map((o) => <option>{o}</option>)}
+      </select>
+    </div>
+    <fieldset class="fx-field">
+      <legend>Capítulos que te interesan <small>(puedes elegir varios)</small></legend>
+      <div class="fx-checks">
+        {CHAPTER_OPTIONS.map((o) => <label class="fx-chip"><input type="checkbox" name="capitulos" value={o} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+    <fieldset class="fx-field">
+      <legend>Comités del Grupo General <small>(opcional)</small></legend>
+      <div class="fx-checks">
+        {COMMITTEE_OPTIONS.map((o) => <label class="fx-chip"><input type="checkbox" name="comites" value={o} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+    <div class="fx-field">
+      <label for="in-motivo">¿Por qué quieres entrar a IEEE Icesi? <span class="fx-req">*</span></label>
+      <textarea id="in-motivo" name="motivacion" required maxlength="3000"></textarea>
+    </div>
+    <div class="fx-field">
+      <label for="in-origen">¿Cómo nos conociste? <small>(opcional)</small></label>
+      <select id="in-origen" name="origen">
+        <option value="">Elige una opción</option>
+        {SOURCE_OPTIONS.map((o) => <option>{o}</option>)}
+      </select>
+    </div>
+    <label class="fx-consent">
+      <input type="checkbox" name="autoriza" required />
+      <span>Autorizo a la Rama Estudiantil IEEE Icesi a tratar mis datos para gestionar mi inscripción y contactarme, según la <a href="/privacidad" target="_blank">política de tratamiento de datos</a>. <span class="fx-req">*</span></span>
+    </label>
+    <p class="fx-error" data-error role="alert"></p>
+    <button class="fx-submit" type="submit">Enviar inscripción</button>
+  </form>
+
+  <!-- Avísame (convocatoria cerrada) -->
+  <form class="fx-form" data-form="interes" hidden novalidate>
+    <label class="fx-hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>
+    <div class="fx-row">
+      <div class="fx-field">
+        <label for="av-nombre">Nombre <span class="fx-req">*</span></label>
+        <input id="av-nombre" name="nombre" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="fx-field">
+        <label for="av-correo">Correo <span class="fx-req">*</span></label>
+        <input id="av-correo" name="correo" type="email" autocomplete="email" required placeholder="tucorreo@u.icesi.edu.co" />
+      </div>
+    </div>
+    <div class="fx-field">
+      <label for="av-carrera">Carrera <small>(opcional)</small></label>
+      <input id="av-carrera" name="carrera" maxlength="120" />
+    </div>
+    <fieldset class="fx-field">
+      <legend>¿Qué te interesa? <small>(opcional)</small></legend>
+      <div class="fx-checks">
+        {CHAPTER_OPTIONS.map((o) => <label class="fx-chip"><input type="checkbox" name="intereses" value={o} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+    <label class="fx-consent">
+      <input type="checkbox" name="autoriza" required />
+      <span>Autorizo a la Rama Estudiantil IEEE Icesi a guardar mi nombre y correo para avisarme cuando abra la convocatoria, según la <a href="/privacidad" target="_blank">política de tratamiento de datos</a>. <span class="fx-req">*</span></span>
+    </label>
+    <p class="fx-error" data-error role="alert"></p>
+    <button class="fx-submit" type="submit">Avísame cuando abra</button>
+  </form>
+
+  <div class="fx-done" data-done hidden role="status"></div>
+  <p class="fx-off" data-off hidden>
+    Las inscripciones abren pronto. Mientras tanto, síguenos en redes o escríbenos desde <a href="/contact">Contacto</a>.
+  </p>
+</div>
+
+<script>
+  import { getStatus, send, ERRORS, longDate, formData } from "../../scripts/forms";
+
+  document.querySelectorAll<HTMLElement>("[data-signup]").forEach(async (box) => {
+    const endpoint = box.dataset.endpoint ?? "";
+    const $ = <T extends Element>(s: string) => box.querySelector(s) as T;
+    const badge = $<HTMLElement>("[data-badge]");
+    const title = $<HTMLElement>("[data-title]");
+    const lead = $<HTMLElement>("[data-lead]");
+    const done = $<HTMLElement>("[data-done]");
+
+    const st = await getStatus(endpoint);
+    if (!st) {
+      badge.textContent = "Inscripciones próximamente";
+      lead.textContent = "";
+      $<HTMLElement>("[data-off]").hidden = false;
+      document.querySelectorAll<HTMLElement>("[data-conv-status]").forEach((el) => (el.textContent = "Inscripciones próximamente"));
+      return;
+    }
+    const open = st.miembros.abierta;
+    badge.dataset.state = open ? "open" : "closed";
+    badge.textContent = open
+      ? `Inscripciones abiertas${st.miembros.cierre ? ` · hasta el ${longDate(st.miembros.cierre)}` : ""}`
+      : `Inscripciones cerradas${st.miembros.texto ? ` · ${st.miembros.texto}` : ""}`;
+    title.textContent = open ? "Inscríbete a IEEE Icesi" : "Avísame cuando abra la convocatoria";
+    lead.textContent = open
+      ? "Cuéntanos quién eres y qué te interesa. Te escribiremos con los siguientes pasos."
+      : "Déjanos tu correo y te escribimos apenas abramos la convocatoria para entrar a la rama.";
+    document.querySelectorAll<HTMLElement>("[data-conv-status]").forEach((el) => {
+      el.textContent = badge.textContent;
+      const pill = el.closest<HTMLElement>(".status");
+      if (pill) pill.dataset.state = badge.dataset.state;
+    });
+
+    const form = $<HTMLFormElement>(`[data-form="${open ? "inscripcion" : "interes"}"]`);
+    form.hidden = false;
+    const err = form.querySelector<HTMLElement>("[data-error]")!;
+    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      err.textContent = "";
+      if (!form.reportValidity()) return;
+      if (form.dataset.form === "inscripcion" && !form.querySelector("input[name=capitulos]:checked")) {
+        err.textContent = "Elige al menos un capítulo (o «Aún no sé»).";
+        return;
+      }
+      const data = formData(form);
+      data.tipo = form.dataset.form;
+      data.autoriza = (form.elements.namedItem("autoriza") as HTMLInputElement).checked;
+      btn.disabled = true;
+      const label = btn.textContent;
+      btn.textContent = "Enviando…";
+      const r = await send(endpoint, data);
+      btn.disabled = false;
+      btn.textContent = label;
+      if (!r.ok) {
+        err.textContent = ERRORS[r.error ?? "servidor"] ?? ERRORS.servidor;
+        return;
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.innerHTML = open
+        ? "<strong>¡Inscripción recibida!</strong>Te llegará un correo de confirmación. El equipo te escribirá con los siguientes pasos."
+        : "<strong>¡Listo, estás en la lista!</strong>Te escribiremos apenas abra la convocatoria.";
+      done.focus?.();
+    });
+  });
+</script>
