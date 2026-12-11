@@ -29,6 +29,10 @@ const steps = [
           La junta directiva coordina los capítulos, los comités y los eventos de IEEE Icesi. Buscamos personas
           con ganas de construir, de cualquier carrera y semestre.
         </p>
+        <p class="pj-req">
+          <strong>Requisito:</strong> tener membresía IEEE activa. Si te postulas a un capítulo o grupo de afinidad,
+          también debes tener la membresía de esa sociedad (por ejemplo, Computer Society o WIE).
+        </p>
         <ol class="pj-steps">
           {steps.map((s, i) => (
             <li>
@@ -85,6 +89,16 @@ const steps = [
     max-width: 50ch;
     color: var(--hero-text-muted);
     line-height: 1.65;
+  }
+  .pj-req {
+    margin-top: 16px;
+    max-width: 50ch;
+    padding: 12px 14px;
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    background: color-mix(in srgb, #f59e0b 12%, transparent);
+    font-size: 14px;
+    line-height: 1.55;
   }
   .pj-steps {
     margin-top: 32px;
