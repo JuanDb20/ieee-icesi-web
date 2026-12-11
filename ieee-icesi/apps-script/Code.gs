@@ -15,6 +15,13 @@
  * mismo Drive. Nada de esto es público: solo quien tenga acceso a la hoja lo ve.
  *
  * Instalación: ver apps-script/README.md
+ *
+ * PERMISOS MÍNIMOS (definidos en appsscript.json):
+ *   • spreadsheets.currentonly → solo ESTA hoja, ninguna otra de tu Drive
+ *   • drive.file               → solo los archivos y carpetas que este script crea
+ *                                 (la carpeta de hojas de vida); no ve el resto de tu Drive
+ *   • script.send_mail         → enviar los correos de confirmación
+ *   • script.container.ui      → el menú "IEEE Icesi" dentro de la hoja
  */
 
 // ── Estructura de la hoja ─────────────────────────────────────
@@ -65,7 +72,6 @@ const REPLY_TO = "juanbalanta@ieee.org";
 function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const props = PropertiesService.getScriptProperties();
-  props.setProperty("SPREADSHEET_ID", ss.getId());
 
   let cfg = ss.getSheetByName(CONFIG_TAB);
   if (!cfg) {
@@ -82,12 +88,14 @@ function setup() {
   if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
 
   if (!props.getProperty("CV_FOLDER_ID")) {
-    const parent = DriveApp.getFileById(ss.getId()).getParents();
-    const where = parent.hasNext() ? parent.next() : DriveApp.getRootFolder();
-    const folder = where.createFolder("Postulaciones Junta — Hojas de vida");
+    // Con el permiso drive.file el script no puede ver otras carpetas, así que la
+    // crea en "Mi unidad". Después puedes moverla a "IEEE Icesi — Formularios".
+    const folder = DriveApp.createFolder("Postulaciones Junta — Hojas de vida");
     props.setProperty("CV_FOLDER_ID", folder.getId());
   }
-  SpreadsheetApp.getUi().alert("Listo. Ahora: Implementar → Nueva implementación → Aplicación web (ver README).");
+  SpreadsheetApp.getUi().alert(
+    "Listo. Se creó la carpeta 'Postulaciones Junta — Hojas de vida' en Mi unidad (puedes moverla a 'IEEE Icesi — Formularios').\n\nAhora: Implementar → Nueva implementación → Aplicación web."
+  );
 }
 
 function ensureTab_(ss, tab) {
@@ -101,8 +109,7 @@ function ensureTab_(ss, tab) {
 }
 
 function book_() {
-  const id = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
-  return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  return SpreadsheetApp.getActiveSpreadsheet();
 }
 
 // ── Configuración (pestaña Config) ────────────────────────────

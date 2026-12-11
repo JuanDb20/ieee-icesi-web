@@ -12,11 +12,16 @@ respuestas llegan a juanbalanta@ieee.org.
 1. Abre la hoja **"IEEE Icesi — Convocatorias"** (ya creada, con las pestañas listas)
    con la cuenta juandiegonacional11@gmail.com.
 2. En la hoja: **Extensiones → Apps Script**.
-3. Borra lo que haya en `Código.gs` y pega todo el contenido de `apps-script/Code.gs`. Guarda (Ctrl+S).
+3. Borra lo que haya en `Código.gs` y pega todo el contenido de `apps-script/Code.gs`.
+   Luego, en **⚙ Configuración del proyecto**, activa **"Mostrar el archivo de manifiesto
+   appsscript.json en el editor"**, vuelve al editor, abre `appsscript.json` y reemplaza
+   su contenido por el de `apps-script/appsscript.json`. Guarda (Ctrl+S).
+   Ese archivo limita los permisos: el script solo ve **esta hoja** y **los archivos
+   que él mismo crea** (la carpeta de hojas de vida), no el resto de tu Drive.
 4. Arriba, elige la función **`setup`** y dale **Ejecutar**. Google pedirá permisos
-   (hoja, Drive y enviar correos como tú): acéptalos. Se crean las pestañas
-   *Config, Inscripciones, Interesados, Postulaciones Junta* y la carpeta
-   *Postulaciones Junta — Hojas de vida*.
+   reducidos (esta hoja, archivos creados por la app, enviar correos y mostrar el menú):
+   acéptalos. Se crea la carpeta *Postulaciones Junta — Hojas de vida* en Mi unidad;
+   puedes moverla a *IEEE Icesi — Formularios*.
 5. **Implementar → Nueva implementación → ⚙ → Aplicación web**:
    - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier usuario** (o "Cualquier usuario, incluso anónimo")
