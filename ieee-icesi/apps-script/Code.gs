@@ -76,6 +76,12 @@ const UNITS = {
   cis: "Computational Intelligence Society",
 };
 
+/** Firma de los correos a postulantes e inscritos (imagen alojada en ieeeicesi.com). */
+const FIRMA_HTML =
+  '<br><br><img src="https://ieeeicesi.com/email/firma-jdbm.png" width="300" ' +
+  'alt="Juan Diego Balanta Molina — Elected Chair, IEEE ICESI 2026" ' +
+  'style="display:block;border:0;width:300px;max-width:100%;height:auto">';
+
 const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_TEXT = 3000;
 const TZ = "America/Bogota";
@@ -196,7 +202,7 @@ function doPost(e) {
         sh.appendRow([now, nombre, correo, clean_(d.carrera, 120), list_(d.intereses), auth, ""]);
       }
       mail_(correo, "Te avisaremos cuando abra la convocatoria · IEEE Icesi",
-        `Hola ${esc_(first_(nombre))},<br><br>Quedaste en la lista. Apenas abramos la convocatoria para entrar a IEEE Icesi te escribimos a este correo.<br><br>— Rama Estudiantil IEEE Icesi`);
+        `Hola ${esc_(first_(nombre))},<br><br>Quedaste en la lista. Apenas abramos la convocatoria para entrar a IEEE Icesi te escribimos a este correo.`);
       return json_({ ok: true });
     }
 
@@ -207,7 +213,7 @@ function doPost(e) {
         clean_(d.origen, 200), auth,
       ]);
       mail_(correo, "Recibimos tu inscripción · IEEE Icesi",
-        `Hola ${esc_(first_(nombre))},<br><br>¡Gracias por inscribirte a IEEE Icesi! El equipo revisará tu inscripción y te escribirá con los siguientes pasos y la bienvenida.<br><br>— Rama Estudiantil IEEE Icesi`);
+        `Hola ${esc_(first_(nombre))},<br><br>¡Gracias por inscribirte a IEEE Icesi! El equipo revisará tu inscripción y te escribirá con los siguientes pasos y la bienvenida.`);
       return json_({ ok: true });
     }
 
@@ -239,11 +245,11 @@ function doPost(e) {
       clean_(d.horas, 20), clean_(d.enlaces, 500), cvUrl, auth,
     ]);
     mail_(correo, "Recibimos tu postulación a la junta · IEEE Icesi",
-      `Hola ${esc_(first_(nombre))},<br><br>Recibimos tu postulación al cargo de <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>. El equipo la revisará y te contactará para los siguientes pasos.<br><br>— Rama Estudiantil IEEE Icesi`);
+      `Hola ${esc_(first_(nombre))},<br><br>Recibimos tu postulación al cargo de <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>. El equipo la revisará y te contactará para los siguientes pasos.`);
     const avisos = String(config_().correos_aviso || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (avisos.length) {
       mail_(avisos.join(","), `Nueva postulación: ${nombre} → ${cargo1} (${unidadNombre})`,
-        `${esc_(nombre)} (${esc_(correo)}) se postuló a <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>.<br>Ver todas: ${book_().getUrl()}`);
+        `${esc_(nombre)} (${esc_(correo)}) se postuló a <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>.<br>Ver todas: ${book_().getUrl()}`, false);
     }
     return json_({ ok: true });
   } catch (err) {
@@ -267,7 +273,7 @@ function avisarInteresados() {
   const stamp = Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd HH:mm");
   pending.forEach(({ r, i }) => {
     mail_(r[2], "¡Abrió la convocatoria de IEEE Icesi!",
-      `Hola ${esc_(first_(r[1]))},<br><br>Nos pediste que te avisáramos: la convocatoria para entrar a IEEE Icesi ya está abierta.<br><br><a href="${link}">Inscríbete aquí</a><br><br>— Rama Estudiantil IEEE Icesi`);
+      `Hola ${esc_(first_(r[1]))},<br><br>Nos pediste que te avisáramos: la convocatoria para entrar a IEEE Icesi ya está abierta.<br><br><a href="${link}">Inscríbete aquí</a>`);
     sh.getRange(i + 2, 7).setValue(stamp);
   });
   console.log(`Listo: se avisó a ${pending.length} personas.`);
@@ -303,9 +309,10 @@ function esc_(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-function mail_(to, subject, html) {
+function mail_(to, subject, html, conFirma) {
   try {
-    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: "IEEE Icesi" });
+    const body = conFirma === false ? html : html + FIRMA_HTML;
+    MailApp.sendEmail({ to: to, subject: subject, htmlBody: body, name: "IEEE Icesi" });
   } catch (err) {
     console.error("Correo no enviado a " + to + ": " + err);
   }
