@@ -1,0 +1,123 @@
+---
+/**
+ * /postulaciones — Llamado a postulantes para la junta directiva.
+ * Abrir/cerrar y la lista de cargos se manejan en la pestaña Config de la hoja
+ * "IEEE Icesi — Convocatorias" (apps-script/README.md).
+ */
+import Layout from "../layouts/Layout.astro";
+import BoardApplication from "../components/forms/BoardApplication.astro";
+
+const steps = [
+  { t: "Te postulas", d: "Llenas el formulario de esta página antes de la fecha de cierre." },
+  { t: "Revisamos", d: "La junta actual y el consejero leen cada postulación." },
+  { t: "Entrevista", d: "Te escribimos para una conversación corta sobre tu propuesta." },
+  { t: "Empalme", d: "Quienes queden elegidos trabajan con la junta saliente antes de asumir." },
+];
+---
+
+<Layout
+  title="Postulaciones a la junta directiva"
+  description="Postúlate a un cargo de la junta directiva de la Rama Estudiantil IEEE Icesi."
+>
+  <section class="pj">
+    <div class="mx-auto grid max-w-screen-xl gap-12 px-6 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:px-12">
+      <div class="pj-side">
+        <p class="pj-kicker">Junta directiva</p>
+        <h1 class="pj-h1">Lidera la rama el próximo periodo.</h1>
+        <p class="pj-lead">
+          La junta directiva coordina los capítulos, los comités y los eventos de IEEE Icesi. Buscamos personas
+          con ganas de construir, de cualquier carrera y semestre.
+        </p>
+        <ol class="pj-steps">
+          {steps.map((s, i) => (
+            <li>
+              <span>{i + 1}</span>
+              <div><h2>{s.t}</h2><p>{s.d}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="pj-more">
+          ¿Quieres saber qué hace cada cargo? Mira la <a href="/comites/junta-directiva">junta actual</a> o
+          escríbenos desde <a href="/contact">Contacto</a>.
+        </p>
+      </div>
+      <BoardApplication />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .pj {
+    background: var(--hero-bg);
+    color: var(--hero-text);
+  }
+  .pj-side {
+    align-self: start;
+  }
+  @media (min-width: 1024px) {
+    .pj-side {
+      position: sticky;
+      top: 110px;
+    }
+  }
+  .pj-kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .pj-h1 {
+    margin-top: 10px;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.06;
+  }
+  .pj-lead {
+    margin-top: 16px;
+    max-width: 50ch;
+    color: var(--hero-text-muted);
+    line-height: 1.65;
+  }
+  .pj-steps {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pj-steps li {
+    display: flex;
+    gap: 14px;
+  }
+  .pj-steps span {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--color-ieee-blue, #00629b);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .pj-steps h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+  }
+  .pj-steps p {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .pj-more {
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--hero-text-muted);
+  }
+  .pj-more a {
+    color: var(--brand-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>
