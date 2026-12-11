@@ -43,7 +43,7 @@ const TABS = {
     name: "Postulaciones Junta",
     headers: [
       "Fecha", "Nombre", "Correo", "Celular", "Código estudiantil", "Carrera", "Semestre",
-      "Miembro IEEE", "Cargo (1.ª opción)", "Cargo (2.ª opción)", "Experiencia",
+      "Miembro IEEE", "Unidad", "Cargo (1.ª opción)", "Cargo (2.ª opción)", "Experiencia",
       "Motivación", "Propuesta de trabajo", "Horas por semana", "Enlaces",
       "Hoja de vida", "Autorizó tratamiento de datos",
     ],
@@ -58,10 +58,23 @@ const DEFAULT_CONFIG = [
   ["convocatoria_miembros_texto", "", "Opcional. Texto corto que ve la gente cuando está cerrada (ej. 'Vuelven en febrero 2027')."],
   ["postulaciones_junta", "cerrada", "Escribe: abierta o cerrada."],
   ["postulaciones_junta_cierre", "", "Opcional. Fecha en que se cierran solas (ej. 2027-01-20)."],
-  ["cargos_junta", "Presidencia, Vicepresidencia, Secretaría, Tesorería, Webmaster, Líder de Comunidad y Alianzas, Líder de Innovación y Desarrollo, Líder de Marketing e Identidad", "Cargos abiertos, separados por coma. Es lo que aparece en la lista de la web."],
+  ["cargos_rama", "Presidencia, Webmaster", "Cargos abiertos en la Rama (Grupo General), separados por coma. Vacío = no abre."],
+  ["cargos_cs", "Presidencia", "Cargos abiertos en Computer Society. Vacío = no abre."],
+  ["cargos_comsoc", "Presidencia", "Cargos abiertos en ComSoc. Vacío = no abre."],
+  ["cargos_wie", "Presidencia, Vicepresidencia, Tesorería, Secretaría", "Cargos abiertos en WIE. Vacío = no abre."],
+  ["cargos_cis", "Presidencia, Vicepresidencia, Tesorería, Secretaría", "Cargos abiertos en CIS. Vacío = no abre."],
   ["correos_aviso", "juanbalanta@ieee.org", "Quién recibe un correo por cada postulación (separados por coma)."],
   ["url_unete", "https://ieeeicesi.com/join-us/#inscripcion", "Enlace que va en el correo a los interesados."],
 ];
+
+/** Unidades que pueden abrir cargos (clave en Config: cargos_<slug>). */
+const UNITS = {
+  rama: "Rama Estudiantil IEEE Icesi",
+  cs: "Computer Society",
+  comsoc: "Communications Society",
+  wie: "Women in Engineering",
+  cis: "Computational Intelligence Society",
+};
 
 const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_TEXT = 3000;
@@ -142,7 +155,9 @@ function status_() {
     junta: {
       abierta: isOpen_(c.postulaciones_junta, c.postulaciones_junta_cierre),
       cierre: fmtDate_(c.postulaciones_junta_cierre),
-      cargos: String(c.cargos_junta || "").split(",").map((s) => s.trim()).filter(Boolean),
+      unidades: Object.keys(UNITS)
+        .map((slug) => ({ slug: slug, cargos: String(c["cargos_" + slug] || "").split(",").map((s) => s.trim()).filter(Boolean) }))
+        .filter((u) => u.cargos.length),
     },
   };
 }
@@ -197,15 +212,19 @@ function doPost(e) {
     }
 
     // postulación a la junta
+    const unidad = st.junta.unidades.filter((u) => u.slug === String(d.unidad))[0];
     const cargo1 = clean_(d.cargo1, 120);
-    if (st.junta.cargos.length && st.junta.cargos.indexOf(cargo1) === -1) return json_({ ok: false, error: "cargo" });
+    const cargo2 = clean_(d.cargo2, 120);
+    if (!unidad || unidad.cargos.indexOf(cargo1) === -1) return json_({ ok: false, error: "cargo" });
+    if (cargo2 && (cargo2 === cargo1 || unidad.cargos.indexOf(cargo2) === -1)) return json_({ ok: false, error: "cargo" });
+    const unidadNombre = UNITS[unidad.slug];
     let cvUrl = "";
     if (d.cv && d.cv.base64) {
       const bytes = Utilities.base64Decode(String(d.cv.base64));
       if (bytes.length > MAX_CV_BYTES) return json_({ ok: false, error: "archivo" });
       if (String(d.cv.tipo) !== "application/pdf") return json_({ ok: false, error: "archivo" });
       const folderId = PropertiesService.getScriptProperties().getProperty("CV_FOLDER_ID");
-      const name = `${now.slice(0, 10)} — ${nombre} — ${cargo1}.pdf`.replace(/[\\/:*?"<>|]/g, "-");
+      const name = `${now.slice(0, 10)} — ${unidad.slug.toUpperCase()} — ${nombre} — ${cargo1}.pdf`.replace(/[\\/:*?"<>|]/g, "-");
       const file = Drive.Files.create(
         { name: name, parents: [folderId], mimeType: "application/pdf" },
         Utilities.newBlob(bytes, "application/pdf", name),
@@ -215,16 +234,16 @@ function doPost(e) {
     }
     sh.appendRow([
       now, nombre, correo, txt_(d.celular, 30), txt_(d.codigo, 20), clean_(d.carrera, 120),
-      clean_(d.semestre, 10), clean_(d.miembroIeee, 40), cargo1, clean_(d.cargo2, 120),
+      clean_(d.semestre, 10), clean_(d.miembroIeee, 40), unidadNombre, cargo1, cargo2,
       clean_(d.experiencia, MAX_TEXT), clean_(d.motivacion, MAX_TEXT), clean_(d.propuesta, MAX_TEXT),
       clean_(d.horas, 20), clean_(d.enlaces, 500), cvUrl, auth,
     ]);
     mail_(correo, "Recibimos tu postulación a la junta · IEEE Icesi",
-      `Hola ${esc_(first_(nombre))},<br><br>Recibimos tu postulación al cargo de <b>${esc_(cargo1)}</b>. El equipo la revisará y te contactará para los siguientes pasos.<br><br>— Rama Estudiantil IEEE Icesi`);
+      `Hola ${esc_(first_(nombre))},<br><br>Recibimos tu postulación al cargo de <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>. El equipo la revisará y te contactará para los siguientes pasos.<br><br>— Rama Estudiantil IEEE Icesi`);
     const avisos = String(config_().correos_aviso || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (avisos.length) {
-      mail_(avisos.join(","), `Nueva postulación: ${nombre} → ${cargo1}`,
-        `${esc_(nombre)} (${esc_(correo)}) se postuló a <b>${esc_(cargo1)}</b>.<br>Ver todas: ${book_().getUrl()}`);
+      mail_(avisos.join(","), `Nueva postulación: ${nombre} → ${cargo1} (${unidadNombre})`,
+        `${esc_(nombre)} (${esc_(correo)}) se postuló a <b>${esc_(cargo1)}</b> en <b>${esc_(unidadNombre)}</b>.<br>Ver todas: ${book_().getUrl()}`);
     }
     return json_({ ok: true });
   } catch (err) {

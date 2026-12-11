@@ -5,13 +5,24 @@
  * cargos_junta. La hoja de vida (PDF) queda en una carpeta privada del Drive IEEE.
  */
 import "../../styles/forms.css";
-import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/forms";
+import { Image } from "astro:assets";
+import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS, BOARD_UNITS } from "../../data/forms";
 ---
 
-<div class="fx" id="postulacion" data-endpoint={FORMS_ENDPOINT} data-board>
+<div class="fx bx" id="postulacion" data-endpoint={FORMS_ENDPOINT} data-board>
   <div class="fx-head">
     <span class="fx-badge" data-badge>Consultando convocatoria…</span>
-    <h2 class="fx-title">Postúlate a la junta directiva</h2>
+    <div class="bx-title">
+      <h2 class="fx-title">Postúlate a la junta directiva</h2>
+      <span class="bx-logo" data-logo hidden>
+        {BOARD_UNITS.map((u) => (
+          <span data-logo-for={u.slug} hidden>
+            <Image class="bx-logo-l" src={u.logo} alt={u.name} height={56} />
+            <Image class="bx-logo-d" src={u.logoDark} alt="" height={56} />
+          </span>
+        ))}
+      </span>
+    </div>
     <p class="fx-lead" data-lead>Estamos revisando si las postulaciones están abiertas.</p>
   </div>
 
@@ -19,6 +30,27 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
 
   <form class="fx-form" data-form="postulacion" hidden novalidate>
     <label class="fx-hp" aria-hidden="true">Empresa <input name="empresa" tabindex="-1" autocomplete="off" /></label>
+    <fieldset class="fx-field">
+      <legend>1. ¿A qué junta te postulas? <span class="fx-req">*</span></legend>
+      <div class="bx-units">
+        {BOARD_UNITS.map((u) => (
+          <label class="bx-unit" data-unit-card={u.slug} hidden style={`--c:${u.color};--cd:${u.colorDark}`}>
+            <input type="radio" name="unidad" value={u.slug} required />
+            <span class="bx-unit-logo">
+              <Image class="bx-logo-l" src={u.mark} alt="" height={80} />
+              <Image class="bx-logo-d" src={u.markDark} alt="" height={80} />
+            </span>
+            <span class="bx-unit-txt">
+              <strong>{u.name}</strong>
+              <small>{u.note}</small>
+              <em data-cargos-of={u.slug}></em>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="bx-rest" data-rest hidden>
+    <p class="bx-step">2. Tus datos y tu propuesta</p>
     <div class="fx-row">
       <div class="fx-field">
         <label for="po-nombre">Nombre completo <span class="fx-req">*</span></label>
@@ -101,6 +133,7 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
     </label>
     <p class="fx-error" data-error role="alert"></p>
     <button class="fx-submit" type="submit">Enviar postulación</button>
+    </div>
   </form>
 
   <div class="fx-done" data-done hidden role="status">
@@ -130,6 +163,13 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
     const form = box.querySelector<HTMLFormElement>("form")!;
 
     const st = await getStatus(endpoint);
+    if (st?.junta.abierta && !st.junta.unidades?.length) {
+      badge.textContent = "Postulaciones abiertas";
+      lead.textContent = "";
+      off.hidden = false;
+      off.textContent = "Estamos actualizando los cargos disponibles. Vuelve en unos minutos.";
+      return;
+    }
     if (!st || !st.junta.abierta) {
       badge.dataset.state = "closed";
       badge.textContent = "Postulaciones cerradas";
@@ -141,11 +181,42 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
     }
     badge.dataset.state = "open";
     badge.textContent = `Postulaciones abiertas${st.junta.cierre ? ` · hasta el ${longDate(st.junta.cierre)}` : ""}`;
-    lead.textContent = "Llena el formulario con calma: el equipo lee cada postulación antes de las entrevistas.";
-    form.querySelectorAll<HTMLSelectElement>("[data-cargos]").forEach((sel) => {
-      st.junta.cargos.forEach((c) => sel.add(new Option(c, c)));
+    lead.textContent = "Primero elige la junta a la que te postulas: la rama o uno de sus capítulos.";
+    const units = new Map((st.junta.unidades ?? []).map((u) => [u.slug, u.cargos]));
+    box.querySelectorAll<HTMLElement>("[data-unit-card]").forEach((card) => {
+      const cargos = units.get(card.dataset.unitCard!);
+      card.hidden = !cargos;
+      if (cargos) card.querySelector<HTMLElement>("[data-cargos-of]")!.textContent = `Abre: ${cargos.join(", ")}`;
     });
     form.hidden = false;
+
+    const rest = box.querySelector<HTMLElement>("[data-rest]")!;
+    const logoWrap = box.querySelector<HTMLElement>("[data-logo]")!;
+    const sel1 = form.elements.namedItem("cargo1") as HTMLSelectElement;
+    const sel2 = form.elements.namedItem("cargo2") as HTMLSelectElement;
+    form.querySelectorAll<HTMLInputElement>("input[name=unidad]").forEach((radio) =>
+      radio.addEventListener("change", () => {
+        const slug = radio.value;
+        const card = radio.closest<HTMLElement>("[data-unit-card]")!;
+        box.dataset.unit = slug;
+        box.style.setProperty("--u", card.style.getPropertyValue("--c"));
+        box.style.setProperty("--ud", card.style.getPropertyValue("--cd"));
+        document.documentElement.style.setProperty("--pj-u", card.style.getPropertyValue("--c"));
+        document.documentElement.style.setProperty("--pj-ud", card.style.getPropertyValue("--cd"));
+        logoWrap.hidden = false;
+        logoWrap.querySelectorAll<HTMLElement>("[data-logo-for]").forEach((l) => (l.hidden = l.dataset.logoFor !== slug));
+        const cargos = units.get(slug) ?? [];
+        sel1.length = 1;
+        sel2.length = 1;
+        cargos.forEach((c) => {
+          sel1.add(new Option(c, c));
+          sel2.add(new Option(c, c));
+        });
+        if (cargos.length === 1) sel1.value = cargos[0];
+        sel2.closest<HTMLElement>(".fx-field")!.hidden = cargos.length < 2;
+        rest.hidden = false;
+      }),
+    );
 
     const err = form.querySelector<HTMLElement>("[data-error]")!;
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
@@ -162,6 +233,10 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
           return;
         }
         data.cv = { nombre: file.name, tipo: file.type, base64: await toBase64(file) };
+      }
+      if (!data.unidad) {
+        err.textContent = "Elige la junta a la que te postulas.";
+        return;
       }
       data.tipo = "postulacion";
       data.autoriza = (form.elements.namedItem("autoriza") as HTMLInputElement).checked;
@@ -180,3 +255,152 @@ import { FORMS_ENDPOINT, IEEE_MEMBER_OPTIONS, HOURS_OPTIONS } from "../../data/f
     });
   });
 </script>
+
+<style>
+  .bx {
+    --u: var(--color-ieee-blue, #00629b);
+    --ud: #4fa3d9;
+    --uc: var(--u);
+    border-top: 6px solid var(--uc);
+    transition: border-color 0.3s;
+  }
+  :global([data-theme="dark"]) .bx {
+    --uc: var(--ud);
+  }
+  .bx-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .bx-logo :global(img) {
+    height: 48px;
+    width: auto;
+  }
+  .bx-logo-d {
+    display: none;
+  }
+  :global([data-theme="dark"]) .bx :global(.bx-logo-l) {
+    display: none;
+  }
+  :global([data-theme="dark"]) .bx :global(.bx-logo-d) {
+    display: inline;
+  }
+  .bx-units {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  .bx-unit {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid color-mix(in srgb, var(--hero-text) 14%, transparent);
+    background: var(--hero-bg);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .bx-unit[hidden] {
+    display: none;
+  }
+  .bx-unit:hover {
+    border-color: var(--c);
+  }
+  .bx-unit input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .bx-unit:has(input:checked) {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, var(--hero-bg));
+  }
+  :global([data-theme="dark"]) .bx-unit:has(input:checked),
+  :global([data-theme="dark"]) .bx-unit:hover {
+    border-color: var(--cd);
+  }
+  .bx-unit:has(input:focus-visible) {
+    outline: 2px solid var(--c);
+    outline-offset: 2px;
+  }
+  .bx-unit-logo {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 46px;
+  }
+  .bx-unit-logo :global(img) {
+    max-width: 72px;
+    max-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .bx-unit-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .bx-unit-txt strong {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .bx-unit-txt small {
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .bx-unit-txt em {
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--c);
+  }
+  :global([data-theme="dark"]) .bx-unit-txt em {
+    color: var(--cd);
+  }
+  .bx-rest {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bx-rest[hidden] {
+    display: none;
+  }
+  .bx-step {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .bx .fx-badge[data-state="open"] {
+    background: color-mix(in srgb, var(--uc) 14%, transparent);
+    color: var(--uc);
+  }
+  .bx :global(.fx-submit) {
+    background: var(--uc);
+  }
+  .bx :global(.fx-submit:hover) {
+    filter: brightness(0.92);
+    background: var(--uc);
+  }
+  .bx :global(.fx-field input:focus),
+  .bx :global(.fx-field textarea:focus),
+  .bx :global(.fx-field select:focus) {
+    border-color: var(--uc);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--uc) 22%, transparent);
+  }
+  .bx :global(.fx-consent input) {
+    accent-color: var(--uc);
+  }
+  .bx[data-unit="cs"] :global(.fx-submit) {
+    color: #1a1a1a;
+  }
+  :global([data-theme="dark"]) .bx[data-unit] :global(.fx-submit) {
+    color: #10131a;
+  }
+</style>
