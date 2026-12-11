@@ -18,6 +18,9 @@ import { FORMS_ENDPOINT } from "../data/forms";
 
   const bar = document.querySelector<HTMLElement>(".cvb");
   const KEY = "convocatorias-bar-cerrada";
+  // La barra solo anuncia lo que esté aquí en true. La convocatoria de junta sigue
+  // abierta en /postulaciones aunque no se anuncie en la barra.
+  const ANUNCIAR = { junta: false, miembros: true };
   const closed = () => {
     try {
       return sessionStorage.getItem(KEY) === "1";
@@ -30,12 +33,12 @@ import { FORMS_ENDPOINT } from "../data/forms";
       if (!st) return;
       const here = location.pathname.replace(/\/$/, "");
       const parts: string[] = [];
-      if (st.junta.abierta && here !== "/postulaciones") {
+      if (ANUNCIAR.junta && st.junta.abierta && here !== "/postulaciones") {
         parts.push(
           `Postulaciones a la junta abiertas${st.junta.cierre ? ` hasta el ${longDate(st.junta.cierre).replace(/ de \d{4}$/, "")}` : ""} · <a href="/postulaciones">Postúlate</a>`,
         );
       }
-      if (st.miembros.abierta && here !== "/join-us") {
+      if (ANUNCIAR.miembros && st.miembros.abierta && here !== "/join-us") {
         parts.push(`Inscripciones a la rama abiertas · <a href="/join-us#inscripcion">Únete</a>`);
       }
       if (!parts.length) return;
