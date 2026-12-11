@@ -152,7 +152,7 @@ export const team: TeamMember[] = [
     ieeeMember: true,
     board: true,
     committees: ["innovacion-desarrollo"],
-    chapters: [{ slug: "cs", role: "Presidente" }, "comsoc", "pes", "wie"],
+    chapters: [{ slug: "cs", role: "Presidente" }, "comsoc", "pes", "wie", "cis"],
   },
   {
     id: "vicepresidente-2026",
@@ -173,6 +173,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/aosejo/",
     board: true,
     chapters: ["cs"],
+    ieeeMember: true,
   },
   {
     id: "tesorero-2026",
@@ -198,6 +199,7 @@ export const team: TeamMember[] = [
       { slug: "cs", role: "WebMaster" },
     ],
     committees: [{ slug: "marketing-identidad", role: "WebMaster" }],
+    ieeeMember: true,
   },
 
   // ── Coordinadores de capítulos ──
@@ -217,6 +219,7 @@ export const team: TeamMember[] = [
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: ["aes", "cis", "wie"],
+    ieeeMember: true,
   },
   {
     id: "david-esteban-dulce",
@@ -226,6 +229,7 @@ export const team: TeamMember[] = [
     website: "https://ddulce.app",
     role: "Miembro",
     chapters: ["comsoc", "wie"],
+    ieeeMember: true,
   },
   {
     id: "nicolas-javier-salazar-echeverry",
@@ -239,12 +243,14 @@ export const team: TeamMember[] = [
     name: "Isabella Hernández",
     role: "Miembro",
     chapters: ["wie"],
+    ieeeMember: true,
   },
   {
     id: "felipe-rojas-prado",
     name: "Felipe Rojas Prado",
     role: "Miembro",
     chapters: ["comsoc"],
+    ieeeMember: true,
   },
   {
     id: "sara-lucia-diaz-puerta",
@@ -253,6 +259,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/saraluciadiazpuerta/",
     role: "Miembro",
     chapters: ["comsoc"],
+    ieeeMember: true,
   },
   {
     id: "oscar-stiven-munoz-ramirez",
@@ -262,6 +269,7 @@ export const team: TeamMember[] = [
     github: "https://github.com/OscarMURA",
     role: "Miembro",
     chapters: ["wie"],
+    ieeeMember: true,
   },
   {
     id: "manuela-marin-millan",
@@ -270,6 +278,7 @@ export const team: TeamMember[] = [
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     chapters: [{ slug: "cis", role: "Presidenta" }],
+    ieeeMember: true,
   },
   {
     id: "jose-david-rodriguez-pinilla",
@@ -278,8 +287,9 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/jose-david-rodriguez-pinilla-b0752526b/",
     website: "https://josed235.github.io/",
     role: "Miembro",
-    chapters: ["aes", "cs", "comsoc"],
+    chapters: ["aes", "cs", "comsoc", "wie"],
     committees: ["innovacion-desarrollo"],
+    ieeeMember: true,
   },
   {
     id: "samuel-barona",
@@ -287,7 +297,8 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/samuel-barona-network-cloud/",
     career: "Ingeniería Telemática",
     role: "Miembro",
-    chapters: ["cs", { slug: "comsoc", role: "Presidente" }, "wie"],
+    chapters: ["cs", { slug: "comsoc", role: "Presidente" }, "wie", "cis", "pes"],
+    ieeeMember: true,
   },
   {
     id: "isabella-londono",
@@ -296,6 +307,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/isabella-londo%C3%B1o-lerma-b8b099393/",
     role: "Miembro",
     chapters: ["pes"],
+    ieeeMember: true,
   },
   {
     id: "sara-sofia-bedoya",
@@ -303,6 +315,7 @@ export const team: TeamMember[] = [
     career: "Ingeniería en Energía Inteligente",
     role: "Miembro",
     chapters: [{ slug: "pes", role: "Presidenta" }],
+    ieeeMember: true,
   },
   {
     id: "maria-camila-munoz",
@@ -310,6 +323,7 @@ export const team: TeamMember[] = [
     career: "Ingeniería en Energía Inteligente",
     role: "Miembro",
     chapters: ["pes"],
+    ieeeMember: true,
   },
   {
     id: "nicolas-diaz-higuera",
@@ -317,6 +331,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/nicolas-diaz-higuera-7248b3327/",
     role: "Miembro",
     chapters: ["pes"],
+    ieeeMember: true,
   },
   {
     id: "juan-david-maldonado",
@@ -325,6 +340,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/juan-david-maldonado-c%C3%B3rdoba-9b9289202/",
     role: "Miembro",
     chapters: ["pes"],
+    ieeeMember: true,
   },
   {
     id: "luis-zambrano",
@@ -333,18 +349,21 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/luis-miguel-zambrano-22910927b/",
     role: "Miembro",
     chapters: ["pes"],
+    ieeeMember: true,
   },
   {
     id: "john-maurice-hortua",
     name: "John Maurice Hortúa",
     role: "Miembro",
     chapters: ["cs", "cis"],
+    ieeeMember: true,
   },
   {
     id: "juan-correa",
     name: "Juan Correa",
     role: "Miembro",
     chapters: ["comsoc", "pes"],
+    ieeeMember: true,
   },
   {
     id: "sara-castrillon-roldan",
@@ -352,7 +371,8 @@ export const team: TeamMember[] = [
     career: "Ingeniería en Energía Inteligente",
     linkedin: "https://www.linkedin.com/in/saracroldan/",
     role: "Miembro",
-    chapters: ["pes"],
+    chapters: ["pes", "wie"],
+    ieeeMember: true,
   },
   {
     id: "gabriela-mosquera-morales",
@@ -360,8 +380,9 @@ export const team: TeamMember[] = [
     career: "Ingeniería en Energía Inteligente",
     linkedin: "https://www.linkedin.com/in/gabriela-mosquera-3870443b9/",
     role: "Miembro",
-    chapters: ["pes"],
+    chapters: ["pes", "wie"],
     committees: ["innovacion-desarrollo"],
+    ieeeMember: true,
   },
   {
     id: "faiber-stiven-piedrahita",
@@ -370,6 +391,8 @@ export const team: TeamMember[] = [
     career: "Ingeniería de Sistemas",
     role: "Miembro",
     committees: [{ slug: "comunidad-alianzas", role: "Event Owner" }],
+    chapters: ["cs", "cis"],
+    ieeeMember: true,
   },
   {
     id: "maria-del-mar-villada",
@@ -383,6 +406,7 @@ export const team: TeamMember[] = [
     name: "Alejandro Rendón Garzón",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "esteban-gaviria-zambrano",
@@ -392,18 +416,21 @@ export const team: TeamMember[] = [
     website: "https://estebangzam.github.io/ai",
     role: "Miembro",
     chapters: ["cs"],
+    ieeeMember: true,
   },
   {
     id: "alejandro-perez-garcia",
     name: "Alejandro Pérez García",
     role: "Miembro",
     chapters: ["cs"],
+    ieeeMember: true,
   },
   {
     id: "ana-sofia-henao",
     name: "Ana Sofía Henao",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "juan-manuel-casanova",
@@ -412,6 +439,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/juan-manuel-casanova/",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "fredy-alejandro-cifuentes-perez",
@@ -420,6 +448,7 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/fredy-alejandro-cifuentes-/",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "andres-felipe-rivas-ospina",
@@ -429,12 +458,14 @@ export const team: TeamMember[] = [
     github: "https://github.com/MekiahxAndres",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "miguel-perez",
     name: "Miguel Pérez",
     role: "Miembro",
     chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "catalina-aguirre-arroyo",
@@ -443,12 +474,14 @@ export const team: TeamMember[] = [
     career: "Biología",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Presidenta" }],
+    ieeeMember: true,
   },
   {
     id: "carol-andrea-mosquera",
     name: "Carol Andrea Mosquera",
     role: "Miembro",
     chapters: ["comsoc"],
+    ieeeMember: true,
   },
   {
     id: "isabella-cuervo-vargas",
@@ -458,6 +491,7 @@ export const team: TeamMember[] = [
     website: "https://himalayas.app/@isabellacuervovargas",
     role: "Miembro",
     chapters: ["cs", "wie"],
+    ieeeMember: true,
   },
   {
     id: "luis-felipe-cadena-cortes",
@@ -467,6 +501,7 @@ export const team: TeamMember[] = [
     role: "Miembro",
     chapters: ["cs", "wie"],
     committees: [{ slug: "marketing-identidad", role: "Líder" }],
+    ieeeMember: true,
   },
   {
     id: "melissa-dayana-mora-ballesteros",
@@ -475,12 +510,14 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/melissa-mora-ballesteros/",
     role: "Miembro",
     chapters: ["wie"],
+    ieeeMember: true,
   },
   {
     id: "diana-isabella-ramirez-caracas",
     name: "Diana Isabella Ramírez Caracas",
     role: "Miembro",
     chapters: [{ slug: "wie", role: "Vicepresidenta" }],
+    ieeeMember: true,
   },
   {
     id: "natalia-delgado",
@@ -508,6 +545,8 @@ export const team: TeamMember[] = [
     name: "Juana Mercado",
     role: "Miembro",
     committees: ["comunidad-alianzas"],
+    chapters: ["cs", "comsoc", "cis", "wie"],
+    ieeeMember: true,
   },
   {
     id: "miguel-pabon",
@@ -520,6 +559,8 @@ export const team: TeamMember[] = [
     name: "Pablo De Francisco",
     role: "Miembro",
     committees: ["comunidad-alianzas"],
+    chapters: ["cs", "comsoc"],
+    ieeeMember: true,
   },
   {
     id: "valeria-piza",
@@ -528,6 +569,8 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/valeria-piza-saavedra/",
     role: "Miembro",
     committees: ["comunidad-alianzas"],
+    chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "andres-felipe-valencia",
@@ -541,6 +584,8 @@ export const team: TeamMember[] = [
     name: "Edisson David Ramírez Guevara",
     role: "Miembro",
     committees: ["innovacion-desarrollo"],
+    chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "miguel-correa",
@@ -555,6 +600,8 @@ export const team: TeamMember[] = [
     name: "Jerónimo Millán",
     role: "Miembro",
     committees: ["innovacion-desarrollo"],
+    chapters: ["cis"],
+    ieeeMember: true,
   },
   {
     id: "andres-felipe-diaz",
@@ -577,5 +624,26 @@ export const team: TeamMember[] = [
     linkedin: "https://www.linkedin.com/in/mar%C3%ADa-jose-g%C3%B3mez-vargas-a56b5033a/",
     role: "Miembro",
     committees: ["marketing-identidad"],
+  },
+  {
+    id: "sebastian-jimenez",
+    name: "Sebastián Jiménez",
+    role: "Miembro",
+    ieeeMember: true,
+    chapters: ["comsoc", "cis", "wie"],
+  },
+  {
+    id: "maria-juliana-nino-galvis",
+    name: "María Juliana Niño Galvis",
+    role: "Miembro",
+    ieeeMember: true,
+    chapters: ["cis"],
+  },
+  {
+    id: "maria-alejandra-galve",
+    name: "María Alejandra Galve",
+    role: "Miembro",
+    ieeeMember: true,
+    chapters: ["pes"],
   },
 ];
