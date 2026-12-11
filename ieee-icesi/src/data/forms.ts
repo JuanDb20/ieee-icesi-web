@@ -16,6 +16,10 @@ import cisColor from "../assets/brand/icesi/cis-color.png";
 import cisMark from "../assets/brand/icesi/cis-mark-color.png";
 import cisMarkW from "../assets/brand/icesi/cis-mark-blanco.png";
 import cisWhite from "../assets/brand/icesi/cis-blanco.png";
+import pesMark from "../assets/brand/icesi/pes-mark-color.png";
+import pesMarkW from "../assets/brand/icesi/pes-mark-blanco.png";
+import aesMark from "../assets/brand/icesi/aes-mark-color.png";
+import aesMarkW from "../assets/brand/icesi/aes-mark-blanco.png";
 
 // ============================================
 // FORMULARIOS — IEEE ICESI
@@ -39,6 +43,30 @@ export const CHAPTER_OPTIONS = [
   "Power & Energy Society (PES)",
   "Aerospace and Electronic Systems Society (AESS)",
   "Aún no sé",
+];
+
+// ── Inscripciones por unidad ──────────────────────────────────
+// Cada unidad abre o cierra sus inscripciones en la hoja (pestaña Config:
+// inscripciones_general, inscripciones_cs, …) con abierta, cerrada o pronto.
+// `option` debe coincidir con CHAPTER_OPTIONS y con MEMBER_UNITS de apps-script/Code.gs.
+
+export interface MemberUnit {
+  slug: "general" | "cs" | "comsoc" | "cis" | "wie" | "pes" | "aess";
+  short: string;
+  note: string;
+  option: string;
+  mark: ImageMetadata;
+  markDark: ImageMetadata;
+}
+
+export const MEMBER_UNITS: MemberUnit[] = [
+  { slug: "general", short: "Grupo General", note: "Comités de la rama", option: "Grupo General", mark: logoRama, markDark: logoRamaDark },
+  { slug: "cs", short: "Computer Society", note: "Capítulo", option: "Computer Society (CS)", mark: csMark, markDark: csMarkW },
+  { slug: "comsoc", short: "ComSoc", note: "Capítulo", option: "Communications Society (ComSoc)", mark: comsocMark, markDark: comsocMarkW },
+  { slug: "cis", short: "CIS", note: "Capítulo", option: "Computational Intelligence Society (CIS)", mark: cisMark, markDark: cisMarkW },
+  { slug: "wie", short: "WIE", note: "Grupo de afinidad", option: "Women in Engineering (WIE)", mark: wieMark, markDark: wieMarkW },
+  { slug: "pes", short: "PES", note: "Capítulo en apertura", option: "Power & Energy Society (PES)", mark: pesMark, markDark: pesMarkW },
+  { slug: "aess", short: "AESS", note: "Capítulo en apertura", option: "Aerospace and Electronic Systems Society (AESS)", mark: aesMark, markDark: aesMarkW },
 ];
 
 export const COMMITTEE_OPTIONS = ["Comunidad y Alianzas", "Innovación y Desarrollo", "Marketing e Identidad", "Aún no sé"];

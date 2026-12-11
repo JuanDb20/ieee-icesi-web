@@ -32,7 +32,7 @@ const TABS = {
     headers: [
       "Fecha", "Nombre", "Correo", "Celular", "Carrera", "Semestre", "Miembro IEEE",
       "Capítulos de interés", "Comités de interés", "¿Por qué quiere entrar?",
-      "¿Cómo nos conoció?", "Autorizó tratamiento de datos",
+      "¿Cómo nos conoció?", "Autorizó tratamiento de datos", "Avisarle cuando abran",
     ],
   },
   interes: {
@@ -56,6 +56,13 @@ const DEFAULT_CONFIG = [
   ["convocatoria_miembros", "cerrada", "Escribe: abierta o cerrada. Abierta = la web muestra el formulario de inscripción; cerrada = muestra el de 'avísame'."],
   ["convocatoria_miembros_cierre", "", "Opcional. Fecha en que se cierra sola (ej. 2027-02-15)."],
   ["convocatoria_miembros_texto", "", "Opcional. Texto corto que ve la gente cuando está cerrada (ej. 'Vuelven en febrero 2027')."],
+  ["inscripciones_general", "abierta", "Grupo General (comités). Escribe: abierta, cerrada o pronto. Solo cuenta si convocatoria_miembros está abierta."],
+  ["inscripciones_cs", "abierta", "Computer Society: abierta, cerrada o pronto."],
+  ["inscripciones_comsoc", "abierta", "Communications Society: abierta, cerrada o pronto."],
+  ["inscripciones_cis", "cerrada", "Computational Intelligence Society: abierta, cerrada o pronto."],
+  ["inscripciones_wie", "cerrada", "Women in Engineering: abierta, cerrada o pronto."],
+  ["inscripciones_pes", "cerrada", "Power & Energy Society: abierta, cerrada o pronto."],
+  ["inscripciones_aess", "cerrada", "Aerospace and Electronic Systems Society: abierta, cerrada o pronto."],
   ["postulaciones_junta", "cerrada", "Escribe: abierta o cerrada."],
   ["postulaciones_junta_cierre", "", "Opcional. Fecha en que se cierran solas (ej. 2027-01-20)."],
   ["cargos_rama", "Presidencia, Webmaster", "Cargos abiertos en la Rama (Grupo General), separados por coma. Vacío = no abre."],
@@ -75,6 +82,28 @@ const UNITS = {
   wie: "Women in Engineering",
   cis: "Computational Intelligence Society",
 };
+
+/**
+ * Unidades a las que alguien se puede inscribir (clave en Config: inscripciones_<slug>).
+ * El nombre debe coincidir con el que muestra la web (CHAPTER_OPTIONS en src/data/forms.ts).
+ * Valor vacío o sin fila = abierta.
+ */
+const MEMBER_UNITS = {
+  general: "Grupo General",
+  cs: "Computer Society (CS)",
+  comsoc: "Communications Society (ComSoc)",
+  cis: "Computational Intelligence Society (CIS)",
+  wie: "Women in Engineering (WIE)",
+  pes: "Power & Energy Society (PES)",
+  aess: "Aerospace and Electronic Systems Society (AESS)",
+};
+
+/** "abierta" | "cerrada" | "pronto" (vacío = abierta). */
+function unitState_(v) {
+  const x = String(v || "").trim().toLowerCase();
+  if (!x || x === "abierta") return "abierta";
+  return x === "pronto" ? "pronto" : "cerrada";
+}
 
 /** Firma de los correos a postulantes e inscritos (imagen alojada en ieeeicesi.com). */
 const FIRMA_HTML =
@@ -157,6 +186,7 @@ function status_() {
       abierta: isOpen_(c.convocatoria_miembros, c.convocatoria_miembros_cierre),
       cierre: fmtDate_(c.convocatoria_miembros_cierre),
       texto: String(c.convocatoria_miembros_texto || ""),
+      unidades: Object.keys(MEMBER_UNITS).map((slug) => ({ slug: slug, estado: unitState_(c["inscripciones_" + slug]) })),
     },
     junta: {
       abierta: isOpen_(c.postulaciones_junta, c.postulaciones_junta_cierre),
@@ -207,10 +237,19 @@ function doPost(e) {
     }
 
     if (tipo === "inscripcion") {
+      // Solo se aceptan unidades con inscripciones abiertas; las cerradas van a "avisarle".
+      const cerradas = st.miembros.unidades.filter((u) => u.estado !== "abierta").map((u) => MEMBER_UNITS[u.slug]);
+      const pick = (v) => (Array.isArray(v) ? v : v ? [v] : []).map(String);
+      if (pick(d.capitulos).some((x) => cerradas.indexOf(x) !== -1)) return json_({ ok: false, error: "capitulo" });
+      if (pick(d.comites).length && cerradas.indexOf(MEMBER_UNITS.general) !== -1) return json_({ ok: false, error: "capitulo" });
+      const avisar = pick(d.avisar).filter((x) => cerradas.indexOf(x) !== -1);
+      if (sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].length < TABS.inscripcion.headers.length) {
+        sh.getRange(1, 1, 1, TABS.inscripcion.headers.length).setValues([TABS.inscripcion.headers]).setFontWeight("bold");
+      }
       sh.appendRow([
         now, nombre, correo, txt_(d.celular, 30), clean_(d.carrera, 120), clean_(d.semestre, 10),
         clean_(d.miembroIeee, 40), list_(d.capitulos), list_(d.comites), clean_(d.motivacion, MAX_TEXT),
-        clean_(d.origen, 200), auth,
+        clean_(d.origen, 200), auth, avisar.join(", "),
       ]);
       mail_(correo, "Recibimos tu inscripción · IEEE Icesi",
         `Hola ${esc_(first_(nombre))},<br><br>¡Gracias por inscribirte a IEEE Icesi! El equipo revisará tu inscripción y te escribirá con los siguientes pasos y la bienvenida.`);

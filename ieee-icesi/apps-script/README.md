@@ -22,6 +22,13 @@ juanbalanta@ieee.org**, así que los correos automáticos salen de esa cuenta.
 Pestaña **Config** de la hoja: `convocatoria_miembros` y `postulaciones_junta`
 en `abierta`/`cerrada`, fechas de cierre opcionales, cargos y correos de aviso.
 
+Con la convocatoria de miembros abierta, cada unidad abre o cierra lo suyo con
+`inscripciones_general`, `inscripciones_cs`, `inscripciones_comsoc`,
+`inscripciones_cis`, `inscripciones_wie`, `inscripciones_pes` e
+`inscripciones_aess`: `abierta`, `cerrada` o `pronto` (vacío = abierta). Las que
+no estén abiertas no se pueden elegir; la gente puede pedir que le avisen
+(columna "Avisarle cuando abran" de Inscripciones).
+
 **Avisar a los interesados** cuando abra la convocatoria: en el editor de Apps
 Script elige la función **`avisarInteresados`** → **Ejecutar**.
 
