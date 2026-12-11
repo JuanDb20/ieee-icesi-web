@@ -9,7 +9,7 @@
 // ============================================
 
 /** URL de la aplicación web de Apps Script (termina en /exec). Vacía = formularios desactivados. */
-export const FORMS_ENDPOINT = "";
+export const FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyqXucwVmToPHTiBh4N_gWE_MV2cvb-FIT-0tU-HXOaMciQLpCY_UHpOAnMPsz7m4JA/exec";
 
 /** Opciones que ve la gente en los formularios. */
 export const CHAPTER_OPTIONS = [
