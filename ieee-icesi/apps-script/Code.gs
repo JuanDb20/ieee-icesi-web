@@ -2,9 +2,9 @@
  * ============================================================
  * FORMULARIOS DE IEEE ICESI — backend en Google Apps Script
  * ============================================================
- * Reemplaza a Google Forms / Tally. Vive en la hoja "IEEE Icesi — Convocatorias"
- * (carpeta "IEEE Icesi — Formularios" del Drive de juandiegonacional11@gmail.com)
- * y guarda todo ahí:
+ * Reemplaza a Google Forms / Tally. Es un proyecto propio de la cuenta
+ * juanbalanta@ieee.org (los correos salen de ahí) y guarda todo en la hoja
+ * "IEEE Icesi — Convocatorias" (compartida con esa cuenta como editora):
  *
  *   • Inscripciones         → personas que se inscriben cuando la convocatoria está abierta
  *   • Interesados           → personas que piden que les avisen cuando abra
@@ -16,13 +16,14 @@
  *
  * Instalación: ver apps-script/README.md
  *
- * PERMISOS MÍNIMOS (definidos en appsscript.json):
- *   • spreadsheets.currentonly → solo ESTA hoja, ninguna otra de tu Drive
- *   • drive.file               → solo los archivos y carpetas que este script crea
- *                                 (la carpeta de hojas de vida); no ve el resto de tu Drive
- *   • script.send_mail         → enviar los correos de confirmación
- *   • script.container.ui      → el menú "IEEE Icesi" dentro de la hoja
+ * PERMISOS (definidos en appsscript.json), todos en la cuenta IEEE:
+ *   • spreadsheets      → escribir en la hoja de convocatorias
+ *   • drive.file        → solo los archivos que este script crea (carpeta de hojas de vida)
+ *   • script.send_mail  → enviar los correos de confirmación
  */
+
+/** ID de la hoja "IEEE Icesi — Convocatorias". */
+const SPREADSHEET_ID = "1OxmyoqruiFPAhqlaulyRhoA4TObMgHmT7NQcNEDa-vQ";
 
 // ── Estructura de la hoja ─────────────────────────────────────
 const TABS = {
@@ -65,41 +66,29 @@ const DEFAULT_CONFIG = [
 const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_TEXT = 3000;
 const TZ = "America/Bogota";
-/** Las respuestas a los correos automáticos llegan a la cuenta IEEE de la rama. */
-const REPLY_TO = "juanbalanta@ieee.org";
 
-// ── Instalación (ejecutar UNA vez desde el editor) ────────────
+// ── Instalación (ejecutar UNA vez desde el editor: elegir "setup" → Ejecutar) ──
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = book_();
   const props = PropertiesService.getScriptProperties();
-
   let cfg = ss.getSheetByName(CONFIG_TAB);
   if (!cfg) {
     cfg = ss.insertSheet(CONFIG_TAB, 0);
     cfg.getRange(1, 1, DEFAULT_CONFIG.length, 3).setValues(DEFAULT_CONFIG);
     cfg.getRange(1, 1, 1, 3).setFontWeight("bold");
-    cfg.setColumnWidth(1, 240);
-    cfg.setColumnWidth(2, 380);
-    cfg.setColumnWidth(3, 520);
     cfg.setFrozenRows(1);
   }
   Object.keys(TABS).forEach((k) => ensureTab_(ss, TABS[k]));
-  const def = ss.getSheetByName("Hoja 1") || ss.getSheetByName("Sheet1");
-  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
-
   if (!props.getProperty("CV_FOLDER_ID")) {
-    // DriveApp exige acceso a TODO el Drive; por eso se usa la API de Drive
-    // (servicio avanzado "Drive"), que funciona con el permiso reducido drive.file.
-    // La carpeta queda en "Mi unidad"; después puedes moverla a "IEEE Icesi — Formularios".
+    // Queda en "Mi unidad" de la cuenta IEEE. Usa la API de Drive porque DriveApp
+    // exigiría acceso a todo el Drive; así el script solo ve lo que él crea.
     const folder = Drive.Files.create({
       name: "Postulaciones Junta — Hojas de vida",
       mimeType: "application/vnd.google-apps.folder",
     });
     props.setProperty("CV_FOLDER_ID", folder.id);
   }
-  SpreadsheetApp.getUi().alert(
-    "Listo. Se creó la carpeta 'Postulaciones Junta — Hojas de vida' en Mi unidad (puedes moverla a 'IEEE Icesi — Formularios').\n\nAhora: Implementar → Nueva implementación → Aplicación web."
-  );
+  console.log("Listo. Carpeta de hojas de vida: https://drive.google.com/drive/folders/" + props.getProperty("CV_FOLDER_ID"));
 }
 
 function ensureTab_(ss, tab) {
@@ -113,7 +102,7 @@ function ensureTab_(ss, tab) {
 }
 
 function book_() {
-  return SpreadsheetApp.getActiveSpreadsheet();
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
 // ── Configuración (pestaña Config) ────────────────────────────
@@ -246,25 +235,15 @@ function doPost(e) {
   }
 }
 
-// ── Menú en la hoja: avisar a interesados ─────────────────────
-function onOpen() {
-  SpreadsheetApp.getUi()
-    .createMenu("IEEE Icesi")
-    .addItem("Avisar a los interesados que abrió la convocatoria", "avisarInteresados")
-    .addToUi();
-}
-
+// ── Avisar a interesados (ejecutar desde el editor: elegir "avisarInteresados" → Ejecutar) ──
 function avisarInteresados() {
-  const ui = SpreadsheetApp.getUi();
   if (!status_().miembros.abierta) {
-    ui.alert("Primero abre la convocatoria en la pestaña Config (convocatoria_miembros = abierta).");
+    console.log("Primero abre la convocatoria en la pestaña Config (convocatoria_miembros = abierta).");
     return;
   }
   const sh = book_().getSheetByName(TABS.interes.name);
   const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 7).getValues() : [];
   const pending = rows.map((r, i) => ({ r, i })).filter((x) => x.r[2] && !x.r[6]);
-  if (!pending.length) { ui.alert("No hay interesados pendientes por avisar."); return; }
-  if (ui.alert(`Se enviará un correo a ${pending.length} personas. ¿Continuar?`, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   const link = String(config_().url_unete || "https://ieeeicesi.com/join-us/");
   const stamp = Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd HH:mm");
   pending.forEach(({ r, i }) => {
@@ -272,7 +251,7 @@ function avisarInteresados() {
       `Hola ${esc_(first_(r[1]))},<br><br>Nos pediste que te avisáramos: la convocatoria para entrar a IEEE Icesi ya está abierta.<br><br><a href="${link}">Inscríbete aquí</a><br><br>— Rama Estudiantil IEEE Icesi`);
     sh.getRange(i + 2, 7).setValue(stamp);
   });
-  ui.alert(`Listo: se avisó a ${pending.length} personas.`);
+  console.log(`Listo: se avisó a ${pending.length} personas.`);
 }
 
 // ── Utilidades ────────────────────────────────────────────────
@@ -307,7 +286,7 @@ function esc_(s) {
 
 function mail_(to, subject, html) {
   try {
-    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: "IEEE Icesi", replyTo: REPLY_TO });
+    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: "IEEE Icesi" });
   } catch (err) {
     console.error("Correo no enviado a " + to + ": " + err);
   }
