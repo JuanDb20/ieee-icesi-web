@@ -2,8 +2,9 @@
  * ============================================================
  * FORMULARIOS DE IEEE ICESI — backend en Google Apps Script
  * ============================================================
- * Reemplaza a Google Forms / Tally. Vive en el Drive de la cuenta IEEE de la
- * rama y guarda todo en una hoja de cálculo de ese Drive:
+ * Reemplaza a Google Forms / Tally. Vive en la hoja "IEEE Icesi — Convocatorias"
+ * (carpeta "IEEE Icesi — Formularios" del Drive de juandiegonacional11@gmail.com)
+ * y guarda todo ahí:
  *
  *   • Inscripciones         → personas que se inscriben cuando la convocatoria está abierta
  *   • Interesados           → personas que piden que les avisen cuando abra
@@ -57,6 +58,8 @@ const DEFAULT_CONFIG = [
 const MAX_CV_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_TEXT = 3000;
 const TZ = "America/Bogota";
+/** Las respuestas a los correos automáticos llegan a la cuenta IEEE de la rama. */
+const REPLY_TO = "juanbalanta@ieee.org";
 
 // ── Instalación (ejecutar UNA vez desde el editor) ────────────
 function setup() {
@@ -282,7 +285,7 @@ function esc_(s) {
 
 function mail_(to, subject, html) {
   try {
-    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: "IEEE Icesi" });
+    MailApp.sendEmail({ to: to, subject: subject, htmlBody: html, name: "IEEE Icesi", replyTo: REPLY_TO });
   } catch (err) {
     console.error("Correo no enviado a " + to + ": " + err);
   }

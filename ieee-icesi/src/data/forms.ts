@@ -1,7 +1,7 @@
 // ============================================
 // FORMULARIOS — IEEE ICESI
-// Los envíos se guardan en la hoja "IEEE Icesi — Convocatorias" del Drive de
-// la cuenta IEEE de la rama, a través de Google Apps Script.
+// Los envíos se guardan en la hoja "IEEE Icesi — Convocatorias" (Google Drive
+// de la rama), a través de Google Apps Script.
 // Instalación y uso: apps-script/README.md
 //
 // Abrir o cerrar convocatorias NO se hace aquí: se hace en la pestaña

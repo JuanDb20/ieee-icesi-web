@@ -1,29 +1,27 @@
 # Formularios de la rama (sin Google Forms ni Tally)
 
 La web guarda las inscripciones, los "avísame" y las postulaciones a la junta en
-una hoja de cálculo del **Drive de la cuenta IEEE de la rama**
-(juanbalanta@ieee.org). Lo hace a través de un pequeño programa en Google Apps
-Script (`Code.gs`) que vive en esa misma hoja.
+la hoja **"IEEE Icesi — Convocatorias"**, dentro de la carpeta **"IEEE Icesi —
+Formularios"** del Drive de juandiegonacional11@gmail.com. Lo hace a través de un
+pequeño programa en Google Apps Script (`Code.gs`) que vive en esa misma hoja.
+Los correos automáticos salen de esa cuenta con el nombre "IEEE Icesi" y las
+respuestas llegan a juanbalanta@ieee.org.
 
 ## Instalación (una sola vez, ~5 minutos)
 
-1. Entra a Google Drive **con la cuenta juanbalanta@ieee.org**.
-2. Crea una hoja de cálculo nueva llamada **"IEEE Icesi — Convocatorias"**.
-3. En la hoja: **Extensiones → Apps Script**.
-4. Borra lo que haya en `Código.gs` y pega todo el contenido de `apps-script/Code.gs`. Guarda (Ctrl+S).
-5. Arriba, elige la función **`setup`** y dale **Ejecutar**. Google pedirá permisos
+1. Abre la hoja **"IEEE Icesi — Convocatorias"** (ya creada, con las pestañas listas)
+   con la cuenta juandiegonacional11@gmail.com.
+2. En la hoja: **Extensiones → Apps Script**.
+3. Borra lo que haya en `Código.gs` y pega todo el contenido de `apps-script/Code.gs`. Guarda (Ctrl+S).
+4. Arriba, elige la función **`setup`** y dale **Ejecutar**. Google pedirá permisos
    (hoja, Drive y enviar correos como tú): acéptalos. Se crean las pestañas
    *Config, Inscripciones, Interesados, Postulaciones Junta* y la carpeta
    *Postulaciones Junta — Hojas de vida*.
-6. **Implementar → Nueva implementación → ⚙ → Aplicación web**:
-   - Ejecutar como: **Yo (juanbalanta@ieee.org)**
+5. **Implementar → Nueva implementación → ⚙ → Aplicación web**:
+   - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier usuario** (o "Cualquier usuario, incluso anónimo")
-7. Copia la **URL de la aplicación web** (termina en `/exec`) y pégala en
+6. Copia la **URL de la aplicación web** (termina en `/exec`) y pégala en
    `src/data/forms.ts` → `FORMS_ENDPOINT`. Publica la web.
-
-> Si al implementar no aparece la opción "Cualquier usuario", la cuenta IEEE
-> tiene esa opción bloqueada por el administrador. En ese caso repite los pasos
-> con una cuenta de Google de la rama que sí lo permita.
 
 ## Uso diario (sin tocar código)
 
