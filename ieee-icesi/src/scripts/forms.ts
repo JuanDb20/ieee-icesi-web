@@ -4,7 +4,13 @@
  * - send(): envía un formulario. Va como text/plain para evitar el preflight CORS.
  */
 export interface ConvStatus {
-  miembros: { abierta: boolean; cierre: string; texto: string };
+  miembros: {
+    abierta: boolean;
+    cierre: string;
+    texto: string;
+    /** Estado por unidad. Si no viene (backend anterior), todas cuentan como abiertas. */
+    unidades?: { slug: string; estado: "abierta" | "cerrada" | "pronto" }[];
+  };
   junta: { abierta: boolean; cierre: string; unidades: { slug: string; cargos: string[] }[] };
 }
 
@@ -33,6 +39,7 @@ export const ERRORS: Record<string, string> = {
   datos: "Revisa tu nombre y tu correo.",
   autorizacion: "Necesitamos tu autorización para tratar tus datos.",
   archivo: "La hoja de vida debe ser un PDF de máximo 5 MB.",
+  capitulo: "Una de las unidades que elegiste cerró sus inscripciones. Recarga la página.",
   cargo: "Ese cargo ya no está abierto. Recarga la página.",
   ocupado: "Hay muchos envíos al tiempo. Intenta de nuevo en un momento.",
   red: "No pudimos conectarnos. Revisa tu internet e intenta de nuevo.",

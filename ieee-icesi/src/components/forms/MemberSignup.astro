@@ -3,16 +3,22 @@
  * Inscripción a la rama. Según la pestaña Config de la hoja:
  *   convocatoria abierta  → formulario de inscripción completo
  *   convocatoria cerrada  → formulario corto de "avísame cuando abra"
+ * Cada unidad (Grupo General, capítulos, WIE) abre o cierra sus inscripciones por
+ * separado en Config (inscripciones_<slug>): las cerradas no se pueden elegir y pasan
+ * a "avísame cuando abra".
  * Los envíos se guardan en el Drive de la cuenta IEEE (apps-script/README.md).
  */
 import "../../styles/forms.css";
+import { Image } from "astro:assets";
 import {
   FORMS_ENDPOINT,
   CHAPTER_OPTIONS,
   COMMITTEE_OPTIONS,
   IEEE_MEMBER_OPTIONS,
   SOURCE_OPTIONS,
+  MEMBER_UNITS,
 } from "../../data/forms";
+const CHAPTER_UNITS = MEMBER_UNITS.filter((u) => u.slug !== "general");
 ---
 
 <div class="fx" id="inscripcion" data-endpoint={FORMS_ENDPOINT} data-signup>
@@ -60,16 +66,38 @@ import {
         {IEEE_MEMBER_OPTIONS.map((o) => <option>{o}</option>)}
       </select>
     </div>
-    <fieldset class="fx-field">
-      <legend>Capítulos que te interesan <small>(puedes elegir varios)</small></legend>
+    <div class="ms-board" aria-label="Estado de inscripciones por unidad">
+      <p class="ms-board-title">¿Quién está recibiendo miembros?</p>
+      <ul class="ms-units">
+        {MEMBER_UNITS.map((u) => (
+          <li class="ms-unit" data-unit={u.slug} data-estado="abierta">
+            <span class="ms-mark">
+              <Image class="ms-l" src={u.mark} alt="" height={64} />
+              <Image class="ms-d" src={u.markDark} alt="" height={64} />
+            </span>
+            <span class="ms-txt"><strong>{u.short}</strong><small>{u.note}</small></span>
+            <span class="ms-state" data-state-label>Abierta</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <fieldset class="fx-field" data-group="capitulos">
+      <legend>Capítulos y grupos que te interesan <small>(puedes elegir varios)</small></legend>
       <div class="fx-checks">
-        {CHAPTER_OPTIONS.map((o) => <label class="fx-chip"><input type="checkbox" name="capitulos" value={o} /><span>{o}</span></label>)}
+        {CHAPTER_UNITS.map((u) => <label class="fx-chip" data-unit={u.slug}><input type="checkbox" name="capitulos" value={u.option} /><span>{u.option}</span></label>)}
+        <label class="fx-chip"><input type="checkbox" name="capitulos" value="Aún no sé" /><span>Aún no sé</span></label>
       </div>
     </fieldset>
-    <fieldset class="fx-field">
+    <fieldset class="fx-field" data-unit-block="general">
       <legend>Comités del Grupo General <small>(opcional)</small></legend>
       <div class="fx-checks">
         {COMMITTEE_OPTIONS.map((o) => <label class="fx-chip"><input type="checkbox" name="comites" value={o} /><span>{o}</span></label>)}
+      </div>
+    </fieldset>
+    <fieldset class="fx-field" data-group="avisar" hidden>
+      <legend>Con inscripciones cerradas por ahora <small>(opcional: te avisamos cuando abran)</small></legend>
+      <div class="fx-checks">
+        {MEMBER_UNITS.map((u) => <label class="fx-chip" data-unit={u.slug} hidden><input type="checkbox" name="avisar" value={u.option} /><span>{u.option}</span></label>)}
       </div>
     </fieldset>
     <div class="fx-field">
@@ -164,6 +192,26 @@ import {
 
     const form = $<HTMLFormElement>(`[data-form="${open ? "inscripcion" : "interes"}"]`);
     form.hidden = false;
+
+    // Estado por unidad: las cerradas no se pueden elegir y pasan a "avísame".
+    const LABEL = { abierta: "Abierta", cerrada: "Cerrada", pronto: "Próximamente" } as const;
+    const estado = new Map((st.miembros.unidades ?? []).map((u) => [u.slug, u.estado]));
+    const isOpen = (slug: string) => (estado.get(slug) ?? "abierta") === "abierta";
+    box.querySelectorAll<HTMLElement>(".ms-unit").forEach((li) => {
+      const e = estado.get(li.dataset.unit!) ?? "abierta";
+      li.dataset.estado = e;
+      li.querySelector<HTMLElement>("[data-state-label]")!.textContent = LABEL[e];
+    });
+    let anyClosed = false;
+    box.querySelectorAll<HTMLElement>('[data-group="capitulos"] [data-unit]').forEach((c) => {
+      c.hidden = !isOpen(c.dataset.unit!);
+    });
+    box.querySelectorAll<HTMLElement>('[data-group="avisar"] [data-unit]').forEach((c) => {
+      c.hidden = isOpen(c.dataset.unit!);
+      if (!c.hidden) anyClosed = true;
+    });
+    $<HTMLElement>('[data-group="avisar"]').hidden = !anyClosed;
+    $<HTMLElement>('[data-unit-block="general"]').hidden = !isOpen("general");
     const err = form.querySelector<HTMLElement>("[data-error]")!;
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
 
@@ -171,8 +219,8 @@ import {
       ev.preventDefault();
       err.textContent = "";
       if (!form.reportValidity()) return;
-      if (form.dataset.form === "inscripcion" && !form.querySelector("input[name=capitulos]:checked")) {
-        err.textContent = "Elige al menos un capítulo (o «Aún no sé»).";
+      if (form.dataset.form === "inscripcion" && !form.querySelector("input[name=capitulos]:checked, input[name=comites]:checked")) {
+        err.textContent = "Elige al menos un capítulo, grupo o comité (o «Aún no sé»).";
         return;
       }
       const data = formData(form);
@@ -197,3 +245,111 @@ import {
     });
   });
 </script>
+
+<style>
+  .ms-board {
+    padding: 16px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--hero-text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .ms-board-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+    margin-bottom: 12px;
+  }
+  .ms-units {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .ms-unit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--hero-bg);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .ms-unit[data-estado="cerrada"],
+  .ms-unit[data-estado="pronto"] {
+    opacity: 0.72;
+  }
+  .ms-unit[data-estado="cerrada"] .ms-mark {
+    filter: grayscale(1);
+  }
+  .ms-mark {
+    width: 44px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ms-mark :global(img) {
+    max-width: 44px;
+    max-height: 32px;
+    width: auto;
+    height: auto;
+  }
+  .ms-unit[data-unit="general"] .ms-mark :global(img) {
+    max-height: 26px;
+  }
+  .ms-d {
+    display: none;
+  }
+  :global([data-theme="dark"]) .ms-mark :global(.ms-l) {
+    display: none;
+  }
+  :global([data-theme="dark"]) .ms-mark :global(.ms-d) {
+    display: inline;
+  }
+  .ms-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.2;
+  }
+  .ms-txt strong {
+    font-size: 14px;
+  }
+  .ms-txt small {
+    font-size: 12px;
+    color: var(--hero-text-muted);
+  }
+  .ms-state {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: color-mix(in srgb, #16a34a 14%, transparent);
+    color: #15803d;
+  }
+  :global([data-theme="dark"]) .ms-state {
+    color: #4ade80;
+  }
+  .ms-unit[data-estado="cerrada"] .ms-state {
+    background: color-mix(in srgb, var(--hero-text) 10%, transparent);
+    color: var(--hero-text-muted);
+  }
+  .ms-unit[data-estado="pronto"] .ms-state {
+    background: color-mix(in srgb, #d97706 16%, transparent);
+    color: #b45309;
+  }
+  :global([data-theme="dark"]) .ms-unit[data-estado="pronto"] .ms-state {
+    color: #fbbf24;
+  }
+  .fx-chip[hidden],
+  .fx-field[hidden] {
+    display: none;
+  }
+</style>
