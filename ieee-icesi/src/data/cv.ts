@@ -617,6 +617,46 @@ export const cvs: Record<string, CV> = {
     reconocimientos: ["Cuadro de honor de Icesi en todos los semestres de la carrera"],
     actualizado: "2026-12",
   },
+  "valentina-quintero-morales": {
+    areas: ["Diseño UX/UI", "Marketing y comunicación"],
+    resumen:
+      "Estudiante de Diseño Industrial interesada en innovación, mercadeo y desarrollo estratégico de proyectos. Une el pensamiento creativo con la visión estratégica: investiga necesidades, conceptualiza y convierte ideas en soluciones de valor.",
+    experiencia: [
+      {
+        cargo: "Diseñadora UX/UI · Proyecto de grado",
+        lugar: "ACH",
+        periodo: "2026 – hoy",
+        detalle: "Design System AI-ready: diagnóstico, estructuración, estandarización, documentación y validación.",
+      },
+      {
+        cargo: "Monitora académica de maestrías",
+        lugar: "Universidad Icesi",
+        periodo: "2025 – hoy",
+        detalle: "Apoyo a clases híbridas: conexión de estudiantes virtuales, equipos y transmisión de las sesiones.",
+      },
+      {
+        cargo: "Diseñadora de proyecto",
+        lugar: "Bivien",
+        periodo: "2025",
+        detalle: "Propuesta de góndola para Intibon basada en investigación de usuario.",
+      },
+    ],
+    formacion: [{ titulo: "Diseño Industrial", lugar: "Universidad Icesi", periodo: "Grado en 2028" }],
+    proyectos: [
+      {
+        nombre: "Mi Derecho",
+        detalle: "Solución para acercar la orientación jurídica a comunidades rurales, con un equipo de Derecho e Ingeniería de Sistemas.",
+      },
+    ],
+    certificaciones: [{ nombre: "Pasaporte Figma Avanzado", emisor: "Universidad Icesi", anio: "2025" }],
+    habilidades: ["Figma", "Canva", "Adobe Photoshop", "Adobe Illustrator", "Investigación de usuario", "Propiedad intelectual"],
+    idiomas: [
+      { idioma: "Español", nivel: "Nativo" },
+      { idioma: "Inglés", nivel: "C1" },
+    ],
+    reconocimientos: ["Primer lugar, Hackathon de Innovación Legal 2026"],
+    actualizado: "2026-12",
+  },
   "maria-juliana-marin-shek": {
     areas: ["Desarrollo de software", "Diseño UX/UI"],
     resumen:
