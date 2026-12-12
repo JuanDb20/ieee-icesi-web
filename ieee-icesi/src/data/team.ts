@@ -653,6 +653,6 @@ export const team: TeamMember[] = [
     role: "Miembro",
     linkedin: "https://www.linkedin.com/in/valentina-q-8806342b2/",
     website: "https://www.behance.net/valentiquinter53",
-    committees: ["marketing-identidad"],
+    committees: ["innovacion-desarrollo"],
   },
 ];
