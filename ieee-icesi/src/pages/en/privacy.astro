@@ -1,31 +1,69 @@
 ---
 /** /en/privacy/ — English version of /privacidad. The Spanish text governs. */
 import Layout from "../../layouts/Layout.astro";
+
 const PRIVACY_EMAIL = "juanbalanta@ieee.org";
+const UPDATED = "December 11, 2026";
 const mail = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent("Personal data request")}`;
+
 const toc = [
+  ["scope", "Scope"],
   ["controller", "Data controller"],
-  ["data", "What we publish"],
-  ["purposes", "Why we use it"],
-  ["sources", "Where it comes from"],
+  ["data", "What data we handle"],
+  ["uses", "How we use it"],
+  ["consent", "Consent"],
+  ["sharing", "Who we share it with"],
+  ["retention", "How long we keep it"],
   ["rights", "Your rights"],
-  ["requests", "How to request a change or removal"],
-  ["dont", "What we don't do"],
-  ["security", "Security and validity"],
+  ["requests", "How to exercise them"],
+  ["minors", "Minors"],
+  ["cookies", "Cookies and browser storage"],
+  ["security", "Security"],
+  ["ieee", "Relationship with IEEE"],
+  ["changes", "Changes to this policy"],
+];
+
+const summary = [
+  ["What", "Name, role, photo and professional profile of the people in the branch, and what you write in our forms."],
+  ["Why", "To tell the branch's history, show who is part of it, give professional visibility (Talent) and manage sign-ups and applications."],
+  ["What we don't do", "We don't sell data, we don't publish emails, phone numbers or membership numbers, and we don't use advertising cookies."],
+  ["Your control", "You can ask us at any time, free of charge, to correct or remove your data by writing to " + PRIVACY_EMAIL + "."],
+];
+
+const retention = [
+  ["Public profiles (community, boards, Hall of Memories, Hall of Fame)", "While they serve their historical purpose or until you ask us to remove them."],
+  ["Talent CVs", "While you hold an active IEEE membership and are part of the branch, or until you ask us to remove it."],
+  ["Sign-ups and the “let me know” list", "While you are part of the branch or until you ask to leave."],
+  ["Board applications and their CVs", "Up to one year after the election."],
+  ["Contact form messages", "In the branch inbox, while we handle the request and up to one year after."],
+  ["Event photos", "While they document the branch's activity or until you ask us to remove one."],
 ];
 ---
 
-<Layout title="Privacy policy" description="How the IEEE Icesi Student Branch handles the personal data shown on its website, and how to ask for corrections or removal.">
+<Layout title="Privacy policy" description="How the IEEE Icesi Student Branch handles personal data on its website and forms, and how to ask for corrections or removal.">
   <section class="pv">
     <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
       <p class="pv-kicker">Colombian Law 1581 of 2012 · Habeas data</p>
       <h1 class="pv-title">Personal data policy</h1>
       <p class="pv-lead">
-        This site features the people who built the branch: board members, former officers, counselors, volunteers and
-        award winners. This page explains what data we use, why, and how you can ask us to correct or remove it. The
+        We respect your privacy. This page explains what personal data the IEEE Icesi Student Branch handles, why,
+        who we share it with, how long we keep it and how you can ask us to correct or remove it. The
         <a href="/privacidad">Spanish version</a> is the official one.
       </p>
-      <a class="pv-cta" href={mail}><span>Want your data corrected or removed?</span><strong>{PRIVACY_EMAIL}</strong></a>
+
+      <div class="pv-summary" aria-label="Summary">
+        <p class="pv-summary-title">In short</p>
+        <dl>
+          {summary.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <a class="pv-cta" href={mail}><span>Want to check, correct or remove your data?</span><strong>{PRIVACY_EMAIL}</strong></a>
 
       <div class="pv-grid">
         <nav class="pv-toc" aria-label="Contents">
@@ -33,70 +71,186 @@ const toc = [
           <ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol>
         </nav>
         <div class="pv-body">
+          <section id="scope">
+            <h2>1. Scope</h2>
+            <p>
+              This policy covers the personal data the branch handles through this website (ieeeicesi.com), its forms
+              (sign-up, “let me know when it opens”, board applications and contact), the IEEE Icesi Talent directory
+              and the emails we exchange through those channels. It applies to the board members and volunteers who
+              manage that information on behalf of the branch.
+            </p>
+          </section>
+
           <section id="controller">
-            <h2>1. Data controller</h2>
-            <p><strong>IEEE Student Branch at Universidad Icesi</strong> (IEEE code STB02571), a student group of Universidad Icesi, Calle 18 No. 122-135, Cali, Colombia. Email for anything related to personal data: <a href={mail}>{PRIVACY_EMAIL}</a>.</p>
+            <h2>2. Data controller</h2>
+            <p>
+              <strong>IEEE Student Branch, Universidad Icesi</strong> (IEEE code STB02571), a student group at
+              Universidad Icesi, Calle 18 No. 122-135, Cali, Colombia. Email for anything related to personal data:
+              <a href={mail}>{PRIVACY_EMAIL}</a>. The branch chair handles requests.
+            </p>
           </section>
+
           <section id="data">
-            <h2>2. What we publish</h2>
+            <h2>3. What data we handle</h2>
+            <h3>What we publish on the site</h3>
             <ul>
-              <li>Name, position in the branch or its chapters, and the period it was held.</li>
+              <li>Name, degree program, role in the branch, its chapters or committees, and the term it was held.</li>
               <li>Profile photo.</li>
-              <li>Professional and academic information: education, experience, achievements, awards and links to public profiles (LinkedIn, GitHub, portfolio).</li>
-              <li>Photos of branch events.</li>
+              <li>Professional and academic profile (in Talent): summary, education, experience, projects, skills, languages, awards and links to public profiles (LinkedIn, GitHub, Behance, portfolio).</li>
+              <li>Whether the person holds an active IEEE membership (only the badge, never the number).</li>
+              <li>Photos from branch events.</li>
             </ul>
-            <p>When someone fills in a form on the site (joining the branch, "notify me when it opens" or applying for the executive board) we receive what they write: name, email, phone, student ID, major, semester, interests, open answers and, if attached, their résumé. <strong>This data is never published on the site.</strong></p>
-            <p>We <strong>do not publish</strong> personal email addresses, phone numbers, ID numbers, IEEE membership numbers or sensitive data (health, ethnic origin, beliefs, etc.).</p>
-          </section>
-          <section id="purposes">
-            <h2>3. Why we use it</h2>
+            <h3>What we receive through forms (not published)</h3>
             <ul>
-              <li>To recognize and preserve the history of the branch (Hall of Memories, Hall of Fame, awards).</li>
-              <li>To show who is part of the branch, its chapters and committees today.</li>
-              <li>To give members and alumni professional visibility (Talent section), when the person has agreed.</li>
-              <li>To promote branch events and activities.</li>
-              <li>To manage sign-ups, notify people when a call opens and evaluate board applications.</li>
+              <li>Sign-up and “let me know”: name, email, phone, student ID, program, semester, interests, how you heard about us and your answers.</li>
+              <li>Board applications: also the role and unit you apply to, experience, motivation, proposal, availability, links and, if you attach it, your CV.</li>
+              <li>Contact: name, email and message.</li>
+              <li>CVs and photos you email us to create or update your profile.</li>
             </ul>
-            <p>We do not use this data for commercial purposes, and we do not sell or hand it over to third parties.</p>
+            <h3>What we don't handle</h3>
+            <p>
+              We don't ask for or publish ID documents, IEEE membership numbers, financial data or sensitive data
+              (health, ethnic origin, beliefs, political or sexual orientation). If a CV you send us includes your phone
+              or email, we don't publish them.
+            </p>
           </section>
-          <section id="sources">
-            <h2>4. Where it comes from</h2>
-            <p>Positions and periods come from official IEEE records (vTools Officer Reporting). Profiles and photos come from the person, or from what they published on their professional profile (for example, LinkedIn).</p>
-            <p>Data published on a social network does not automatically become free to use. That is why we treat it as personal data: we use it only for the purposes above, and we remove it when its owner asks.</p>
+
+          <section id="uses">
+            <h2>4. How we use it</h2>
+            <ul>
+              <li><strong>Preserve the branch's history:</strong> Hall of Memories, Hall of Fame, awards and alumni.</li>
+              <li><strong>Show who is part of the branch today</strong>, its chapters, affinity groups and committees.</li>
+              <li><strong>Give professional visibility</strong> to members with an active IEEE membership in IEEE Icesi Talent, so the branch's companies and partners can find them.</li>
+              <li><strong>Manage sign-ups</strong>, let you know when a call opens and write to you about branch activities.</li>
+              <li><strong>Evaluate board applications</strong> and contact applicants.</li>
+              <li><strong>Reply</strong> to the messages you send us.</li>
+              <li><strong>Share</strong> the branch's events and achievements on the site and its social media.</li>
+            </ul>
+            <p>We don't use your data for commercial purposes, we don't sell it, and we don't use it for other purposes without asking for new consent.</p>
           </section>
+
+          <section id="consent">
+            <h2>5. Consent</h2>
+            <p>
+              We handle your data with your prior, express and informed consent. In the forms you give it by ticking
+              the data-processing box; for profiles and Talent, by sending us your information for that purpose. Board
+              roles and terms come from IEEE's official records (vTools Officer Reporting).
+            </p>
+            <p>
+              Data being public on a social network does not make it free to use. That's why we treat it as personal
+              data: we only use it for the purposes above and remove it when its owner asks. You can withdraw your
+              consent at any time.
+            </p>
+          </section>
+
+          <section id="sharing">
+            <h2>6. Who we share it with</h2>
+            <p>We don't sell or transfer your data. Only these parties access it, as needed:</p>
+            <ul>
+              <li><strong>The branch board</strong> and, for an application, those who evaluate it (current board and counselor).</li>
+              <li><strong>Service providers</strong> acting as processors: Google (form spreadsheet, Drive folder and email), Cloudflare (site hosting) and Web3Forms (contact form delivery).</li>
+              <li><strong>IEEE</strong>, when we report the branch's boards and activities on its official platforms.</li>
+              <li><strong>The public</strong>, only for information published on the site (profiles, boards, Talent).</li>
+            </ul>
+            <p>
+              Some of these providers store information on servers outside Colombia. By giving consent you accept that
+              transfer, which is limited to providing the service and done with providers that have their own security
+              measures.
+            </p>
+          </section>
+
+          <section id="retention">
+            <h2>7. How long we keep it</h2>
+            <p>We keep your data only while it serves the purpose we received it for:</p>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr><th scope="col">Data</th><th scope="col">Kept until</th></tr>
+                </thead>
+                <tbody>
+                  {retention.map(([a, b]) => (
+                    <tr><td>{a}</td><td>{b}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>When the period ends or you ask for removal, we delete the data or stop publishing it in the next site update.</p>
+          </section>
+
           <section id="rights">
-            <h2>5. Your rights</h2>
-            <p>As the owner of the data you may, at any time and free of charge:</p>
+            <h2>8. Your rights</h2>
+            <p>As the data owner you can, at any time and free of charge:</p>
             <ul>
-              <li><strong>Know</strong> what data about you appears on the site.</li>
-              <li><strong>Update and correct</strong> incomplete or wrong information.</li>
-              <li><strong>Ask for removal</strong> of your profile, photo or any data, and <strong>withdraw</strong> your authorization.</li>
-              <li><strong>Ask for proof</strong> of authorization, where applicable.</li>
-              <li>File complaints with Colombia's <strong>Superintendence of Industry and Commerce (SIC)</strong>, after contacting us first.</li>
+              <li><strong>Know</strong> what data we hold about you and how we use it.</li>
+              <li><strong>Update and correct</strong> incomplete, inaccurate or outdated information.</li>
+              <li><strong>Request deletion</strong> of your profile, photo, CV or any data, and <strong>withdraw</strong> your consent.</li>
+              <li><strong>Request proof</strong> of the consent you gave.</li>
+              <li>File complaints with Colombia's <strong>Superintendencia de Industria y Comercio</strong>, after contacting us first.</li>
             </ul>
           </section>
+
           <section id="requests">
-            <h2>6. How to request a change or removal</h2>
+            <h2>9. How to exercise them</h2>
             <ol>
-              <li>Email <a href={mail}>{PRIVACY_EMAIL}</a> with the subject "Personal data".</li>
-              <li>Include your name, the page where the data appears (the link is enough) and what you want: correct, update or remove.</li>
-              <li>If someone else asks on your behalf, they must show they represent you.</li>
+              <li>Email <a href={mail}>{PRIVACY_EMAIL}</a> with the subject “Personal data”.</li>
+              <li>Include your name, the page where the data appears (a link works) and what you want: check, correct, update or remove.</li>
+              <li>If someone asks on your behalf, they must show they represent you.</li>
             </ol>
-            <p>We answer <strong>inquiries</strong> within 10 business days and <strong>claims</strong> (correction or removal) within 15 business days. In practice, removals go out with the next site update, usually within a few days.</p>
+            <p>
+              We answer <strong>inquiries</strong> within 10 business days and <strong>claims</strong> (correction,
+              update or removal) within 15 business days, as Law 1581 requires. If we need more time, we'll tell you
+              before the deadline. In practice, a removal usually shows on the site within a few days.
+            </p>
           </section>
-          <section id="dont">
-            <h2>7. What we don't do</h2>
+
+          <section id="minors">
+            <h2>10. Minors</h2>
+            <p>
+              Our forms are meant for university students and we don't seek to collect data from people under 18. If an
+              event photo or record shows a minor, we remove it. If you think we hold data about a minor, write to us and
+              we'll delete it.
+            </p>
+          </section>
+
+          <section id="cookies">
+            <h2>11. Cookies and browser storage</h2>
+            <p>The site doesn't set its own cookies, advertising or commercial third-party trackers. It does store in your browser, with no personal data:</p>
             <ul>
-              <li>No advertising cookies or third-party trackers for commercial purposes.</li>
-              <li>If an event photo shows a minor, we remove it.</li>
-              <li>We do not take photos from personal social media accounts (such as Instagram) without consent.</li>
+              <li>Your light or dark mode preference.</li>
+              <li>Whether you closed the calls or announcement banner, only for that visit.</li>
             </ul>
-            <p>The contact form sends your name, email and message to the branch through the Web3Forms service; this site does not store them.</p>
+            <p>
+              Some pages load third-party resources (for example, animation libraries from a CDN or YouTube videos in
+              privacy-enhanced mode). Those services may receive technical data such as your IP address, under their own
+              policies.
+            </p>
           </section>
+
           <section id="security">
-            <h2>8. Security and validity</h2>
-            <p>The site has no user accounts. Form submissions are stored in a private spreadsheet and folder in Google Drive, managed by the branch presidency, accessible only to the executive board. Applications and résumés are kept up to one year after the election process; sign-ups and the notify-me list while the person is part of the branch or until they ask to be removed. Public profile data is kept while it serves its historical purpose, or until its owner asks for removal.</p>
-            <p>This policy applies from December 10, 2026. Any change will be published on this page.</p>
+            <h2>12. Security</h2>
+            <p>
+              The site has no user accounts and runs over encrypted connections (HTTPS). Form submissions are stored in a
+              private spreadsheet and folder in Google Drive, managed by the branch chair, accessible only to the board
+              and with the minimum permissions needed. No system is perfect: if an incident affects your data, we'll let
+              you know and report it to the authorities when required.
+            </p>
+          </section>
+
+          <section id="ieee">
+            <h2>13. Relationship with IEEE</h2>
+            <p>
+              The branch is an IEEE student unit, but this policy only covers the data the branch handles. Your
+              membership data, IEEE account and IEEE platforms (such as vTools or Collabratec) are handled by IEEE under
+              its own <a href="https://privacy.ieee.org/policies" target="_blank" rel="noopener">privacy policy</a>.
+            </p>
+          </section>
+
+          <section id="changes">
+            <h2>14. Changes to this policy</h2>
+            <p>
+              This policy is in effect from {UPDATED}. If we change it, we'll publish the new version on this page with
+              its date, and if the change affects the purposes, we'll ask for new consent.
+            </p>
           </section>
         </div>
       </div>
@@ -120,6 +274,10 @@ const toc = [
     margin-top: 10px;
     font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.1;
+  }
+  .pv-lead a {
+    color: var(--brand-accent);
+    text-decoration: underline;
   }
   .pv-lead {
     margin-top: 16px;
@@ -226,5 +384,69 @@ const toc = [
     color: var(--brand-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .pv-summary {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--hero-text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .pv-summary-title {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+    margin-bottom: 12px;
+  }
+  .pv-summary dl {
+    display: grid;
+    gap: 14px 24px;
+  }
+  @media (min-width: 720px) {
+    .pv-summary dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pv-summary dt {
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .pv-summary dd {
+    margin: 2px 0 0;
+    line-height: 1.55;
+  }
+  .pv-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 18px 0 6px;
+  }
+  .pv-table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .pv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .pv-table th,
+  .pv-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    line-height: 1.5;
+  }
+  .pv-table th {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+    font-weight: 600;
+  }
+  .pv-table td:first-child {
+    width: 48%;
+    font-weight: 500;
   }
 </style>

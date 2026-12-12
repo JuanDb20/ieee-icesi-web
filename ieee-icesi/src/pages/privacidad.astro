@@ -2,43 +2,80 @@
 /**
  * /privacidad — Política de tratamiento de datos personales (Ley 1581 de 2012,
  * Decreto 1377 de 2013, compilado en el Decreto 1074 de 2015).
+ * Estructura inspirada en la Política de Privacidad de IEEE (privacy.ieee.org):
+ * alcance, datos, usos, con quién se comparten, conservación, derechos, menores,
+ * cookies, seguridad y cambios.
  * Canal único para consultas, correcciones y retiros: PRIVACY_EMAIL.
  */
 import Layout from "../layouts/Layout.astro";
 
 const PRIVACY_EMAIL = "juanbalanta@ieee.org";
-const UPDATED = "10 de diciembre de 2026";
+const UPDATED = "11 de diciembre de 2026";
 const subject = encodeURIComponent("Datos personales — solicitud");
 const mail = `mailto:${PRIVACY_EMAIL}?subject=${subject}`;
 
 const toc = [
+  ["alcance", "Alcance"],
   ["responsable", "Responsable"],
-  ["datos", "Qué datos publicamos"],
-  ["finalidades", "Para qué los usamos"],
-  ["fuentes", "De dónde salen"],
+  ["datos", "Qué datos tratamos"],
+  ["usos", "Para qué los usamos"],
+  ["autorizacion", "Autorización"],
+  ["compartir", "Con quién los compartimos"],
+  ["conservacion", "Cuánto tiempo los guardamos"],
   ["derechos", "Tus derechos"],
-  ["solicitudes", "Cómo pedir un cambio o retiro"],
-  ["no-hacemos", "Lo que no hacemos"],
-  ["seguridad", "Seguridad y vigencia"],
+  ["solicitudes", "Cómo ejercerlos"],
+  ["menores", "Menores de edad"],
+  ["cookies", "Cookies y almacenamiento"],
+  ["seguridad", "Seguridad"],
+  ["ieee", "Relación con IEEE"],
+  ["cambios", "Cambios a esta política"],
+];
+
+const resumen = [
+  ["Qué", "Nombre, cargo, foto y perfil profesional de quienes hacen parte de la rama, y lo que escribes en nuestros formularios."],
+  ["Para qué", "Contar la historia de la rama, mostrar quién la integra, dar visibilidad profesional (Talento) y gestionar inscripciones y postulaciones."],
+  ["Qué no", "No vendemos datos, no publicamos correos, teléfonos ni números de membresía, y no usamos cookies publicitarias."],
+  ["Tu control", "Puedes pedir en cualquier momento que corrijamos o retiremos tus datos, sin costo, escribiendo a " + PRIVACY_EMAIL + "."],
+];
+
+const conservacion = [
+  ["Perfiles públicos (comunidad, juntas, Salón de Recuerdos, Hall of Fame)", "Mientras cumplan su finalidad histórica o hasta que pidas retirarlos."],
+  ["Hojas de vida de Talento", "Mientras tengas membresía IEEE activa y hagas parte de la rama, o hasta que pidas retirarla."],
+  ["Inscripciones y lista de «avísame»", "Mientras hagas parte de la rama o hasta que pidas retirarte."],
+  ["Postulaciones a la junta y sus hojas de vida", "Hasta un año después del proceso de elección."],
+  ["Mensajes del formulario de contacto", "En el correo de la rama, mientras se atiende la solicitud y hasta un año después."],
+  ["Fotografías de eventos", "Mientras sirvan para documentar la actividad de la rama o hasta que pidas retirar una."],
 ];
 ---
 
 <Layout
   title="Política de tratamiento de datos · IEEE Icesi"
-  description="Cómo la Rama Estudiantil IEEE Icesi trata los datos personales que aparecen en su sitio web y cómo pedir su corrección o retiro."
+  description="Cómo la Rama Estudiantil IEEE Icesi trata los datos personales de su sitio web y sus formularios, y cómo pedir su corrección o retiro."
 >
   <section class="pv">
     <div class="mx-auto max-w-screen-lg px-6 py-14 lg:px-12">
       <p class="pv-kicker">Ley 1581 de 2012 · Habeas data</p>
       <h1 class="pv-title">Política de tratamiento de datos personales</h1>
       <p class="pv-lead">
-        En este sitio mostramos a las personas que han construido la rama: directivos, exdirectivos,
-        consejeros, voluntarios y ganadores de premios. Aquí explicamos qué datos usamos, para qué y cómo
-        puedes pedir que los corrijamos o los quitemos. <a href="/en/privacy/" lang="en">Read in English</a>.
+        Respetamos tu privacidad. Aquí explicamos qué datos personales trata la Rama Estudiantil IEEE Icesi, para
+        qué, con quién los compartimos, cuánto tiempo los guardamos y cómo puedes pedir que los corrijamos o los
+        quitemos. <a href="/en/privacy/" lang="en">Read in English</a>.
       </p>
 
+      <div class="pv-summary" aria-label="En resumen">
+        <p class="pv-summary-title">En resumen</p>
+        <dl>
+          {resumen.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
       <a class="pv-cta" href={mail}>
-        <span>¿Quieres corregir o retirar tus datos?</span>
+        <span>¿Quieres consultar, corregir o retirar tus datos?</span>
         <strong>{PRIVACY_EMAIL}</strong>
       </a>
 
@@ -49,110 +86,203 @@ const toc = [
         </nav>
 
         <div class="pv-body">
+          <section id="alcance">
+            <h2>1. Alcance</h2>
+            <p>
+              Esta política aplica a los datos personales que la rama trata a través de este sitio web
+              (ieeeicesi.com), sus formularios (inscripción, «avísame cuando abra», postulaciones a la junta y
+              contacto), el directorio Talento IEEE Icesi y los correos que intercambiamos por esos medios. La
+              cumplen los integrantes de la junta directiva y los voluntarios que, en nombre de la rama, administran
+              esa información.
+            </p>
+          </section>
+
           <section id="responsable">
-            <h2>1. Responsable del tratamiento</h2>
+            <h2>2. Responsable del tratamiento</h2>
             <p>
               <strong>Rama Estudiantil IEEE Universidad Icesi</strong> (código IEEE STB02571), grupo estudiantil de
               la Universidad Icesi, Calle 18 n.º 122-135, Cali, Colombia. Correo para todo lo relacionado con datos
-              personales: <a href={mail}>{PRIVACY_EMAIL}</a>.
+              personales: <a href={mail}>{PRIVACY_EMAIL}</a>. La presidencia de la rama atiende las solicitudes.
             </p>
           </section>
 
           <section id="datos">
-            <h2>2. Qué datos publicamos</h2>
+            <h2>3. Qué datos tratamos</h2>
+            <h3>Lo que publicamos en el sitio</h3>
             <ul>
-              <li>Nombre, cargo en la rama o en sus capítulos y el periodo en que lo ejerció.</li>
+              <li>Nombre, carrera, cargo en la rama, sus capítulos o comités y el periodo en que lo ejerció.</li>
               <li>Fotografía de perfil.</li>
-              <li>Información profesional y académica: formación, experiencia, logros, premios y enlaces a perfiles públicos (LinkedIn, GitHub, portafolio).</li>
+              <li>
+                Perfil profesional y académico (en Talento): resumen, formación, experiencia, proyectos, habilidades,
+                idiomas, reconocimientos y enlaces a perfiles públicos (LinkedIn, GitHub, Behance, portafolio).
+              </li>
+              <li>Si la persona tiene membresía IEEE activa (solo la insignia, nunca el número).</li>
               <li>Fotografías de eventos de la rama.</li>
             </ul>
-            <p>
-              Además, cuando alguien llena un formulario de la página (inscripción a la rama, «avísame cuando abra» o
-              postulación a la junta directiva) recibimos los datos que escribe: nombre, correo, celular, código
-              estudiantil, carrera, semestre, intereses, respuestas abiertas y, si la adjunta, su hoja de vida.
-              <strong>Estos datos no se publican en el sitio.</strong>
-            </p>
-            <p>
-              <strong>No publicamos</strong> correos personales, teléfonos, documentos de identidad, números de
-              membresía IEEE ni datos sensibles (salud, origen étnico, creencias, etc.).
-            </p>
-          </section>
-
-          <section id="finalidades">
-            <h2>3. Para qué los usamos</h2>
+            <h3>Lo que recibimos por los formularios (no se publica)</h3>
             <ul>
-              <li>Reconocer y preservar la historia de la rama (Salón de Recuerdos, Hall of Fame, premios).</li>
-              <li>Mostrar quién integra hoy la rama, sus capítulos y sus comités.</li>
-              <li>Dar visibilidad profesional a miembros y egresados (sección Talento), cuando la persona lo ha aceptado.</li>
-              <li>Divulgar los eventos y actividades de la rama.</li>
-              <li>Gestionar inscripciones, avisar cuando abra una convocatoria y evaluar postulaciones a la junta directiva.</li>
+              <li>Inscripción y «avísame»: nombre, correo, celular, código estudiantil, carrera, semestre, intereses, cómo nos conociste y tus respuestas.</li>
+              <li>Postulaciones a la junta: además, el cargo y la unidad a la que te postulas, experiencia, motivación, propuesta, disponibilidad, enlaces y, si la adjuntas, tu hoja de vida.</li>
+              <li>Contacto: nombre, correo y mensaje.</li>
+              <li>Hojas de vida y fotos que nos envías por correo para crear o actualizar tu perfil.</li>
             </ul>
-            <p>No usamos estos datos con fines comerciales ni los vendemos o cedemos a terceros.</p>
+            <h3>Lo que no tratamos</h3>
+            <p>
+              No pedimos ni publicamos documentos de identidad, números de membresía IEEE, datos financieros ni
+              datos sensibles (salud, origen étnico, creencias, orientación política o sexual). Si una hoja de vida
+              que nos envías trae tu teléfono o correo, no los publicamos.
+            </p>
           </section>
 
-          <section id="fuentes">
-            <h2>4. De dónde salen</h2>
+          <section id="usos">
+            <h2>4. Para qué los usamos</h2>
+            <ul>
+              <li><strong>Preservar la historia de la rama:</strong> Salón de Recuerdos, Hall of Fame, premios y egresados.</li>
+              <li><strong>Mostrar quién integra hoy la rama</strong>, sus capítulos, grupos de afinidad y comités.</li>
+              <li>
+                <strong>Dar visibilidad profesional</strong> a miembros con membresía IEEE activa en Talento IEEE
+                Icesi, para que empresas y aliados de la rama los conozcan.
+              </li>
+              <li><strong>Gestionar inscripciones</strong>, avisarte cuando abra una convocatoria y escribirte sobre actividades de la rama.</li>
+              <li><strong>Evaluar postulaciones</strong> a la junta directiva y contactar a quienes se postulan.</li>
+              <li><strong>Responder</strong> los mensajes que nos envías.</li>
+              <li><strong>Divulgar</strong> los eventos y logros de la rama en el sitio y en sus redes.</li>
+            </ul>
+            <p>No usamos tus datos con fines comerciales, no los vendemos y no los usamos para fines distintos a estos sin pedirte una nueva autorización.</p>
+          </section>
+
+          <section id="autorizacion">
+            <h2>5. Autorización</h2>
             <p>
-              Los cargos y periodos provienen de los registros oficiales de IEEE (vTools Officer Reporting). Los
-              perfiles y fotografías provienen de la propia persona o de la información que ella publicó en su
-              perfil profesional (por ejemplo, LinkedIn).
+              Tratamos tus datos con tu autorización previa, expresa e informada. En los formularios la das al marcar
+              la casilla de tratamiento de datos; para los perfiles y Talento, al enviarnos tu información con ese
+              fin. Los cargos y periodos de las juntas provienen de los registros oficiales de IEEE (vTools Officer
+              Reporting).
             </p>
             <p>
-              Que un dato esté publicado en una red social no lo convierte automáticamente en un dato de libre uso.
-              Por eso tratamos esta información como dato personal: la usamos solo para las finalidades de arriba y
-              la retiramos cuando su titular lo pide.
+              Que un dato esté publicado en una red social no lo convierte en un dato de libre uso. Por eso tratamos
+              esa información como dato personal: la usamos solo para las finalidades de arriba y la retiramos cuando
+              su titular lo pide. Puedes revocar tu autorización en cualquier momento.
             </p>
+          </section>
+
+          <section id="compartir">
+            <h2>6. Con quién los compartimos</h2>
+            <p>No vendemos ni cedemos tus datos. Solo los comparten, en lo necesario:</p>
+            <ul>
+              <li><strong>La junta directiva</strong> de la rama y, para una postulación, los encargados de evaluarla (junta actual y consejero).</li>
+              <li>
+                <strong>Proveedores que prestan el servicio</strong>, como encargados del tratamiento: Google (hoja de
+                cálculo, carpeta de Drive y correo de los formularios), Cloudflare (alojamiento del sitio) y Web3Forms
+                (envío del formulario de contacto).
+              </li>
+              <li><strong>IEEE</strong>, cuando reportamos las juntas directivas y las actividades de la rama en sus plataformas oficiales.</li>
+              <li><strong>El público</strong>, únicamente para la información que aparece publicada en el sitio (perfiles, juntas, Talento).</li>
+            </ul>
+            <p>
+              Algunos de estos proveedores guardan la información en servidores fuera de Colombia. Al darnos tu
+              autorización aceptas esa transferencia, que se limita a prestar el servicio y se hace con proveedores
+              que tienen sus propias medidas de seguridad.
+            </p>
+          </section>
+
+          <section id="conservacion">
+            <h2>7. Cuánto tiempo los guardamos</h2>
+            <p>Guardamos tus datos solo mientras sirvan para la finalidad con la que los recibimos:</p>
+            <div class="pv-table-wrap">
+              <table class="pv-table">
+                <thead>
+                  <tr><th scope="col">Datos</th><th scope="col">Hasta cuándo</th></tr>
+                </thead>
+                <tbody>
+                  {conservacion.map(([a, b]) => (
+                    <tr><td>{a}</td><td>{b}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>Cuando se cumple el plazo o pides el retiro, borramos el dato o lo dejamos de publicar en la siguiente actualización del sitio.</p>
           </section>
 
           <section id="derechos">
-            <h2>5. Tus derechos</h2>
+            <h2>8. Tus derechos</h2>
             <p>Como titular de los datos puedes, en cualquier momento y sin costo:</p>
             <ul>
-              <li><strong>Conocer</strong> qué datos tuyos aparecen en el sitio.</li>
-              <li><strong>Actualizar y rectificar</strong> información incompleta o equivocada.</li>
-              <li><strong>Pedir la supresión</strong> de tu perfil, foto o cualquier dato, y <strong>revocar</strong> la autorización.</li>
-              <li><strong>Pedir prueba</strong> de la autorización, cuando aplique.</li>
+              <li><strong>Conocer</strong> qué datos tuyos tenemos y cómo los usamos.</li>
+              <li><strong>Actualizar y rectificar</strong> información incompleta, inexacta o desactualizada.</li>
+              <li><strong>Pedir la supresión</strong> de tu perfil, foto, hoja de vida o cualquier dato, y <strong>revocar</strong> la autorización.</li>
+              <li><strong>Pedir prueba</strong> de la autorización que nos diste.</li>
               <li>Presentar quejas ante la <strong>Superintendencia de Industria y Comercio</strong>, después de haber acudido a nosotros.</li>
             </ul>
           </section>
 
           <section id="solicitudes">
-            <h2>6. Cómo pedir un cambio o retiro</h2>
+            <h2>9. Cómo ejercerlos</h2>
             <ol>
               <li>Escribe a <a href={mail}>{PRIVACY_EMAIL}</a> con el asunto «Datos personales».</li>
-              <li>Indica tu nombre, la página donde aparece el dato (el enlace sirve) y qué quieres: corregir, actualizar o retirar.</li>
-              <li>Si lo pide un tercero, debe acreditar que te representa.</li>
+              <li>Indica tu nombre, la página donde aparece el dato (el enlace sirve) y qué quieres: consultar, corregir, actualizar o retirar.</li>
+              <li>Si lo pide otra persona en tu nombre, debe acreditar que te representa.</li>
             </ol>
             <p>
               Respondemos las <strong>consultas</strong> en máximo 10 días hábiles y los <strong>reclamos</strong>
-              (corrección o retiro) en máximo 15 días hábiles. Si pides el retiro, en la práctica quitamos el dato
-              en la siguiente publicación del sitio, normalmente en pocos días.
+              (corrección, actualización o retiro) en máximo 15 días hábiles, como fija la Ley 1581. Si necesitamos
+              más tiempo, te avisamos antes de que venza el plazo. En la práctica, un retiro suele verse en el sitio
+              en pocos días.
             </p>
           </section>
 
-          <section id="no-hacemos">
-            <h2>7. Lo que no hacemos</h2>
+          <section id="menores">
+            <h2>10. Menores de edad</h2>
+            <p>
+              Los formularios están pensados para estudiantes universitarios y no buscamos recolectar datos de menores
+              de 18 años. Si una foto de evento o un registro muestra a un menor de edad, lo retiramos. Si crees que
+              tenemos datos de un menor, escríbenos y los borramos.
+            </p>
+          </section>
+
+          <section id="cookies">
+            <h2>11. Cookies y almacenamiento en tu navegador</h2>
+            <p>
+              El sitio no usa cookies propias, ni publicidad, ni rastreadores de terceros con fines comerciales. Sí
+              guarda en tu navegador, sin datos personales:
+            </p>
             <ul>
-              <li>No usamos cookies publicitarias ni rastreadores de terceros con fines comerciales.</li>
-              <li>Si una foto de evento muestra a un menor de edad, la retiramos.</li>
-              <li>No tomamos fotografías de redes sociales personales (como Instagram) sin consentimiento.</li>
+              <li>Tu preferencia de modo claro u oscuro.</li>
+              <li>Si cerraste el aviso de convocatorias o de anuncios, solo durante la visita.</li>
             </ul>
             <p>
-              El formulario de contacto envía tu nombre, correo y mensaje a la rama a través del servicio Web3Forms; este sitio no los almacena.
+              Algunas páginas cargan recursos de terceros (por ejemplo, librerías de animación desde CDN o videos de
+              YouTube en modo de privacidad mejorada). Esos servicios pueden recibir datos técnicos como tu dirección
+              IP, según sus propias políticas.
             </p>
           </section>
 
           <section id="seguridad">
-            <h2>8. Seguridad y vigencia</h2>
+            <h2>12. Seguridad</h2>
             <p>
-              El sitio no tiene cuentas de usuario. Lo que llega por los formularios se guarda en una hoja de cálculo y
-              una carpeta privadas en Google Drive, administradas por la presidencia de la rama, a las que solo accede la junta
-              directiva. Las postulaciones y hojas de vida se conservan hasta un año después del proceso de elección; las
-              inscripciones y la lista de «avísame», mientras la persona haga parte de la rama o hasta que pida retirarse.
-              Los datos de los perfiles públicos se mantienen mientras cumplan la finalidad histórica o hasta que su
-              titular pida retirarlos.
+              El sitio no tiene cuentas de usuario y funciona sobre conexiones cifradas (HTTPS). Lo que llega por los
+              formularios se guarda en una hoja de cálculo y una carpeta privadas en Google Drive, administradas por la
+              presidencia de la rama, con acceso solo para la junta directiva y con los permisos mínimos necesarios.
+              Ningún sistema es infalible: si ocurre un incidente que afecte tus datos, te avisaremos y lo informaremos
+              a las autoridades cuando corresponda.
             </p>
-            <p>Esta política rige desde el {UPDATED}. Cualquier cambio se publicará en esta misma página.</p>
+          </section>
+
+          <section id="ieee">
+            <h2>13. Relación con IEEE</h2>
+            <p>
+              La rama es una unidad estudiantil de IEEE, pero esta política solo cubre los datos que trata la rama. Los
+              datos de tu membresía, tu cuenta IEEE y las plataformas de IEEE (como vTools o Collabratec) los trata IEEE
+              según su propia <a href="https://privacy.ieee.org/policies" target="_blank" rel="noopener">política de privacidad</a>.
+            </p>
+          </section>
+
+          <section id="cambios">
+            <h2>14. Cambios a esta política</h2>
+            <p>
+              Esta política rige desde el {UPDATED}. Si la cambiamos, publicaremos la nueva versión en esta misma
+              página con su fecha, y si el cambio afecta las finalidades, te pediremos una nueva autorización.
+            </p>
           </section>
         </div>
       </div>
@@ -286,5 +416,69 @@ const toc = [
     color: var(--brand-accent);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+  .pv-summary {
+    margin-top: 28px;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--hero-text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hero-text) 10%, transparent);
+  }
+  .pv-summary-title {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+    margin-bottom: 12px;
+  }
+  .pv-summary dl {
+    display: grid;
+    gap: 14px 24px;
+  }
+  @media (min-width: 720px) {
+    .pv-summary dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pv-summary dt {
+    font-weight: 600;
+    color: var(--brand-accent);
+  }
+  .pv-summary dd {
+    margin: 2px 0 0;
+    line-height: 1.55;
+  }
+  .pv-body h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 18px 0 6px;
+  }
+  .pv-table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .pv-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .pv-table th,
+  .pv-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid color-mix(in srgb, var(--hero-text) 12%, transparent);
+    line-height: 1.5;
+  }
+  .pv-table th {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hero-text-muted);
+    font-weight: 600;
+  }
+  .pv-table td:first-child {
+    width: 48%;
+    font-weight: 500;
   }
 </style>
