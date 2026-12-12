@@ -646,4 +646,13 @@ export const team: TeamMember[] = [
     ieeeMember: true,
     chapters: ["pes"],
   },
+  {
+    id: "valentina-quintero-morales",
+    name: "Valentina Quintero Morales",
+    career: "Diseño Industrial",
+    role: "Miembro",
+    linkedin: "https://www.linkedin.com/in/valentina-q-8806342b2/",
+    website: "https://www.behance.net/valentiquinter53",
+    committees: ["marketing-identidad"],
+  },
 ];
